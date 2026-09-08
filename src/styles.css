@@ -278,3 +278,20 @@ section[id] { scroll-margin-top: 6rem; }
     scroll-behavior: auto !important;
   }
 }
+
+/* Animate.css entrances replay whenever content re-enters the viewport. */
+.wedding-reveal {
+  --animate-duration: 650ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wedding-reveal[data-reveal="pending"] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wedding-reveal[data-reveal] {
+    opacity: 1;
+    animation: none !important;
+  }
+}

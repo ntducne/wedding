@@ -26,7 +26,9 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Input, Label, ListBox, Select, TextArea, TextField } from '@heroui/react';
+import 'animate.css/animate.min.css';
 import './styles.css';
+import Reveal from './Reveal';
 import {
   COUPLE_CONFIG,
   WEDDING_CONFIG,
@@ -1210,38 +1212,26 @@ export default function App() {
           style={{ y: reducedMotion ? 0 : heroContentY, opacity: reducedMotion ? 1 : heroOpacity }}
           className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center text-white flex flex-col items-center w-full"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+          <Reveal delay={0}
             className="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/10 backdrop-blur-md gold-hairline text-[9px] sm:text-[10px] font-bold tracking-[0.22em] sm:tracking-[0.35em] uppercase text-[#F3E0B5] mb-5 sm:mb-6 shadow-xl"
           >
             <Crown size={13} className="text-[#D4AF37]" />
             {WEDDING_CONFIG.editionBadge}
-          </motion.div>
+          </Reveal>
 
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.2 }}
+          <Reveal as="h1" delay={0.2}
             className="font-serif text-4xl xs:text-5xl sm:text-7xl md:text-8xl lg:text-9xl text-white font-normal drop-shadow-lg leading-[1.05] sm:leading-[0.95] my-3 sm:my-4"
           >
             {COUPLE_CONFIG.groom.shortName} <span className="font-script text-4xl xs:text-5xl sm:text-7xl md:text-8xl text-[#D4AF37]">&</span> {COUPLE_CONFIG.bride.shortName}
-          </motion.h1>
+          </Reveal>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
+          <Reveal as="p" delay={0.4}
             className="font-serif italic text-sm sm:text-xl md:text-2xl text-[#FAF8F5]/90 tracking-wide max-w-xl mx-auto mt-1 sm:mt-2 mb-6 sm:mb-8 font-light px-2"
           >
             {WEDDING_CONFIG.romanticQuote}
-          </motion.p>
+          </Reveal>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
+          <Reveal delay={0.5}
             className="flex items-center justify-center gap-2.5 sm:gap-6 border-y border-[#D4AF37]/50 py-2.5 sm:py-3.5 px-3 sm:px-8 mb-8 sm:mb-10 text-white w-full max-w-md mx-auto"
           >
             <span className="font-serif text-lg sm:text-3xl font-light">{WEDDING_CONFIG.day}</span>
@@ -1249,17 +1239,14 @@ export default function App() {
               {WEDDING_CONFIG.monthYear}
             </span>
             <span className="font-serif text-lg sm:text-3xl font-light whitespace-nowrap">{WEDDING_CONFIG.dayOfWeek}</span>
-          </motion.div>
+          </Reveal>
 
           {/* Luxury Countdown */}
           <div className="w-full">
             <LuxuryCountdown />
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
+          <Reveal delay={0.7}
             className="mt-8 sm:mt-10 flex flex-col xs:flex-row items-center justify-center gap-3 sm:gap-4 w-full px-4"
           >
             <button
@@ -1275,7 +1262,7 @@ export default function App() {
             >
               Xác Nhận Tham Dự (RSVP)
             </button>
-          </motion.div>
+          </Reveal>
         </motion.div>
       </section>
 
@@ -1300,11 +1287,7 @@ export default function App() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-stretch">
           {/* Groom Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8 }}
+          <Reveal delay={0}
             whileHover={{ y: -6 }}
             className="glass-luxury-light rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col items-center text-center relative overflow-hidden"
           >
@@ -1340,14 +1323,10 @@ export default function App() {
                 </React.Fragment>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Bride Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+          <Reveal delay={0.2}
             whileHover={{ y: -6 }}
             className="glass-luxury-light rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col items-center text-center relative overflow-hidden"
           >
@@ -1383,7 +1362,7 @@ export default function App() {
                 </React.Fragment>
               ))}
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </section>
 
@@ -1415,12 +1394,8 @@ export default function App() {
 
             <div className="space-y-8 sm:space-y-14">
               {STORY_CONFIG.map((item, idx) => (
-                <motion.div
+                <Reveal delay={idx * 0.08}
                   key={item.title}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.7, delay: idx * 0.08 }}
                   className={`relative flex flex-col md:flex-row items-start md:items-center pl-10 md:pl-0 ${item.side === 'right' ? 'md:flex-row-reverse' : ''
                     }`}
                 >
@@ -1455,7 +1430,7 @@ export default function App() {
                   </div>
 
                   <div className="hidden md:block w-1/2" />
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -1483,11 +1458,7 @@ export default function App() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-stretch mb-16">
           {/* Ceremony Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
+          <Reveal delay={0}
             className="rounded-3xl overflow-hidden glass-luxury-light gold-hairline shadow-2xl flex flex-col"
           >
             <div className="bg-[#132219] text-white p-6 sm:p-10 border-b border-[#D4AF37]/30">
@@ -1541,14 +1512,10 @@ export default function App() {
                 </button>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
 
           {/* Reception Card */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.15 }}
+          <Reveal delay={0.15}
             className="rounded-3xl overflow-hidden glass-luxury-light gold-hairline shadow-2xl flex flex-col"
           >
             <div className="bg-[#4E121E] text-white p-6 sm:p-10 border-b border-[#D4AF37]/30">
@@ -1613,14 +1580,11 @@ export default function App() {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </Reveal>
         </div>
 
         {/* Haute Couture Dress Code Palette */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+        <Reveal delay={0}
           className="glass-luxury-light rounded-3xl p-8 sm:p-12 gold-hairline max-w-3xl mx-auto text-center shadow-xl"
         >
           <span className="text-[10px] font-bold tracking-[0.35em] text-[#D4AF37] uppercase block mb-1">
@@ -1645,7 +1609,7 @@ export default function App() {
               </div>
             ))}
           </div>
-        </motion.div>
+        </Reveal>
       </section>
 
       {/* 5. PHOTO GALLERY & LIGHTBOX */}
@@ -1695,7 +1659,7 @@ export default function App() {
                   whileHover={{ y: -6 }}
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.2 }}
+                  viewport={{ amount: 0.2 }}
                   transition={{ duration: 0.3, layout: { type: 'spring', stiffness: 300, damping: 32 } }}
                   onClick={() => setActiveLightboxIndex(index)}
                   className="group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-xl cursor-pointer bg-black/10 gold-hairline"
