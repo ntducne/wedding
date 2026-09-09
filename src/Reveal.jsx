@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 
-// Animate.css owns the entrance; Motion only handles optional hover interaction.
+
 export default function Reveal({ as = 'div', delay = 0, className = '', style, whileHover, children, ...props }) {
   const ref = useRef(null);
   const inView = useInView(ref, { amount: 0.12 });
@@ -12,7 +12,7 @@ export default function Reveal({ as = 'div', delay = 0, className = '', style, w
   }, [inView]);
   const visible = inView || reducedMotion;
   const Component = motion[as];
-  // Large cards fade in; only short text moves, avoiding full-height slides.
+
   const animation = as === 'div' || whileHover ? 'animate__fadeIn' : 'animate__fadeInUp';
 
   return (

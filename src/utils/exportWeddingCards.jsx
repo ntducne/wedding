@@ -18,7 +18,7 @@ function saveBlob(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
-/** Render an isolated snapshot, so display mode and subsequent edits cannot affect a download. */
+
 export async function exportWeddingCards({ cards, format, onProgress }) {
   const host = document.createElement('div');
   host.className = 'st1594-export-stage';
@@ -45,7 +45,7 @@ export async function exportWeddingCards({ cards, format, onProgress }) {
     }
     for (const [index, card] of cards.entries()) {
       onProgress(`Đang xuất thẻ ${index + 1}/6…`);
-      // Yield between large canvases to keep the progress indicator responsive.
+
       await new Promise((resolve) => setTimeout(resolve, 0));
       const node = host.querySelector(`[data-export-card="${card.id}"]`);
       const canvas = await toCanvas(node, {

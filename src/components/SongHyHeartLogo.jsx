@@ -1,9 +1,6 @@
 import React from 'react';
 
-/**
- * Biểu tượng Song Hỷ (囍) lồng 2 trái tim nghệ thuật
- * Tái hiện chính xác biểu tượng trên bộ thiệp cưới cao cấp @ST 1558
- */
+
 export default function SongHyHeartLogo({
   className = 'w-10 h-10',
   color = '#D4AF37',
@@ -28,16 +25,16 @@ export default function SongHyHeartLogo({
       </defs>
 
       <g stroke={color === 'gold' ? 'url(#goldFoilGrad)' : color} strokeLinecap="round" strokeLinejoin="round">
-        {/* ===================== CỘT BÊN TRÁI (LEFT HALF) ===================== */}
-        {/* 1. Nét 士 trên cùng */}
-        {/* Nét ngang 1 */}
+
+
+
         <line x1="20" y1="18" x2="48" y2="18" strokeWidth={strokeWidth} />
-        {/* Nét sổ dọc */}
+
         <line x1="34" y1="12" x2="34" y2="34" strokeWidth={strokeWidth} />
-        {/* Nét ngang 2 */}
+
         <line x1="24" y1="34" x2="44" y2="34" strokeWidth={strokeWidth} />
 
-        {/* 2. Ô vuông 口 giữa */}
+
         <rect
           x="23"
           y="40"
@@ -48,16 +45,16 @@ export default function SongHyHeartLogo({
           fill="none"
         />
 
-        {/* ===================== CỘT BÊN PHẢI (RIGHT HALF) ===================== */}
-        {/* 1. Nét 士 trên cùng */}
-        {/* Nét ngang 1 */}
+
+
+
         <line x1="72" y1="18" x2="100" y2="18" strokeWidth={strokeWidth} />
-        {/* Nét sổ dọc */}
+
         <line x1="86" y1="12" x2="86" y2="34" strokeWidth={strokeWidth} />
-        {/* Nét ngang 2 */}
+
         <line x1="76" y1="34" x2="96" y2="34" strokeWidth={strokeWidth} />
 
-        {/* 2. Ô vuông 口 giữa */}
+
         <rect
           x="75"
           y="40"
@@ -68,15 +65,15 @@ export default function SongHyHeartLogo({
           fill="none"
         />
 
-        {/* ===================== THANH NGANG NỐI LIỀN 2 BÊN ===================== */}
-        {/* Nét ngang dài vắt qua cả 2 chữ */}
+
+
         <line x1="12" y1="62" x2="108" y2="62" strokeWidth={strokeWidth * 1.05} />
-        {/* 2 nét sổ ngắn dưới thanh ngang */}
+
         <line x1="34" y1="62" x2="34" y2="69" strokeWidth={strokeWidth} />
         <line x1="86" y1="62" x2="86" y2="69" strokeWidth={strokeWidth} />
 
-        {/* ===================== 2 TRÁI TIM LỒNG PHÍA DƯỚI (♡ ♡) ===================== */}
-        {/* Trái tim bên trái */}
+
+
         <path
           d="M 34 76
              C 34 72, 23 68, 17 76
@@ -87,7 +84,7 @@ export default function SongHyHeartLogo({
           fill="none"
         />
 
-        {/* Trái tim bên phải */}
+
         <path
           d="M 86 76
              C 86 72, 75 68, 69 76
@@ -98,15 +95,14 @@ export default function SongHyHeartLogo({
           fill="none"
         />
 
-        {/* Nét ngang kết nối nhẹ giữa 2 trái tim */}
+
         <line x1="49" y1="78" x2="71" y2="78" strokeWidth={strokeWidth * 0.9} />
       </g>
 
-      {/* Ánh kim lấp lánh nhẹ */}
+
       {showShine && (
         <circle cx="95" cy="18" r="1.5" fill="#FFF" opacity="0.8" />
       )}
     </svg>
   );
 }
-

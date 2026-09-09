@@ -18,7 +18,7 @@
 .st1594-envelope{background:transparent;box-shadow:none}.st1594-envelope .st1594-content{padding:0}.st1594-envelope-shape{position:absolute;inset:0;width:100%;height:100%}.st1594-envelope-flower{position:absolute;top:20%;left:43%;width:15%;height:23%}
 .st1594-envelope-cover{aspect-ratio:550/380}.st1594-envelope-cover .st1594-content{min-height:69cqw;padding:9cqw 8cqw}.st1594-envelope-cover-flower{position:absolute;right:0;bottom:-4cqw;width:32cqw;height:72cqw}.st1594-envelope-names{position:relative;font-family:var(--font-sans),sans-serif;font-size:8cqw;font-weight:300;line-height:1.1;max-width:75%;margin:8cqw 0}.st1594-guest{position:relative;width:65%;font-size:2.9cqw}.st1594-guest p+p{min-height:7cqw;padding-top:2cqw;border-bottom:1px dotted #f5e7de80}.st1594-envelope-footer{position:relative;max-width:72%;font-size:2.6cqw;margin-top:3cqw!important;text-transform:uppercase}
 
-/* Export a fixed-size sheet outside the animated modal, without shadows or controls. */
+
 .st1594-export-stage{position:fixed;left:-10000px;top:0;pointer-events:none;z-index:-1}
 .st1594-export-stage .st1594-paper{box-shadow:none}
 .st1594-export-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:8px 4px;border-top:1px solid #d4af3740;color:#f5e7de;font-size:12px;flex-shrink:0}

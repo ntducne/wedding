@@ -21,7 +21,7 @@ import {
   EVENTS_CONFIG
 } from '../config';
 
-// Âm thanh khi mở thiệp (chuỗi nốt thăng hoa lãng mạn)
+
 function playOpenChime() {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -46,7 +46,7 @@ function playOpenChime() {
   } catch (e) {}
 }
 
-// Âm thanh khi gập thiệp vào (chuỗi nốt êm dịu)
+
 function playCloseChime() {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -71,7 +71,7 @@ function playCloseChime() {
   } catch (e) {}
 }
 
-// Âm thanh lật trang sách (tiếng sột soạt lướt nhẹ của giấy mỹ thuật hoàng gia)
+
 function playPageTurnSound() {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -79,7 +79,7 @@ function playPageTurnSound() {
     const ctx = new AudioContext();
     if (ctx.state === 'suspended') ctx.resume();
 
-    // White noise buffer mô phỏng vân giấy cọ xát khi lật
+
     const bufferSize = Math.floor(ctx.sampleRate * 0.28);
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const output = buffer.getChannelData(0);
@@ -105,7 +105,7 @@ function playPageTurnSound() {
     gain.connect(ctx.destination);
     whiteNoise.start();
 
-    // Thêm nốt chuông khẽ ngân vang
+
     const osc = ctx.createOscillator();
     const oscGain = ctx.createGain();
     osc.type = 'sine';
@@ -119,9 +119,7 @@ function playPageTurnSound() {
   } catch (e) {}
 }
 
-/**
- * Hoa văn góc mạ vàng hoàng gia (Royal Gold Corner Filigree)
- */
+
 function RoyalCorner({ position = 'top-left' }) {
   const rotation = {
     'top-left': 'rotate-0',
@@ -147,13 +145,11 @@ function RoyalCorner({ position = 'top-left' }) {
   );
 }
 
-/**
- * Con dấu sáp hoàng gia 3D dập nổi Song Hỷ trái tim & dải ruy băng lụa
- */
+
 function RoyalWaxSeal({ isOpen = false }) {
   return (
     <div className="relative flex flex-col items-center select-none">
-      {/* Dải ruy băng lụa bên dưới con dấu */}
+
       <div className="absolute -bottom-3.5 sm:-bottom-4 flex items-center justify-center pointer-events-none z-0">
         <div
           className="w-2.5 sm:w-3 h-5 sm:h-6 bg-gradient-to-b from-[#8C1322] to-[#45070F] shadow-md transform -rotate-12 rounded-b-xs border-r border-[#D4AF37]/50"
@@ -165,7 +161,7 @@ function RoyalWaxSeal({ isOpen = false }) {
         />
       </div>
 
-      {/* Vòng sáp nóng chảy 3D tự nhiên */}
+
       <div
         style={{
           borderRadius: '48% 52% 51% 49% / 50% 48% 52% 50%',
@@ -174,14 +170,14 @@ function RoyalWaxSeal({ isOpen = false }) {
         }}
         className="w-14 h-14 sm:w-16 sm:h-16 relative flex items-center justify-center z-10 transition-transform duration-300 group-hover:scale-105 border border-[#D4AF37]/65 shadow-2xl"
       >
-        {/* Viền đồng dập nổi (Beveled coin rim) */}
+
         <div
           style={{
             boxShadow: 'inset 0 1px 3px rgba(255,255,255,0.4), inset 0 -1px 3px rgba(0,0,0,0.6)',
           }}
           className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#D4AF37]/85 flex items-center justify-center bg-gradient-to-br from-[#72101E] to-[#45070F]"
         >
-          {/* Logo Song Hỷ mạ vàng dập nổi */}
+
           <SongHyHeartLogo
             className="w-7 h-7 sm:w-8 sm:h-8 filter drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.9)]"
             color="#FFE599"
@@ -189,11 +185,11 @@ function RoyalWaxSeal({ isOpen = false }) {
           />
         </div>
 
-        {/* Vòng ánh sáng hover */}
+
         <div className="absolute inset-0 rounded-full border border-[#FFEBB8] opacity-0 group-hover:opacity-40 transition-opacity" />
       </div>
 
-      {/* Nhãn gợi ý tương tác */}
+
       <div className="mt-0.5 sm:mt-1 z-20">
         <span className="inline-flex items-center gap-1 text-[7.5px] sm:text-[9.5px] font-serif tracking-wider uppercase text-[#F3E0B5] bg-black/80 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 rounded-full border border-[#D4AF37]/50 shadow-lg group-hover:border-[#D4AF37] transition-all">
           <span>✦</span>
@@ -205,9 +201,7 @@ function RoyalWaxSeal({ isOpen = false }) {
   );
 }
 
-/**
- * Nắp lót phong bì viền ren lượn sóng die-cut chuẩn mẫu ảnh @ST 1558
- */
+
 function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
   if (pointing === 'down') {
     return (
@@ -224,14 +218,14 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
             </linearGradient>
           </defs>
 
-          {/* Viền ren trắng die-cut lượn sóng */}
+
           <path
             d="M 24 0 L 476 0 Q 500 0, 500 24 Q 488 40, 469 47 Q 456 63, 438 70 Q 425 85, 406 92 Q 394 108, 375 115 Q 363 131, 344 138 Q 331 153, 313 160 Q 300 176, 281 183 Q 269 199, 250 216 Q 231 199, 219 183 Q 200 176, 187 160 Q 169 153, 156 138 Q 138 131, 125 115 Q 106 108, 94 92 Q 75 85, 62 70 Q 44 63, 31 47 Q 12 40, 0 24 Q 0 0, 24 0 Z"
             fill="#FAF8F5"
             filter="url(#scallopShadowDown)"
           />
 
-          {/* Lỗ ren đục laser */}
+
           <g fill="#741523" opacity="0.6">
             <circle cx="482" cy="44" r="2.2" /><circle cx="452" cy="67" r="2.2" /><circle cx="420" cy="89" r="2.2" /><circle cx="388" cy="112" r="2.2" />
             <circle cx="356" cy="135" r="2.2" /><circle cx="325" cy="157" r="2.2" /><circle cx="294" cy="180" r="2.2" /><circle cx="263" cy="204" r="2.2" />
@@ -239,13 +233,13 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
             <circle cx="112" cy="112" r="2.2" /><circle cx="80" cy="89" r="2.2" /><circle cx="48" cy="67" r="2.2" /><circle cx="18" cy="44" r="2.2" />
           </g>
 
-          {/* Lớp nắp Burgundy */}
+
           <path
             d="M 24 0 L 476 0 Q 500 0, 500 24 Q 488 40, 471 46 Q 458 62, 440 68 Q 427 84, 408 90 Q 396 106, 377 113 Q 365 129, 346 136 Q 333 151, 315 158 Q 302 174, 283 181 Q 271 197, 250 208 Q 229 197, 217 181 Q 198 174, 185 158 Q 167 151, 154 136 Q 135 129, 123 113 Q 104 106, 92 90 Q 73 84, 60 68 Q 42 62, 29 46 Q 12 40, 0 24 Q 0 0, 24 0 Z"
             fill="url(#flapInnerGradDown)"
           />
 
-          {/* Viền chỉ vàng */}
+
           <path
             d="M 26 2 L 474 2 Q 494 2, 494 24 Q 482 40, 465 46 Q 453 61, 435 68 Q 422 83, 404 89 Q 392 104, 373 111 Q 361 127, 342 134 Q 329 149, 311 156 Q 298 171, 279 178 Q 268 193, 250 203 Q 232 193, 221 178 Q 202 171, 189 156 Q 171 149, 158 134 Q 139 127, 127 111 Q 108 104, 96 89 Q 78 83, 65 68 Q 47 61, 35 46 Q 18 40, 6 24 Q 6 2, 26 2 Z"
             fill="none"
@@ -261,7 +255,7 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
     );
   }
 
-  // Pointing UP: Nắp mở đứng hướng lên trên (Chuẩn ren lượn sóng die-cut không bao giờ có góc nhọn)
+
   return (
     <div className="relative w-full h-full overflow-hidden flex items-end justify-center">
       <svg viewBox="0 0 500 230" className="w-full h-full filter drop-shadow-[0_-6px_14px_rgba(0,0,0,0.55)]" preserveAspectRatio="none">
@@ -276,27 +270,27 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
           </linearGradient>
         </defs>
 
-        {/* Lớp ren trắng die-cut lượn sóng đỉnh nắp mở hướng lên */}
+
         <path
           d="M 24 230 L 476 230 Q 500 230 500 206 Q 488 190 469 183 Q 456 167 438 160 Q 425 145 406 138 Q 394 122 375 115 Q 363 99 344 92 Q 331 77 313 70 Q 300 54 281 47 Q 269 31 250 14 Q 231 31 219 47 Q 200 54 187 70 Q 169 77 156 92 Q 138 99 125 115 Q 106 122 94 138 Q 75 145 62 160 Q 44 167 31 183 Q 12 190 0 206 Q 0 230 24 230 Z"
           fill="#FAF8F5"
           filter="url(#scallopShadowUp)"
         />
 
-        {/* Lớp nắp Burgundy hướng lên */}
+
         <path
           d="M 24 230 L 476 230 Q 500 230 500 206 Q 488 190 471 184 Q 458 168 440 162 Q 427 146 408 140 Q 396 124 377 117 Q 365 101 346 94 Q 333 79 315 72 Q 302 56 283 49 Q 271 33 250 22 Q 229 33 217 49 Q 198 56 185 72 Q 167 79 154 94 Q 135 101 123 117 Q 104 124 92 140 Q 73 146 60 162 Q 42 168 29 184 Q 12 190 0 206 Q 0 230 24 230 Z"
           fill="url(#flapInnerGradUp)"
         />
 
-        {/* Lớp lót giấy trắng ngà tam giác chuẩn mẫu @ST 1594 */}
+
         <path
           d="M 40 226 L 460 226 Q 476 226 468 210 L 260 30 Q 250 18 240 30 L 32 210 Q 24 226 40 226 Z"
           fill="#FAF8F5"
         />
       </svg>
 
-      {/* Dòng chữ typography "you've made our day." chuẩn mẫu ảnh @ST 1594 */}
+
       <div className="absolute top-3.5 sm:top-5 inset-x-0 flex flex-col items-center pointer-events-none">
         <p className="font-serif italic text-xs sm:text-sm md:text-base text-[#2A080E] font-medium leading-tight lowercase tracking-tight text-center">
           you've<br />made<br />our day.
@@ -307,13 +301,11 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
 }
 
 
-// =========================================================================
-// VECTOR GRAPHICS & HELPERS CHUẨN MẪU THIỆP @ST 1594
-// =========================================================================
 
-/**
- * Cành hoa Mộc Lan (Magnolia Branch) nét mảnh tinh xảo cho Bì Thư & Thẻ Báo Hỷ
- */
+
+
+
+
 export function MagnoliaLineArt({ className = "w-48 h-48", color = "#FAF8F5", strokeWidth = 1.8 }) {
   return (
     <svg viewBox="0 0 220 220" className={className} fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
@@ -331,9 +323,7 @@ export function MagnoliaLineArt({ className = "w-48 h-48", color = "#FAF8F5", st
   );
 }
 
-/**
- * Chân dung uyên ương trán kề trán nét vẽ One-Line Art tối giản @ST 1594
- */
+
 export function CoupleLineArt({ className = "w-40 h-52", color = "#FAF8F5", strokeWidth = 1.8 }) {
   return (
     <svg viewBox="0 0 160 210" className={className} fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
@@ -347,9 +337,7 @@ export function CoupleLineArt({ className = "w-40 h-52", color = "#FAF8F5", stro
   );
 }
 
-/**
- * Huy hiệu Monogram viên thuốc đứng (C) (G)
- */
+
 export function MonogramCapsule({ groomInitial = "C", brideInitial = "G", className = "w-9 h-16" }) {
   return (
     <div className={`${className} rounded-full border border-[#FAF8F5]/80 flex flex-col items-center justify-center py-1 shadow-md bg-[#6B111F]/50 backdrop-blur-sm select-none`}>
@@ -360,7 +348,7 @@ export function MonogramCapsule({ groomInitial = "C", brideInitial = "G", classN
   );
 }
 
-// Bộ thẻ tulip: chữ ngà trên giấy burgundy, theo ảnh tham chiếu ST1594.
+
 function TulipLineArt({ className = '', color = 'currentColor' }) {
   return (
     <svg viewBox="0 0 110 240" fill="none" stroke={color} strokeWidth="0.85" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
@@ -455,9 +443,7 @@ export function WeddingEnvelopeCoverPage({ data, guestName, isCompact = false })
   );
 }
 
-/**
- * BÌA SAU: Hướng Dẫn & Nút Xác Nhận Tham Dự (RSVP)
- */
+
 export function WeddingRsvpBackPage({ data, onOpenRsvp, isCompact = false }) {
   return (
     <div className={`paper-card-white rounded-r-2xl ${isCompact ? 'p-2.5 sm:p-4' : 'p-5 sm:p-7'} text-center relative max-w-md mx-auto w-full h-full flex flex-col justify-between border-r border-y border-[#D4AF37]/35 overflow-hidden select-none shadow-lg`}>
@@ -503,22 +489,19 @@ export function WeddingRsvpBackPage({ data, onOpenRsvp, isCompact = false }) {
   );
 }
 
-/**
- * MẪU MỞ THIỆP HOÀNG GIA CHUẨN MẪU ẢNH @ST 1558
- * Chuyển động 3D THIỆP GẬP ĐÔI (BIFOLD) MỞ RA — GẬP VÀO NHƯ THIỆP CƯỚI THỰC TẾ
- */
+
 export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExitComplete }) {
-  // Trạng thái gập ra / gập vào của thiệp phong bì
+
   const [isBifoldOpen, setIsBifoldOpen] = useState(false);
-  // Trạng thái cuốn sách trong chế độ Sách Lật 6 Trang:
-  // 0 = Bìa 1 ngoài đóng (click vào bìa mới mở)
-  // 1 = Trang 2 & 3 (Nắp Ren Song Hỷ & Báo Hỷ)
-  // 2 = Trang 4 & 5 (Thiệp Mời Tiệc & Cảm Ơn)
-  // 3 = Trang 6 & Bìa Sau (Bì Thư Đóng & RSVP)
+
+
+
+
+
   const [bookSpread, setBookSpread] = useState(0);
   const [turnDirection, setTurnDirection] = useState(1);
-  const [flippingLeaf, setFlippingLeaf] = useState(null); // 1, 2, 3 hoặc null khi nghỉ
-  // Chế độ xem: 'envelope' (Phong bì nắp gập 3D - Mặc định) | 'bifold' (Sách lật 6 trang 3D) | 'flatlay' (Toàn cảnh 6 thẻ)
+  const [flippingLeaf, setFlippingLeaf] = useState(null);
+
   const [viewMode, setViewMode] = useState('envelope');
   const [focusedCard, setFocusedCard] = useState(null);
   const [guestName, setGuestName] = useState('Quý Khách & Người Thương');
@@ -527,11 +510,11 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
   const [isExporting, setIsExporting] = useState(false);
   const [exportStatus, setExportStatus] = useState('');
   const [exportError, setExportError] = useState('');
-  // Mặt phong bì: 'back' (mặt có nắp mở 3D & con dấu sáp) | 'front' (mặt trước bì thư chuẩn mẫu ảnh @ST 1594)
+
   const [envelopeSide, setEnvelopeSide] = useState('back');
-  // Thẻ đang được hover trong lòng phong bì khi mở: 'ceremony' | 'monogram' | 'thankyou' | 'reception' | null
+
   const [hoveredEnvelopeCard, setHoveredEnvelopeCard] = useState(null);
-  // Danh sách 6 thẻ phóng to chi tiết chuẩn mẫu @ST 1594
+
   const MODAL_CARDS = [
     { id: 'envelope_cover', label: '01 · Vỏ Bì Thư' },
     { id: 'lace', label: '02 · Bì Thư Mở Nắp' },
@@ -553,7 +536,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     setFocusedCard(MODAL_CARDS[nextIndex].id);
   };
 
-  // Hỗ trợ phím mũi tên bàn phím duyệt qua lại các thẻ khi mở modal
+
   useEffect(() => {
     if (!focusedCard) return;
     const handleKeyDown = (e) => {
@@ -569,7 +552,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     return () => window.removeEventListener('keydown', handleKeyDown, true);
   }, [focusedCard]);
 
-  // Tự động nhận diện tên khách mời từ URL (?to= hoặc ?guest=)
+
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -577,7 +560,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
       if (guest) {
         setGuestName(decodeURIComponent(guest));
       }
-      // Cho phép ép chế độ qua URL: ?mode=envelope / ?mode=bifold / ?mode=flatlay
+
       const mode = params.get('mode');
       if (mode === 'envelope' || mode === 'bifold' || mode === 'flatlay') {
         setViewMode(mode);
@@ -585,7 +568,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     }
   }, []);
 
-  // Reset only after the exiting dialog is no longer visible.
+
   const handleExitComplete = () => {
     if (isOpen) return;
     setIsBifoldOpen(false);
@@ -596,7 +579,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     onExitComplete?.();
   };
 
-  // Hành động GẬP MỞ RA / GẬP ĐÓNG VÀO / LẬT SÁCH
+
   const handleToggleBifold = () => {
     if (viewMode === 'bifold') {
       if (flippingLeaf !== null) return;
@@ -623,7 +606,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     }
   };
 
-  // Lật trang sách tuần tự từng trang như người thật
+
   const handleTurnBookPage = (delta) => {
     if (flippingLeaf !== null) return;
 
@@ -648,7 +631,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     }
   };
 
-  // Nhảy trực tiếp đến bất kỳ trang nào qua breadcrumb
+
   const goToSpread = (targetSpread) => {
     if (flippingLeaf !== null || targetSpread === bookSpread) return;
     playPageTurnSound();
@@ -661,7 +644,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     setTimeout(() => setFlippingLeaf(null), 850);
   };
 
-  // Z-index động để tờ giấy đang lật luôn bay nổi lên trên tất cả các tờ khác
+
   const getLeafZIndex = (leafId) => {
     if (flippingLeaf === leafId) return 50;
     if (leafId === 1) {
@@ -680,7 +663,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     return 10;
   };
 
-  // Xác định tờ giấy đang nằm trên cùng ở nửa bên phải
+
   const isTopRight = (leafId) => {
     if (leafId === 1) return bookSpread === 0;
     if (leafId === 2) return bookSpread === 1;
@@ -688,7 +671,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     return false;
   };
 
-  // Xác định tờ giấy đang nằm trên cùng ở nửa bên trái
+
   const isTopLeft = (leafId) => {
     if (leafId === 1) return bookSpread === 1;
     if (leafId === 2) return bookSpread === 2;
@@ -696,7 +679,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     return false;
   };
 
-  // Tất cả tên hiển thị trên bộ thiệp dùng cùng nguồn dữ liệu với website chính.
+
   const currentData = {
     groom: COUPLE_CONFIG.groom,
     bride: COUPLE_CONFIG.bride,
@@ -766,7 +749,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
           aria-label="Thiệp cưới"
           className="relative w-full max-w-5xl bg-[#101812] border border-[#D4AF37]/40 rounded-3xl p-3 sm:p-5 md:p-6 shadow-2xl my-2 text-center overflow-hidden max-h-[96vh] flex flex-col"
         >
-          {/* Nút đóng modal */}
+
           <button
             onClick={onClose}
             aria-label="Đóng"
@@ -775,7 +758,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
             <X size={20} />
           </button>
 
-          {/* Thanh tiêu đề & Công cụ điều khiển */}
+
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4AF37]/25 pb-2.5 mb-3 shrink-0 text-left px-1">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] animate-pulse" />
@@ -799,7 +782,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {/* Chọn chế độ trải nghiệm với viên thuốc trượt layoutId="activeViewModeTab" */}
+
               <div className="relative flex items-center bg-black/60 p-0.5 rounded-full border border-white/15 text-[9px] sm:text-[10px]">
                 <button
                   onClick={() => setViewMode('envelope')}
@@ -860,7 +843,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                 </button>
               </div>
 
-              {/* NÚT CHÍNH: GẬP RA / GẬP VÀO / LẬT SÁCH */}
+
               <button
                 onClick={handleToggleBifold}
                 className={`px-3.5 py-1 rounded-full font-bold text-[10px] sm:text-xs tracking-wider uppercase transition-all shadow flex items-center gap-1.5 active:scale-95 cursor-pointer ${
@@ -884,12 +867,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
             </div>
           </div>
 
-          {/* VÙNG CHÍNH: CHUYỂN ĐỘNG VẬT LÝ 3D */}
+
           <div className="flex-1 overflow-y-auto px-1 py-1 flex flex-col items-center justify-center scrollbar-none min-h-[420px]">
           <AnimatePresence mode="wait">
-            {/* =========================================================================
-                CHẾ ĐỘ 1: SÁCH LẬT 6 TRANG 3D CHUẨN @ST 1558 (CLICK BÌA MỚI MỞ & LẬT TRANG)
-               ========================================================================= */}
+
             {viewMode === 'bifold' && (
               <motion.div
                 key="bifold"
@@ -905,14 +886,14 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     : `📖 Đang mở Trang ${bookSpread === 1 ? '2 & 3' : bookSpread === 2 ? '4 & 5' : '6 & Bìa Sau'}. Chạm vào trang bên phải để lật tiếp, trang bên trái để lật lùi.`}
                 </p>
 
-                {/* KHUNG THIỆP 3D PERSPECTIVE (TABLETOP 3D BOOK DISPLAY) */}
+
                 <div
                   style={{
                     perspective: 2400,
                   }}
                   className="relative flex items-center justify-center my-2 select-none"
                 >
-                  {/* NÚT LẬT TRANG LÙI BÊN TRÁI (CHỈ HIỆN KHI ĐANG MỞ) */}
+
                   {bookSpread > 0 && (
                     <button
                       onClick={() => handleTurnBookPage(-1)}
@@ -924,7 +905,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     </button>
                   )}
 
-                  {/* NÚT LẬT TRANG TIẾP BÊN PHẢI (CHỈ HIỆN KHI CHƯA ĐẾN TRANG CUỐI) */}
+
                   {bookSpread < 3 && (
                     <button
                       onClick={() => handleTurnBookPage(1)}
@@ -936,7 +917,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     </button>
                   )}
 
-                  {/* HỘP SÁCH: KHI ĐÓNG DỊCH CHUYỂN -25% ĐỂ BÌA NẰM CHÍNH GIỮA */}
+
                   <motion.div
                     animate={{
                       x: bookSpread === 0 ? '-25%' : '0%',
@@ -946,7 +927,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     style={{ transformStyle: 'preserve-3d', WebkitTransformStyle: 'preserve-3d' }}
                     className="relative w-[350px] sm:w-[560px] md:w-[660px] h-[295px] sm:h-[425px] md:h-[485px]"
                   >
-                    {/* BÌA CỨNG ĐỠ DƯỚI (HARDCOVER BOOK BASE & CORNERS) */}
+
                     <div
                       style={{
                         clipPath: bookSpread > 0
@@ -957,7 +938,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       className="absolute -inset-1 sm:-inset-2 rounded-2xl bg-gradient-to-br from-[#34070D] via-[#4D0A13] to-[#200407] border border-[#D4AF37]/50 shadow-[0_25px_60px_rgba(0,0,0,0.85)] pointer-events-none -z-10"
                     />
 
-                    {/* LỚP BÌA LƯNG BÊN TRÁI (Lót nhung đỏ khi mở sách) */}
+
                     <div
                       style={{
                         opacity: bookSpread > 0 ? 1 : 0,
@@ -971,7 +952,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                     </div>
 
-                    {/* TRANG CỐ ĐỊNH DƯỚI CÙNG BÊN PHẢI: BÌA SAU & RSVP */}
+
                     <div
                       className="absolute top-0 bottom-0 left-1/2 w-1/2 rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#D4AF37]/35 z-6"
                       style={{ pointerEvents: bookSpread === 3 && flippingLeaf === null ? 'auto' : 'none' }}
@@ -991,10 +972,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                     </div>
 
-                    {/* =========================================================================
-                        TẬP MÉP GIẤY ĐỘNG (DYNAMIC PAPER STACK EDGES)
-                        Khi lật qua trái, mép giấy bên phải mỏng dần và mép giấy bên trái dày dần!
-                       ========================================================================= */}
+
                     <div
                       style={{
                         width: `${Math.max(2, (3 - bookSpread) * 3 + 2)}px`,
@@ -1012,9 +990,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       />
                     )}
 
-                    {/* =========================================================================
-                        LÁ LẬT 1 (LEAF 1): BÌA TRƯỚC (Front: Trang 1 Monogram | Back: Trang 2 Nắp Ren)
-                       ========================================================================= */}
+
                     <motion.div
                       style={{
                         position: 'absolute',
@@ -1046,7 +1022,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       }}
                       className="h-full select-none"
                     >
-                      {/* MẶT TRƯỚC: TRANG 1 - BÌA NGOÀI MONOGRAM (Tại 0deg) */}
+
                       <div
                         style={{
                           position: 'absolute',
@@ -1061,14 +1037,14 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       >
                         <WeddingMonogramCard data={currentData} isCompact={true} />
 
-                        {/* Gáy bìa sách da/nhung mép trái */}
+
                         <div className="absolute top-0 bottom-0 left-0 w-4 sm:w-6 bg-gradient-to-r from-[#240408] via-[#4D0A13] to-[#742636] border-r border-[#D4AF37]/50 flex flex-col justify-between items-center py-2.5 z-20 shadow-[2px_0_6px_rgba(0,0,0,0.6)]">
                           <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#D4AF37]" />
                           <span className="text-[#D4AF37] text-[8px] sm:text-[10px] select-none font-serif">✦</span>
                           <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#D4AF37]" />
                         </div>
 
-                        {/* Mép giấy dày mép phải & đáy (khi sách đóng) */}
+
                         {bookSpread === 0 && (
                           <>
                             <div className="absolute top-1 bottom-1 -right-2 w-2.5 rounded-r-sm bg-gradient-to-r from-[#C2B59D] via-[#EFE7D8] to-[#DDD2C0] border-y border-r border-[#A89A80]/60 shadow-[2px_0_4px_rgba(0,0,0,0.4)] pointer-events-none" />
@@ -1076,7 +1052,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </>
                         )}
 
-                        {/* Nhãn gợi ý chạm mở */}
+
                         {bookSpread === 0 && (
                           <div className="absolute bottom-3 inset-x-0 text-center z-20 pointer-events-none">
                             <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/85 text-[#F3E0B5] text-[10px] sm:text-xs font-bold border border-[#D4AF37] shadow-2xl backdrop-blur-md animate-pulse">
@@ -1089,7 +1065,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         <div className="absolute top-0 bottom-0 left-0 w-8 bg-gradient-to-r from-black/40 to-transparent pointer-events-none z-15" />
                       </div>
 
-                      {/* MẶT SAU: TRANG 2 - NẮP REN HOA VĂN SONG HỶ & LỜI NGỎ (Tại -180deg) */}
+
                       <div
                         style={{
                           position: 'absolute',
@@ -1105,10 +1081,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       >
                         <WeddingLaceFlapPage data={currentData} isCompact={true} />
 
-                        {/* Rãnh bóng đổ gáy sách ở mép trái (tiếp giáp gáy sách) */}
+
                         <div className="absolute top-0 bottom-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none z-15" />
 
-                        {/* Nút xem to */}
+
                         <div className="absolute bottom-2 left-2 z-25">
                           <button
                             onClick={(e) => {
@@ -1121,7 +1097,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </button>
                         </div>
 
-                        {/* Gợi ý hover */}
+
                         <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
                           <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
                             ◀ Gập bìa lại
@@ -1129,7 +1105,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         </div>
                       </div>
 
-                      {/* Dynamic sheen khi lật trang */}
+
                       {flippingLeaf === 1 && (
                         <motion.div
                           initial={{ opacity: 0 }}
@@ -1140,9 +1116,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       )}
                     </motion.div>
 
-                    {/* =========================================================================
-                        LÁ LẬT 2 (LEAF 2): RUỘT 1 (Front: Trang 3 Báo Hỷ | Back: Trang 4 Tiệc Cưới)
-                       ========================================================================= */}
+
                     <motion.div
                       style={{
                         position: 'absolute',
@@ -1174,7 +1148,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       }}
                       className="h-full select-none"
                     >
-                      {/* MẶT TRƯỚC: TRANG 3 - THIỆP BÁO TIN LỄ THÀNH HÔN (Tại 0deg) */}
+
                       <div
                         style={{
                           position: 'absolute',
@@ -1189,10 +1163,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       >
                         <WeddingCeremonyCard data={currentData} isCompact={true} />
 
-                        {/* Rãnh bóng đổ gáy sách ở mép trái */}
+
                         <div className="absolute top-0 bottom-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none z-15" />
 
-                        {/* Nút xem to */}
+
                         <div className="absolute bottom-2 right-2 z-25">
                           <button
                             onClick={(e) => {
@@ -1205,7 +1179,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </button>
                         </div>
 
-                        {/* Gợi ý hover */}
+
                         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
                           <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
                             Lật tiếp theo ▶
@@ -1213,7 +1187,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         </div>
                       </div>
 
-                      {/* MẶT SAU: TRANG 4 - THIỆP MỜI TIỆC CƯỚI TRUNG TÂM (Tại -180deg) */}
+
                       <div
                         style={{
                           position: 'absolute',
@@ -1229,10 +1203,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       >
                         <WeddingReceptionCard data={currentData} guestName={guestName} onOpenRsvp={onOpenRsvp} isCompact={true} />
 
-                        {/* Rãnh bóng đổ gáy sách ở mép trái */}
+
                         <div className="absolute top-0 bottom-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none z-15" />
 
-                        {/* Nút xem to */}
+
                         <div className="absolute bottom-2 left-2 z-25">
                           <button
                             onClick={(e) => {
@@ -1245,7 +1219,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </button>
                         </div>
 
-                        {/* Gợi ý hover */}
+
                         <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
                           <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
                             ◀ Lật lùi lại
@@ -1253,7 +1227,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         </div>
                       </div>
 
-                      {/* Dynamic sheen khi lật trang */}
+
                       {flippingLeaf === 2 && (
                         <motion.div
                           initial={{ opacity: 0 }}
@@ -1264,9 +1238,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       )}
                     </motion.div>
 
-                    {/* =========================================================================
-                        LÁ LẬT 3 (LEAF 3): RUỘT 2 (Front: Trang 5 Cảm Ơn | Back: Trang 6 Bì Thư)
-                       ========================================================================= */}
+
                     <motion.div
                       style={{
                         position: 'absolute',
@@ -1298,7 +1270,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       }}
                       className="h-full select-none"
                     >
-                      {/* MẶT TRƯỚC: TRANG 5 - THIỆP CẢM ƠN (Tại 0deg) */}
+
                       <div
                         style={{
                           position: 'absolute',
@@ -1313,10 +1285,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       >
                         <WeddingThankYouCard isCompact={true} />
 
-                        {/* Rãnh bóng đổ gáy sách ở mép trái */}
+
                         <div className="absolute top-0 bottom-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none z-15" />
 
-                        {/* Nút xem to */}
+
                         <div className="absolute bottom-2 right-2 z-25">
                           <button
                             onClick={(e) => {
@@ -1329,7 +1301,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </button>
                         </div>
 
-                        {/* Gợi ý hover */}
+
                         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
                           <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
                             Lật tiếp theo ▶
@@ -1337,7 +1309,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         </div>
                       </div>
 
-                      {/* MẶT SAU: TRANG 6 - BÌ THƯ ĐÓNG MẶT TRƯỚC KÍNH MỜI (Tại -180deg) */}
+
                       <div
                         style={{
                           position: 'absolute',
@@ -1353,10 +1325,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       >
                         <WeddingEnvelopeCoverPage data={currentData} guestName={guestName} isCompact={true} />
 
-                        {/* Rãnh bóng đổ gáy sách ở mép trái */}
+
                         <div className="absolute top-0 bottom-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-black/60 via-black/20 to-transparent pointer-events-none z-15" />
 
-                        {/* Nút xem to */}
+
                         <div className="absolute bottom-2 left-2 z-25">
                           <button
                             onClick={(e) => {
@@ -1369,7 +1341,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </button>
                         </div>
 
-                        {/* Gợi ý hover */}
+
                         <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
                           <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
                             ◀ Lật lùi lại
@@ -1377,7 +1349,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         </div>
                       </div>
 
-                      {/* Dynamic sheen khi lật trang */}
+
                       {flippingLeaf === 3 && (
                         <motion.div
                           initial={{ opacity: 0 }}
@@ -1388,7 +1360,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       )}
                     </motion.div>
 
-                    {/* TRỤC GÁY SÁCH Ở CHÍNH GIỮA (CENTER SPINE GROOVE) */}
+
                     {bookSpread > 0 && (
                       <>
                         <div className="absolute top-0 bottom-0 left-1/2 -ml-[2px] w-[4px] bg-gradient-to-r from-[#1A0306] via-[#0D0103] to-[#1A0306] border-x border-[#D4AF37]/35 z-40 pointer-events-none shadow-2xl" />
@@ -1396,7 +1368,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </>
                     )}
 
-                    {/* DẢI RUY BĂNG LỤA VÀNG KIM KẸP SÁCH (SILK RIBBON BOOKMARK) */}
+
                     <AnimatePresence>
                       {bookSpread > 0 && (
                         <motion.div
@@ -1414,7 +1386,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       )}
                     </AnimatePresence>
 
-                    {/* BO GÓC KIM LOẠI VÀNG KIM 4 GÓC CUỐN SÁCH KHI MỞ */}
+
                     {bookSpread > 0 && (
                       <>
                         <div className="absolute top-1 left-1 w-3 sm:w-4 h-3 sm:h-4 border-t-2 border-l-2 border-[#D4AF37] rounded-tl-sm pointer-events-none z-35" />
@@ -1426,7 +1398,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   </motion.div>
                 </div>
 
-                {/* THANH ĐIỀU HƯỚNG SỐ TRANG SÁCH & LẬT TRANG TRỰC TIẾP */}
+
                 <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                   <button
                     onClick={() => goToSpread(0)}
@@ -1460,9 +1432,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
               </motion.div>
             )}
 
-            {/* =========================================================================
-                CHẾ ĐỘ 1: PHONG BÌ NẮP GẬP REN 3D & RUỘT THIỆP PHÁT HÀNG LOẠT (CHUẨN @ST 1558)
-               ========================================================================= */}
+
             {viewMode === 'envelope' && (
               <motion.div
                 key="envelope"
@@ -1480,7 +1450,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   </p>
                 )}
 
-                {/* Nút lật xem Mặt Trước / Mặt Sau (khi chưa mở thiệp) */}
+
                 {!isBifoldOpen && (
                   <div className="flex items-center gap-2 mb-2">
                     <button
@@ -1500,12 +1470,12 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   </div>
                 )}
 
-                {/* KHUNG 3D PERSPECTIVE CỦA PHONG BÌ */}
+
                 <div
                   style={{ perspective: 1400 }}
                   className="relative w-full max-w-[460px] sm:max-w-lg aspect-[16/10.5] mx-auto cursor-pointer group select-none transition-all duration-300 my-3"
                 >
-                  {/* LỚP LẬT 3D MẶT TRƯỚC / MẶT SAU (Y-Axis Flip) */}
+
                   <motion.div
                     style={{
                       transformStyle: 'preserve-3d',
@@ -1520,9 +1490,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     }}
                     className="relative w-full h-full"
                   >
-                    {/* =============================================================
-                        MẶT SAU (MẶT CÓ NẮP LẬT 3D & CON DẤU SÁP HOÀNG GIA)
-                       ============================================================= */}
+
                     <div
                       style={{
                         backfaceVisibility: 'hidden',
@@ -1531,14 +1499,14 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       className="absolute inset-0"
                       onClick={handleToggleBifold}
                     >
-                      {/* ĐÁY PHONG BÌ (Back Wall) */}
+
                       <div
                         style={{
                           background: 'linear-gradient(160deg, #6B1320 0%, #520D17 55%, #38060E 100%)',
                         }}
                         className="absolute inset-0 rounded-2xl sm:rounded-3xl border border-[#D4AF37]/60 shadow-[0_25px_60px_-10px_rgba(0,0,0,0.9),0_0_25px_rgba(212,175,55,0.15)] overflow-hidden"
                       >
-                        {/* Khung viền chỉ vàng lồng trong */}
+
                         <div className="absolute inset-2 sm:inset-3 rounded-xl sm:rounded-2xl border border-[#D4AF37]/35 pointer-events-none" />
                         <div className="absolute top-2.5 left-2.5"><RoyalCorner position="top-left" /></div>
                         <div className="absolute top-2.5 right-2.5"><RoyalCorner position="top-right" /></div>
@@ -1546,9 +1514,9 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         <div className="absolute bottom-2.5 right-2.5"><RoyalCorner position="bottom-right" /></div>
                       </div>
 
-                      {/* BỘ 4 THIỆP HOÀNG GIA HIỂN THỊ ĐẦY ĐỦ 4 THẺ — GẮN KẾT, KHÔNG LỒI, HOVER XỊN SÒ */}
+
                       <div className="absolute inset-0 z-15 pointer-events-none">
-                        {/* THẺ 1: BÁO HỶ LỄ THÀNH HÔN (Cánh trái ngoài, hiển thị rõ nét) */}
+
                         <motion.div
                           initial={false}
                           animate={
@@ -1594,7 +1562,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </div>
                         </motion.div>
 
-                        {/* THẺ 2: BÌA MONOGRAM LM & AT (Cánh trái giữa, hiển thị rõ Monogram hoàng gia) */}
+
                         <motion.div
                           initial={false}
                           animate={
@@ -1640,7 +1608,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </div>
                         </motion.div>
 
-                        {/* THẺ 4: THẺ CẢM ƠN (Cánh phải ngoài, hiển thị rõ Thank You & RSVP) */}
+
                         <motion.div
                           initial={false}
                           animate={
@@ -1686,7 +1654,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </div>
                         </motion.div>
 
-                        {/* THẺ 3: THIỆP MỜI TIỆC CƯỚI CHÍNH (Cánh phải giữa, giấy trắng nổi bật nhất) */}
+
                         <motion.div
                           initial={false}
                           animate={
@@ -1737,7 +1705,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           </div>
                         </motion.div>
 
-                        {/* Nẹp ruy băng cài chân thiệp kết nối toàn bộ bộ thiệp trong lòng phong bì */}
+
                         <div className="absolute inset-x-8 sm:inset-x-14 bottom-3 h-5 bg-gradient-to-r from-transparent via-[#5A0E18]/85 to-transparent border-t border-[#D4AF37]/35 pointer-events-none z-19 rounded-full filter drop-shadow-md flex items-center justify-center">
                           <span className="text-[7px] font-serif uppercase tracking-[0.3em] text-[#D4AF37]/70 hidden sm:inline">
                             · Royal Wedding Suite @ST 1558 ·
@@ -1745,7 +1713,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         </div>
                       </div>
 
-                      {/* NẮP PHONG BÌ LẬT 3D CHUẨN REN LƯỢN SÓNG DIE-CUT @ST 1558 (KHÔNG GÓC NHỌN, KHÔNG HỞ) */}
+
                       <motion.div
                         style={{
                           transformOrigin: 'top center',
@@ -1763,7 +1731,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         }}
                         className="absolute top-0 inset-x-0 h-[46%] pointer-events-none"
                       >
-                        {/* MẶT NGOÀI CỦA NẮP (Khi đóng): Nắp ren lượn sóng die-cut viền trắng lộ ren & con dấu sáp 3D */}
+
                         <div
                           style={{
                             backfaceVisibility: 'hidden',
@@ -1783,14 +1751,14 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                               </filter>
                             </defs>
 
-                            {/* Lớp ren trắng die-cut lượn sóng viền nắp */}
+
                             <path
                               d="M 24 0 L 476 0 Q 500 0, 500 24 Q 488 40, 469 47 Q 456 63, 438 70 Q 425 85, 406 92 Q 394 108, 375 115 Q 363 131, 344 138 Q 331 153, 313 160 Q 300 176, 281 183 Q 269 199, 250 216 Q 231 199, 219 183 Q 200 176, 187 160 Q 169 153, 156 138 Q 138 131, 125 115 Q 106 108, 94 92 Q 75 85, 62 70 Q 44 63, 31 47 Q 12 40, 0 24 Q 0 0, 24 0 Z"
                               fill="#FAF8F5"
                               filter="url(#laceShadowOuter)"
                             />
 
-                            {/* Lỗ ren tròn đục laser dọc theo viền ren trắng */}
+
                             <g fill="#741523" opacity="0.6">
                               <circle cx="482" cy="44" r="2.2" />
                               <circle cx="452" cy="67" r="2.2" />
@@ -1810,13 +1778,13 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                               <circle cx="18" cy="44" r="2.2" />
                             </g>
 
-                            {/* Lớp nắp đỏ Burgundy lượn sóng */}
+
                             <path
                               d="M 24 0 L 476 0 Q 500 0, 500 24 Q 488 40, 471 46 Q 458 62, 440 68 Q 427 84, 408 90 Q 396 106, 377 113 Q 365 129, 346 136 Q 333 151, 315 158 Q 302 174, 283 181 Q 271 197, 250 208 Q 229 197, 217 181 Q 198 174, 185 158 Q 167 151, 154 136 Q 135 129, 123 113 Q 104 106, 92 90 Q 73 84, 60 68 Q 42 62, 29 46 Q 12 40, 0 24 Q 0 0, 24 0 Z"
                               fill="url(#flapBurgundyGradOuter)"
                             />
 
-                            {/* Viền chỉ vàng dập nổi theo cánh ren */}
+
                             <path
                               d="M 26 2 L 474 2 Q 494 2, 494 24 Q 482 40, 465 46 Q 453 61, 435 68 Q 422 83, 404 89 Q 392 104, 373 111 Q 361 127, 342 134 Q 329 149, 311 156 Q 298 171, 279 178 Q 268 193, 250 203 Q 232 193, 221 178 Q 202 171, 189 156 Q 171 149, 158 134 Q 139 127, 127 111 Q 108 104, 96 89 Q 78 83, 65 68 Q 47 61, 35 46 Q 18 40, 6 24 Q 6 2, 26 2 Z"
                               fill="none"
@@ -1826,13 +1794,13 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                             />
                           </svg>
 
-                          {/* Con dấu sáp hoàng gia 3D ở chóp nhọn nắp ren */}
+
                           <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[20%] pointer-events-auto">
                             <RoyalWaxSeal isOpen={isBifoldOpen} />
                           </div>
                         </div>
 
-                        {/* MẶT TRONG CỦA NẮP (Khi lật mở 3D hướng lên trên): Nẹp ren lượn sóng die-cut & Song Hỷ trái tim vàng */}
+
                         <div
                           style={{
                             backfaceVisibility: 'hidden',
@@ -1845,7 +1813,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         </div>
                       </motion.div>
 
-                      {/* TÚI PHONG BÌ MẶT TRƯỚC (Che phần dưới của các thẻ & tạo thân phong bì liền mạch) */}
+
                       <div
                         style={{
                           background: 'linear-gradient(160deg, #6B1320 0%, #520D17 55%, #38060E 100%)',
@@ -1853,22 +1821,22 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         }}
                         className="absolute inset-0 rounded-2xl sm:rounded-3xl shadow-[0_-8px_25px_rgba(0,0,0,0.55)] flex flex-col justify-end items-center pb-3 sm:pb-5 px-3 sm:px-4 text-center z-20 overflow-hidden pointer-events-none"
                       >
-                        {/* Hoa mộc lan nghệ thuật mờ góc trái túi phong bì */}
+
                         <div className="absolute -left-4 -bottom-4 w-36 h-36 sm:w-44 sm:h-44 pointer-events-none opacity-30">
                           <MagnoliaLineArt className="w-full h-full" color="#FAF8F5" />
                         </div>
 
-                        {/* Khung viền chỉ vàng đáy túi */}
+
                         <div className="absolute inset-x-3 bottom-3 top-[36%] rounded-b-2xl border-x border-b border-[#FAF8F5]/20 pointer-events-none" />
 
-                        {/* NỘI DUNG CHỮ TRÊN PHONG BÌ — THIẾT KẾ EDITORIAL DIDOT @ST 1594 */}
+
                         <div className="relative z-10 w-full max-w-sm flex flex-col items-center">
-                          {/* Tên Cô Dâu Chú Rể Typography Serif Sang Trọng */}
+
                           <h3 className="font-serif font-bold text-base sm:text-xl md:text-2xl text-[#FAF8F5] tracking-wider uppercase filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] leading-tight">
                             {currentData.groom.fullName} & {currentData.bride.fullName}
                           </h3>
 
-                          {/* Ngày Cưới */}
+
                           <div className="flex items-center justify-center gap-2 mt-1">
                             <div className="w-6 sm:w-10 h-[0.5px] bg-[#FAF8F5]/40" />
                             <span className="font-serif text-[10px] sm:text-xs text-[#FAF8F5]/80 tracking-[0.25em] uppercase">
@@ -1877,7 +1845,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                             <div className="w-6 sm:w-10 h-[0.5px] bg-[#FAF8F5]/40" />
                           </div>
 
-                          {/* Trân Trọng Kính Mời */}
+
                           <div className="mt-1.5 pt-1.5 border-t border-[#FAF8F5]/25 w-full flex flex-wrap items-center justify-center gap-1.5">
                             <span className="text-[9px] sm:text-[10px] text-[#FAF8F5]/80 uppercase font-serif tracking-[0.18em]">
                               TRÂN TRỌNG KÍNH MỜI:
@@ -1890,9 +1858,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                     </div>
 
-                    {/* =============================================================
-                        MẶT TRƯỚC (CHUẨN MẪU ẢNH @ST 1594: VỎ BÌ THƯ MẶT TRƯỚC VỚI HOA MỘC LAN & MONOGRAM CG)
-                       ============================================================= */}
+
                     <div
                       style={{
                         backfaceVisibility: 'hidden',
@@ -1904,7 +1870,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     >
                       <WeddingEnvelopeCoverPage data={currentData} guestName={guestName} isCompact={false} />
 
-                      {/* Huy hiệu lật sang mặt nắp mở góc trên bên trái */}
+
                       <div className="absolute top-3 left-3 z-20">
                         <button
                           onClick={(e) => {
@@ -1921,7 +1887,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   </motion.div>
                 </div>
 
-                {/* THANH ĐIỀU HƯỚNG CHỌN XEM NHANH TỪNG THIỆP CON KHI ĐÃ MỞ */}
+
                 {isBifoldOpen && (
                   <motion.div
                     initial={{ opacity: 0, y: 15 }}
@@ -1936,7 +1902,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     </p>
 
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5 w-full">
-                      {/* Thẻ 1: Tiệc Cưới */}
+
                       <button
                         onClick={() => setFocusedCard('reception')}
                         className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#6B111F] border border-[#E8E3DA] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
@@ -1946,7 +1912,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         <span className="text-[9px] text-[#555] line-clamp-1">{currentData.wedding.venueName}</span>
                       </button>
 
-                      {/* Thẻ 2: Báo Hỷ */}
+
                       <button
                         onClick={() => setFocusedCard('ceremony')}
                         className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#2A080E] border border-[#E8E3DA] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
@@ -1956,7 +1922,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         <span className="text-[9px] text-[#555] line-clamp-1">Hôn Lễ Tư Gia</span>
                       </button>
 
-                      {/* Thẻ 3: Bìa Line-Art */}
+
                       <button
                         onClick={() => setFocusedCard('monogram')}
                         className="flex flex-col items-center p-2 rounded-xl bg-[#6B111F] hover:bg-[#550B17] text-[#FAF8F5] border border-[#8C1B2E] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
@@ -1966,7 +1932,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         <span className="text-[9px] text-white/70 line-clamp-1">Chân Dung Đôi</span>
                       </button>
 
-                      {/* Thẻ 4: Typography 28 12 25 */}
+
                       <button
                         onClick={() => setFocusedCard('thankyou')}
                         className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#6B111F] border border-[#E8E3DA] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
@@ -1981,9 +1947,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
               </motion.div>
             )}
 
-            {/* =========================================================================
-                CHẾ ĐỘ 3: TOÀN BỘ 6 THẺ CHUẨN MẪU ẢNH THỰC TẾ @ST 1594 (2 HÀNG X 3 CỘT)
-               ========================================================================= */}
+
             {viewMode === 'flatlay' && (
               <motion.div
                 key="flatlay"
@@ -1994,7 +1958,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                 className="w-full"
               >
                 <div className="relative rounded-2xl bg-[#09100B] p-3 sm:p-5 border border-[#8C1B2E]/60 shadow-2xl">
-                  {/* Header của Flatlay */}
+
                   <div className="flex flex-wrap items-center justify-between border-b border-white/15 pb-3 mb-4 gap-2">
                     <div className="flex items-center gap-2">
                       <span className="px-2.5 py-0.5 rounded-full bg-[#FCD34D] text-[#1a1a1a] text-[10px] sm:text-xs font-black tracking-wider shadow">
@@ -2009,9 +1973,9 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     </span>
                   </div>
 
-                  {/* Lưới 2 Hàng x 3 Cột y hệt ảnh mẫu @ST 1594 */}
+
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 items-stretch">
-                    {/* THẺ 01: BÌ THƯ MỞ NẮP V-FLAP (YOU'VE MADE OUR DAY) */}
+
                     <div
                       onClick={() => setFocusedCard('lace')}
                       className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
@@ -2029,7 +1993,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                     </div>
 
-                    {/* THẺ 02: BÌA ĐỎ CHÂN DUNG LINE-ART CẶP ĐÔI */}
+
                     <div
                       onClick={() => setFocusedCard('monogram')}
                       className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
@@ -2047,7 +2011,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                     </div>
 
-                    {/* THẺ 03: THẺ MỜI TIỆC THE ADORA CENTER */}
+
                     <div
                       onClick={() => setFocusedCard('reception')}
                       className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
@@ -2065,7 +2029,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                     </div>
 
-                    {/* THẺ 04: VỎ BÌ THƯ HOA MỘC LAN & MONOGRAM CG */}
+
                     <div
                       onClick={() => setFocusedCard('envelope_cover')}
                       className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
@@ -2083,7 +2047,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                     </div>
 
-                    {/* THẺ 05: THẺ BÁO HỶ TƯ GIA (HAI HỌ & HOA MỘC LAN) */}
+
                     <div
                       onClick={() => setFocusedCard('ceremony')}
                       className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
@@ -2101,7 +2065,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                     </div>
 
-                    {/* THẺ 06: THẺ DIDOT TYPOGRAPHY SỐ NGÀY CƯỚI 28 12 25 */}
+
                     <div
                       onClick={() => setFocusedCard('thankyou')}
                       className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
@@ -2139,7 +2103,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
             {exportError && <p className="st1594-export-error" role="alert">{exportError}</p>}
           </div>
 
-          {/* Thanh công cụ dưới đáy modal */}
+
           <div className="pt-2.5 border-t border-[#D4AF37]/25 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 px-1">
             <div className="flex items-center gap-1.5 text-white/70 text-[11px]">
               <span>Kính gửi:</span>
@@ -2192,7 +2156,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
             </div>
           </div>
 
-          {/* MODAL PHÓNG TO CHI TIẾT TỪNG THẺ (SIÊU MƯỢT VỚI SPRING MOTION & ARROW NAVIGATION) */}
+
           <AnimatePresence>
             {focusedCard && (
               <motion.div
@@ -2203,7 +2167,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                 onClick={() => setFocusedCard(null)}
                 className="absolute inset-0 z-50 bg-black/85 p-3 sm:p-6 flex flex-col items-center justify-between overflow-hidden"
               >
-                {/* Nút đóng xem to */}
+
                 <button
                   onClick={() => setFocusedCard(null)}
                   className="absolute top-3 right-3 sm:top-4 sm:right-4 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-all z-50 cursor-pointer hover:rotate-90 shadow"
@@ -2213,7 +2177,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   <X size={20} />
                 </button>
 
-                {/* Nút mũi tên chuyển thẻ trước / sau nổi ở 2 bên */}
+
                 <button
                   onClick={(e) => { e.stopPropagation(); handlePrevCard(); }}
                   className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-50 p-2 sm:p-2.5 rounded-full bg-black/60 hover:bg-black/80 border border-white/25 text-white/80 hover:text-white transition-all hover:scale-110 active:scale-95 cursor-pointer shadow-xl backdrop-blur-sm"
@@ -2231,7 +2195,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   <ChevronRight size={22} />
                 </button>
 
-                {/* Thanh tab chọn thẻ với viên thuốc trượt layoutId="activeDialogTabPill" */}
+
                 <div className="relative z-10 flex flex-wrap justify-center items-center gap-1 sm:gap-1.5 mb-2 bg-black/50 p-1 rounded-full border border-white/15 text-[9px] sm:text-xs text-white max-w-full overflow-x-auto scrollbar-none">
                   {MODAL_CARDS.map((card) => {
                     const isActive = focusedCard === card.id;
@@ -2259,7 +2223,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   })}
                 </div>
 
-                {/* Vùng hiển thị thẻ chi tiết với AnimatePresence mode="wait" */}
+
                 <div className="flex-1 w-full flex items-center justify-center py-2 overflow-y-auto scrollbar-none">
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -2302,7 +2266,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   </AnimatePresence>
                 </div>
 
-                {/* Footer chỉ dẫn phím tắt & số thứ tự thẻ */}
+
                 <div className="relative z-10 flex items-center justify-between w-full max-w-md text-[10px] text-white/60 pt-2 border-t border-white/10 px-2">
                   <span>
                     Thẻ {MODAL_CARDS.findIndex((c) => c.id === focusedCard) + 1} / {MODAL_CARDS.length}

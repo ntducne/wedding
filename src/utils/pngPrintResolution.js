@@ -1,9 +1,9 @@
-// Canvas PNG defaults to 96 DPI. Add a pHYs chunk for the actual print resolution.
+
 export function withPrintResolution(png, dpi) {
   const chunk = new Uint8Array(21);
   const view = new DataView(chunk.buffer);
   view.setUint32(0, 9);
-  chunk.set([112, 72, 89, 115], 4); // pHYs
+  chunk.set([112, 72, 89, 115], 4);
   const pixelsPerMetre = Math.round(dpi / 0.0254);
   view.setUint32(8, pixelsPerMetre);
   view.setUint32(12, pixelsPerMetre);

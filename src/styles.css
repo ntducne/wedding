@@ -56,7 +56,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   overflow-wrap: break-word;
 }
 
-/* Custom Gilded Scrollbar */
+
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -71,14 +71,14 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   background: #742636;
 }
 
-/* Metallic Gold Foil Text */
+
 .gold-gradient-text {
   background: linear-gradient(135deg, #F3E0B5 0%, #D4AF37 45%, #AA822A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Subtle Gold Metallic Borders */
+
 .gold-hairline {
   border: 1px solid rgba(212, 175, 55, 0.35);
 }
@@ -87,7 +87,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   border: 1px solid rgba(212, 175, 55, 0.18);
 }
 
-/* Glass Panels with Luxury Frosted Blur */
+
 .glass-luxury-light {
   background: rgba(255, 255, 255, 0.82);
   backdrop-filter: blur(18px);
@@ -112,14 +112,14 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   box-shadow: 0 30px 70px -15px rgba(78, 18, 30, 0.3);
 }
 
-/* Wax Seal Button / Emblem */
+
 .wax-seal-emblem {
   background: radial-gradient(circle at 35% 35%, #943044 0%, #742636 50%, #46141e 100%);
   border: 2px solid rgba(212, 175, 55, 0.7);
   box-shadow: 0 8px 24px rgba(78, 18, 30, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -3px 6px rgba(0, 0, 0, 0.5);
 }
 
-/* Calligraphy & Wedding Typography Classes */
+
 .font-calligraphy {
   font-family: "Great Vibes", "Dancing Script", cursive;
 }
@@ -128,7 +128,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   font-family: "Cormorant Garamond", Georgia, serif;
 }
 
-/* Luxury Paper Textures & Envelope Styling */
+
 .envelope-bg {
   background: linear-gradient(145deg, #7A1726 0%, #630F1C 55%, #4C0913 100%);
   box-shadow: 0 25px 60px -12px rgba(40, 5, 10, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.2) inset;
@@ -161,7 +161,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   box-shadow: 0 15px 35px -5px rgba(20, 3, 6, 0.4), 0 0 0 1px rgba(212, 175, 55, 0.35);
 }
 
-/* 3D Envelope Animation Utilities */
+
 .perspective-1000 {
   perspective: 1000px;
   -webkit-perspective: 1000px;
@@ -175,7 +175,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   -webkit-backface-visibility: hidden;
 }
 
-/* Gilded Golden Stardust Particles */
+
 @keyframes stardustFloat {
   0% {
     transform: translateY(0) rotate(0deg) scale(0.6);
@@ -199,7 +199,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   animation: stardustFloat linear infinite;
 }
 
-/* Vinyl rotation for music player */
+
 @keyframes spinSlow {
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
@@ -209,7 +209,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   animation: spinSlow 14s linear infinite;
 }
 
-/* Gilded Shimmer Keyframe */
+
 @keyframes goldGlint {
   0%, 100% { opacity: 0.4; }
   50% { opacity: 1; }
@@ -219,7 +219,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   animation: goldGlint 3s ease-in-out infinite;
 }
 
-/* Editorial Vignette & Hero Gradients */
+
 .hero-editorial-gradient {
   background: linear-gradient(
     180deg,
@@ -230,7 +230,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   );
 }
 
-/* Luxury Card Hover */
+
 .editorial-hover {
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -251,7 +251,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   }
 }
 
-/* Shared HeroUI field theme, including popovers rendered outside the form. */
+
 .wedding-field,
 .wedding-select-popover {
   --accent: #742636;
@@ -339,7 +339,7 @@ section[id] { scroll-margin-top: 6rem; }
   }
 }
 
-/* Animate.css entrances replay whenever content re-enters the viewport. */
+
 .wedding-reveal {
   --animate-duration: 650ms;
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);

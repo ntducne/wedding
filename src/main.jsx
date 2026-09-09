@@ -43,14 +43,14 @@ import {
   NAV_CONFIG,
 } from './config';
 
-// Đồng bộ title & meta description với COUPLE_CONFIG (runtime)
+
 document.title = `${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName} — Thiệp Cưới Hạnh Phúc · ${WEDDING_CONFIG.dateCompact}`;
 const metaDesc = document.querySelector('meta[name="description"]');
 if (metaDesc) {
   metaDesc.setAttribute('content', `Trân trọng kính mời quý khách đến dự Lễ Thành Hôn của ${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName} · ${WEDDING_CONFIG.dateCompact} tại ${EVENTS_CONFIG.reception.locationName}`);
 }
 
-// Rich Web Audio Romantic Piano Synthesizer (Canon in D Chords)
+
 class LuxuryAudioEngine {
   constructor() {
     this.ctx = null;
@@ -71,11 +71,11 @@ class LuxuryAudioEngine {
   playPianoHarmonic(freq, time, duration = 2.8, gainLevel = 0.085) {
     if (!this.ctx) return;
     try {
-      // Primary fundamental sine wave
+
       const osc = this.ctx.createOscillator();
       const gain = this.ctx.createGain();
 
-      // Subtle harmonic overtone for warm acoustic bell/piano timbre
+
       const overtone = this.ctx.createOscillator();
       const overtoneGain = this.ctx.createGain();
 
@@ -110,16 +110,16 @@ class LuxuryAudioEngine {
   start() {
     this.init();
     this.isPlaying = true;
-    // Pachelbel Canon Chord Progression (D - A - Bm - F#m - G - D - G - A)
+
     const melody = [
-      [293.66, 369.99, 440.00, 587.33], // D maj
-      [220.00, 329.63, 440.00, 554.37], // A maj
-      [246.94, 369.99, 440.00, 493.88], // B min
-      [185.00, 277.18, 369.99, 440.00], // F# min
-      [196.00, 293.66, 392.00, 493.88], // G maj
-      [293.66, 369.99, 440.00, 587.33], // D maj
-      [196.00, 293.66, 392.00, 493.88], // G maj
-      [220.00, 329.63, 440.00, 554.37], // A maj
+      [293.66, 369.99, 440.00, 587.33],
+      [220.00, 329.63, 440.00, 554.37],
+      [246.94, 369.99, 440.00, 493.88],
+      [185.00, 277.18, 369.99, 440.00],
+      [196.00, 293.66, 392.00, 493.88],
+      [293.66, 369.99, 440.00, 587.33],
+      [196.00, 293.66, 392.00, 493.88],
+      [220.00, 329.63, 440.00, 554.37],
     ];
     let chordIdx = 0;
     let arpeggioStep = 0;
@@ -161,7 +161,7 @@ class LuxuryAudioEngine {
 
 const audioPlayer = new LuxuryAudioEngine();
 
-// Floating Golden Stardust & Delicate Rose Shimmer
+
 const GoldenStardust = memo(function GoldenStardust() {
   const reducedMotion = useReducedMotion();
   const particles = useMemo(() => {
@@ -218,7 +218,7 @@ const GoldenStardust = memo(function GoldenStardust() {
   );
 });
 
-// Royal Countdown Timer
+
 function LuxuryCountdown() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
@@ -267,12 +267,12 @@ function LuxuryCountdown() {
   );
 }
 
-// Royal Envelope Interactive Modal ("Mở Thiệp Mời Hoàng Gia @ST 1558")
+
 function RoyalEnvelopeModal({ isOpen, onClose, onOpenRsvp, onExitComplete }) {
   return <RoyalEnvelopeST1558 isOpen={isOpen} onClose={onClose} onOpenRsvp={onOpenRsvp} onExitComplete={onExitComplete} />;
 }
 
-// Lightbox Component
+
 function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total }) {
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -350,7 +350,7 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
             <h4 className="font-serif text-xl sm:text-2xl font-light mt-1 text-[#FAF8F5]">{photo.title}</h4>
             <p className="text-xs text-white/70 mt-1 font-light max-w-lg mx-auto">{photo.caption}</p>
 
-            {/* Mobile Touch Navigation Buttons */}
+
             <div className="flex sm:hidden items-center justify-center gap-4 mt-4">
               <button
                 onClick={(e) => {
@@ -378,7 +378,7 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
   );
 }
 
-// RSVP Modal
+
 function RoyalRSVPModal({ isOpen, onClose }) {
   const [formData, setFormData] = useState({
     name: '',
@@ -518,7 +518,7 @@ function RoyalRSVPModal({ isOpen, onClose }) {
                   </p>
                 </div>
 
-                {/* Thông báo nếu API lỗi */}
+
                 {errorMessage && (
                   <motion.div
                     initial={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -716,9 +716,9 @@ const Guestbook = memo(function Guestbook() {
         </p>
       </div>
 
-      {/* Input Form */}
+
       <div className="glass-luxury-light rounded-3xl p-6 sm:p-10 gold-hairline shadow-2xl">
-        {/* Thông báo lỗi nếu API thất bại */}
+
         {wishErrorMessage && (
           <motion.div
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -747,7 +747,7 @@ const Guestbook = memo(function Guestbook() {
           </motion.div>
         )}
 
-        {/* Thông báo thành công */}
+
         {wishSuccessMessage && (
           <motion.div
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
@@ -866,7 +866,7 @@ export default function App() {
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
 
-    // Tự động mở phong bì nếu link chia sẻ có ?open=1 hoặc ?invite=1
+
     const params = new URLSearchParams(window.location.search);
     if (params.get('open') === '1' || params.get('envelope') === '1' || params.get('invite') === '1' || params.get('thiep') === '1') {
       setIsEnvelopeOpen(true);
@@ -905,7 +905,7 @@ export default function App() {
   const heroContentY = useTransform(smoothProgress, [0, 1], ['0%', '22%']);
   const heroOpacity = useTransform(smoothProgress, [0, 0.75], [1, 0]);
 
-  // Gallery Photos
+
   const galleryPhotos = GALLERY_CONFIG.photos;
 
   const filteredPhotos = useMemo(() => {
@@ -934,10 +934,10 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-[#FAF8F5] text-[#1A241D]">
-      {/* Floating Golden Stardust */}
+
       <GoldenStardust />
 
-      {/* Floating Luxury Audio & RSVP Pill */}
+
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5">
         <motion.button
           whileHover={{ scale: 1.05 }}
@@ -975,7 +975,7 @@ export default function App() {
         </motion.button>
       </div>
 
-      {/* Floating Island Capsule Header */}
+
       <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 sm:pt-5 pointer-events-none transition-colors duration-500">
         <div
           className={`pointer-events-auto max-w-6xl mx-auto rounded-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between transition-colors duration-500 shadow-2xl ${isScrolled
@@ -983,7 +983,7 @@ export default function App() {
               : 'bg-black/35 backdrop-blur-xl border border-white/20 text-white shadow-[0_10px_30px_rgba(0,0,0,0.3)]'
             }`}
         >
-          {/* Logo */}
+
           <button
             onClick={() => scrollTo('#home')}
             className="flex items-center gap-2 text-left group shrink-0 whitespace-nowrap"
@@ -1001,7 +1001,7 @@ export default function App() {
             </div>
           </button>
 
-          {/* Desktop Navigation Links */}
+
           <nav className="hidden xl:flex items-center gap-4 2xl:gap-7 shrink-0">
             {NAV_CONFIG.map(({ href, label }) => (
               <button
@@ -1015,7 +1015,7 @@ export default function App() {
             ))}
           </nav>
 
-          {/* Right Actions */}
+
           <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <button
               onClick={() => setIsEnvelopeOpen(true)}
@@ -1032,7 +1032,7 @@ export default function App() {
               Hồi Âm
             </button>
 
-            {/* Mobile Menu Trigger */}
+
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className="p-2 rounded-full hover:bg-white/10 text-white xl:hidden transition-colors shrink-0"
@@ -1043,7 +1043,7 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Dropdown Drop Drawer */}
+
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
@@ -1078,13 +1078,13 @@ export default function App() {
         </AnimatePresence>
       </header>
 
-      {/* 1. HERO SECTION — VOGUE WEDDINGS EDITORIAL */}
+
       <section
         ref={heroRef}
         id="home"
         className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-20"
       >
-        {/* Parallax Hero Background */}
+
         <motion.div
           style={{ y: reducedMotion ? 0 : heroImageY }}
           className="absolute inset-0 -top-[12%] h-[124%] w-full"
@@ -1100,7 +1100,7 @@ export default function App() {
           <div className="hero-editorial-gradient absolute inset-0" />
         </motion.div>
 
-        {/* Editorial Cover Content */}
+
         <motion.div
           style={{ y: reducedMotion ? 0 : heroContentY, opacity: reducedMotion ? 1 : heroOpacity }}
           className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center text-white flex flex-col items-center w-full"
@@ -1134,7 +1134,7 @@ export default function App() {
             <span className="font-serif text-lg sm:text-3xl font-light whitespace-nowrap">{WEDDING_CONFIG.dayOfWeek}</span>
           </Reveal>
 
-          {/* Luxury Countdown */}
+
           <div className="w-full">
             <LuxuryCountdown />
           </div>
@@ -1159,7 +1159,7 @@ export default function App() {
         </motion.div>
       </section>
 
-      {/* 2. COUPLE SECTION — HAUTE COUTURE ARCH FRAMES */}
+
       <section id="couple" className="py-20 sm:py-32 md:py-36 px-4 sm:px-8 max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#D4AF37] block mb-2">
@@ -1179,7 +1179,7 @@ export default function App() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-stretch">
-          {/* Groom Card */}
+
           <Reveal delay={0}
             whileHover={{ y: -6 }}
             className="glass-luxury-light rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col items-center text-center relative overflow-hidden"
@@ -1218,7 +1218,7 @@ export default function App() {
             </div>
           </Reveal>
 
-          {/* Bride Card */}
+
           <Reveal delay={0.2}
             whileHover={{ y: -6 }}
             className="glass-luxury-light rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col items-center text-center relative overflow-hidden"
@@ -1260,7 +1260,7 @@ export default function App() {
       </section>
 
 
-      {/* 3. LOVE STORY CHRONICLE */}
+
       <section id="story" className="py-28 sm:py-36 bg-[#F4EFE6] relative">
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
@@ -1280,9 +1280,9 @@ export default function App() {
             </p>
           </div>
 
-          {/* Timeline Nodes */}
+
           <div className="relative">
-            {/* Responsive Spine Line: left-5 on mobile, center on md */}
+
             <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-[1px] bg-[#D4AF37]/50 -translate-x-1/2" />
 
             <div className="space-y-8 sm:space-y-14">
@@ -1315,7 +1315,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  {/* Marker point on the spine line */}
+
                   <div className="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 z-10 flex items-center justify-center">
                     <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#0E1712] text-[#D4AF37] flex items-center justify-center shadow-md gold-hairline ring-4 ring-[#F4EFE6]">
                       <Crown size={12} />
@@ -1330,7 +1330,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 4. WEDDING EVENTS & ITINERARY */}
+
       <section id="event" className="py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
         <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#D4AF37] block mb-2">
@@ -1350,7 +1350,7 @@ export default function App() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-stretch mb-16">
-          {/* Ceremony Card */}
+
           <Reveal delay={0}
             className="rounded-3xl overflow-hidden glass-luxury-light gold-hairline shadow-2xl flex flex-col"
           >
@@ -1407,7 +1407,7 @@ export default function App() {
             </div>
           </Reveal>
 
-          {/* Reception Card */}
+
           <Reveal delay={0.15}
             className="rounded-3xl overflow-hidden glass-luxury-light gold-hairline shadow-2xl flex flex-col"
           >
@@ -1476,7 +1476,7 @@ export default function App() {
           </Reveal>
         </div>
 
-        {/* Haute Couture Dress Code Palette */}
+
         <Reveal delay={0}
           className="glass-luxury-light rounded-3xl p-8 sm:p-12 gold-hairline max-w-3xl mx-auto text-center shadow-xl"
         >
@@ -1505,7 +1505,7 @@ export default function App() {
         </Reveal>
       </section>
 
-      {/* 5. PHOTO GALLERY & LIGHTBOX */}
+
       <section id="gallery" className="py-28 sm:py-36 bg-[#F4EFE6]">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
@@ -1524,7 +1524,7 @@ export default function App() {
               Những thước phim tình yêu đong đầy cảm xúc, ghi dấu bước ngoặt trọng đại nhất của hai chúng mình.
             </p>
 
-            {/* Category Filter Tabs */}
+
             <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
               {GALLERY_CONFIG.categories.map((tab) => (
                 <button
@@ -1541,7 +1541,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Photo Grid */}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             <AnimatePresence initial={false} mode="popLayout">
               {filteredPhotos.map((photo, index) => (
@@ -1578,7 +1578,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* Lightbox Modal */}
+
       <AnimatePresence>
         {activeLightboxIndex !== null && (
           <LuxuryLightbox
@@ -1601,10 +1601,10 @@ export default function App() {
 
       </AnimatePresence>
 
-      {/* 6. GUESTBOOK & WISHES */}
+
       <Guestbook />
 
-      {/* 7. WEDDING GIFT BOX — VIP BLACK & GOLD CARD */}
+
       <section id="gift" className="py-28 sm:py-36 bg-[#F4EFE6]">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
@@ -1624,7 +1624,7 @@ export default function App() {
             </p>
           </div>
 
-          {/* Toggle Tabs */}
+
           <div className="flex justify-center mb-8 sm:mb-10 px-2">
             <div className="inline-flex p-1 sm:p-1.5 rounded-full bg-white gold-hairline shadow-md max-w-full">
               <button
@@ -1648,7 +1648,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* VIP Black & Gold Metal Card */}
+
           <div className="max-w-md mx-auto">
             <AnimatePresence mode="wait" initial={false}>
               {activeGiftTab === 'groom' ? (
@@ -1671,7 +1671,7 @@ export default function App() {
                     {GIFT_CONFIG.groom.accountHolder}
                   </h3>
 
-                  {/* QR Code Container */}
+
                   <div className="w-44 h-44 sm:w-52 sm:h-52 mx-auto bg-white p-3 rounded-2xl shadow-xl border-2 border-[#D4AF37]/50 mb-6 flex items-center justify-center">
                     <img
                       loading="lazy"
@@ -1717,7 +1717,7 @@ export default function App() {
                     {GIFT_CONFIG.bride.accountHolder}
                   </h3>
 
-                  {/* QR Code Container */}
+
                   <div className="w-44 h-44 sm:w-52 sm:h-52 mx-auto bg-white p-3 rounded-2xl shadow-xl border-2 border-[#D4AF37]/50 mb-6 flex items-center justify-center">
                     <img
                       loading="lazy"
@@ -1750,7 +1750,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 8. CALL TO ACTION & WAX SEAL FINALE */}
+
       <section className="py-28 sm:py-36 bg-[#0E1712] text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#D4AF37]/10 to-transparent pointer-events-none" />
         <div className="max-w-3xl mx-auto px-5 sm:px-8 relative z-10">
@@ -1788,7 +1788,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* 9. FOOTER */}
+
       <footer className="py-16 text-center text-[#556358] bg-[#FAF8F5] border-t border-[#D4AF37]/25">
         <div className="font-serif text-3xl font-light tracking-widest text-[#0E1712] mb-3">
           {COUPLE_CONFIG.groom.nickName} <span className="font-script text-3xl text-[#D4AF37] font-normal">&</span> {COUPLE_CONFIG.bride.nickName}
@@ -1801,7 +1801,7 @@ export default function App() {
         </span>
       </footer>
 
-      {/* Royal Envelope Modal */}
+
       <RoyalEnvelopeModal
         isOpen={isEnvelopeOpen}
         onExitComplete={() => { if (!isEnvelopeOpen) setIsEnvelopePresent(false); }}
@@ -1809,7 +1809,7 @@ export default function App() {
         onOpenRsvp={() => setIsRsvpOpen(true)}
       />
 
-      {/* RSVP Modal Dialog */}
+
       <RoyalRSVPModal isOpen={isRsvpOpen} onClose={() => setIsRsvpOpen(false)} />
     </div>
   );

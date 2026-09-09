@@ -1,13 +1,6 @@
-/**
- * WEDDING INVITATION CONFIGURATION FILE
- * Tệp cấu hình thông tin đám cưới — Hoàng Minh & Ngọc An
- * 
- * Toàn bộ thông tin hiển thị trên website (tên, ngày giờ, địa điểm, chuyện tình,
- * thư viện ảnh, tài khoản mừng cưới, dress code, RSVP...) đều được quản lý tập trung tại đây.
- * Bạn có thể dễ dàng tùy biến thông tin tại tệp này mà không cần can thiệp vào mã nguồn giao diện.
- */
 
-// 1. THÔNG TIN CẶP ĐÔI (COUPLE INFORMATION)
+
+
 export const COUPLE_CONFIG = {
   groom: {
     fullName: 'Nguyễn Hoàng Minh',
@@ -41,7 +34,7 @@ export const COUPLE_CONFIG = {
   },
 };
 
-// Dữ liệu mẫu chuẩn xác theo mẫu thiệp @ST 1517 trong ảnh chụp thực tế
+
 export const ST1517_SAMPLE_CONFIG = {
   groom: {
     fullName: 'NGUYỄN QUỐC CƯỜNG',
@@ -86,7 +79,7 @@ export const ST1517_SAMPLE_CONFIG = {
   },
 };
 
-// Dữ liệu mẫu thiệp @ST 1558
+
 export const ST1558_SAMPLE_CONFIG = {
   groom: {
     fullName: 'Lê Minh',
@@ -122,31 +115,31 @@ export const ST1558_SAMPLE_CONFIG = {
   },
 };
 
-// 2. NGÀY VÀ THỜI GIAN ĐÁM CƯỚI (WEDDING DATE & TIME)
+
 export const WEDDING_CONFIG = {
-  // Mốc thời gian kích hoạt bộ đếm ngược (ISO format)
+
   targetDate: new Date('2026-12-12T16:30:00+07:00'),
-  
-  // Hiển thị ngày trên Hero & Dải băng
+
+
   day: '12',
   monthYear: 'THÁNG MƯỜI HAI · 2026',
   dayOfWeek: 'THỨ BẢY',
   dateCompact: '12.12.2026',
   timeCompact: '12.12',
   lunarDate: 'Tức ngày 04 tháng 11 năm Bính Ngọ',
-  
-  // Thông điệp & Châm ngôn tình yêu
+
+
   editionBadge: 'EDITION N° 12 · TRÂN TRỌNG KÍNH MỜI',
   romanticQuote: '“Hạnh phúc lớn nhất của cuộc đời là tìm được một người cùng ta già đi.”',
   invitationMessage: '“Sự hiện diện của Quý khách là niềm vinh hạnh to lớn và lời chúc phúc quý giá nhất cho khởi đầu hôn nhân của chúng mình.”',
   footerQuote: '“Tình yêu chân thật không bao giờ có hồi kết. Nó chỉ ngày một sâu đậm hơn theo năm tháng.”',
   footerLocationTag: '12 · 12 · 2026 — WHITE PALACE, TP. HỒ CHÍ MINH',
-  
-  // Ảnh nền chính của bìa tạp chí Hero
+
+
   heroImage: '/assets/wedding-hero.png',
 };
 
-// 3. CÁC SỰ KIỆN & LỄ CƯỚI (WEDDING EVENTS & ITINERARY)
+
 export const EVENTS_CONFIG = {
   ceremony: {
     subtitle: 'NGHI LỄ TRUYỀN THỐNG',
@@ -179,7 +172,7 @@ export const EVENTS_CONFIG = {
   },
 };
 
-// 4. CHUYỆN TÌNH CHÚNG MÌNH (LOVE STORY CHRONICLE)
+
 export const STORY_CONFIG = [
   {
     roman: 'CHAPTER I',
@@ -218,7 +211,7 @@ export const STORY_CONFIG = [
   },
 ];
 
-// 5. ALBUM ẢNH KHOẢNH KHẮC (GALLERY PHOTOS & CATEGORIES)
+
 export const GALLERY_CONFIG = {
   categories: [
     { id: 'all', label: 'TẤT CẢ' },
@@ -266,7 +259,7 @@ export const GALLERY_CONFIG = {
   ],
 };
 
-// 6. GỢI Ý MÀU SẮC TRANG PHỤC (DRESS CODE PALETTE)
+
 export const DRESS_CODE_CONFIG = [
   { name: 'Đỏ Rượu Marsala', subtitle: 'Lụa Satin', color: '#742636', border: 'border-white/40' },
   { name: 'Be Sữa Champagne', subtitle: 'Voan Tơ', color: '#F4EFE6', border: 'border-[#D4AF37]/50' },
@@ -274,7 +267,7 @@ export const DRESS_CODE_CONFIG = [
   { name: 'Trắng Ngà Pearl', subtitle: 'Linen Cao Cấp', color: '#FFFFFF', border: 'border-[#D4AF37]/50' },
 ];
 
-// 7. HỘP MỪNG CƯỚI & TÀI KHOẢN NGÂN HÀNG (WEDDING GIFT BOX & QR)
+
 export const GIFT_CONFIG = {
   groom: {
     bankName: 'Vietcombank',
@@ -292,7 +285,7 @@ export const GIFT_CONFIG = {
   },
 };
 
-// 8. CẤU HÌNH XÁC NHẬN THAM DỰ (RSVP CONFIGURATION)
+
 export const RSVP_CONFIG = {
   apiUrl: 'https://ntducsite.vercel.app/api/wedding',
   deadline: '25.11.2026',
@@ -306,14 +299,14 @@ export const RSVP_CONFIG = {
   ],
 };
 
-// 9. NHẠC NỀN LÃNG MẠN (AUDIO CONFIGURATION)
+
 export const MUSIC_CONFIG = {
   title: 'Canon in D',
   composer: 'Johann Pachelbel',
   subtitle: 'Piano & Overtone Harmonics',
 };
 
-// 10. ĐIỀU HƯỚNG VÀ MENU (NAVIGATION LINKS)
+
 export const NAV_CONFIG = [
   { href: '#couple', label: 'Cặp Đôi', mobileLabel: 'Cô Dâu & Chú Rể' },
   { href: '#story', label: 'Chuyện Tình', mobileLabel: 'Chuyện Tình Yêu' },
@@ -323,7 +316,7 @@ export const NAV_CONFIG = [
   { href: '#gift', label: 'Mừng Cưới', mobileLabel: 'Hộp Mừng Cưới' },
 ];
 
-// 11. DỮ LIỆU LỜI CHÚC MẪU (INITIAL GUESTBOOK WISHES)
+
 export const INITIAL_WISHES = [
   {
     id: 1,
@@ -351,7 +344,7 @@ export const INITIAL_WISHES = [
   },
 ];
 
-// Export tổng hợp mặc định
+
 const weddingConfig = {
   COUPLE: COUPLE_CONFIG,
   WEDDING: WEDDING_CONFIG,
