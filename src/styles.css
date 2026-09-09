@@ -6,10 +6,14 @@
   --font-serif: "Playfair Display", Georgia, serif;
   --font-display: "Cinzel", serif;
   --font-script: "Dancing Script", cursive;
+  --font-calligraphy: "Great Vibes", cursive;
+  --font-cormorant: "Cormorant Garamond", Georgia, serif;
 
   --color-noir: #0E1712;
   --color-emerald-deep: #132219;
   --color-burgundy: #742636;
+  --color-burgundy-deep: #5A0E18;
+  --color-burgundy-rich: #6E1420;
   --color-burgundy-imperial: #4E121E;
   --color-burgundy-light: #933346;
   --color-gold: #D4AF37;
@@ -113,6 +117,62 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   background: radial-gradient(circle at 35% 35%, #943044 0%, #742636 50%, #46141e 100%);
   border: 2px solid rgba(212, 175, 55, 0.7);
   box-shadow: 0 8px 24px rgba(78, 18, 30, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -3px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* Calligraphy & Wedding Typography Classes */
+.font-calligraphy {
+  font-family: "Great Vibes", "Dancing Script", cursive;
+}
+
+.font-cormorant {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Luxury Paper Textures & Envelope Styling */
+.envelope-bg {
+  background: linear-gradient(145deg, #7A1726 0%, #630F1C 55%, #4C0913 100%);
+  box-shadow: 0 25px 60px -12px rgba(40, 5, 10, 0.65), 0 0 0 1px rgba(212, 175, 55, 0.2) inset;
+}
+
+.envelope-pocket-front {
+  background: linear-gradient(180deg, #6C131F 0%, #580E18 100%);
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.25), 0 1px 0 rgba(255, 255, 255, 0.1) inset;
+}
+
+.envelope-flap-front {
+  background: linear-gradient(180deg, #7A1726 0%, #630F1C 60%, #4D0A13 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.envelope-pocket-cut {
+  background: linear-gradient(180deg, #68111D 0%, #540D17 100%);
+  clip-path: polygon(0 100%, 0 25%, 50% 68%, 100% 25%, 100% 100%);
+}
+
+.paper-card-white {
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(240, 230, 215, 0.3) 1px, transparent 0);
+  background-size: 24px 24px;
+  box-shadow: 0 15px 35px -5px rgba(26, 36, 29, 0.12), 0 0 0 1px rgba(212, 175, 55, 0.3);
+}
+
+.paper-card-burgundy {
+  background: linear-gradient(150deg, #741724 0%, #5E0F1B 60%, #480913 100%);
+  box-shadow: 0 15px 35px -5px rgba(20, 3, 6, 0.4), 0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+
+/* 3D Envelope Animation Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+  -webkit-perspective: 1000px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* Gilded Golden Stardust Particles */

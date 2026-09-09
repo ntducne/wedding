@@ -18,6 +18,11 @@ export const COUPLE_CONFIG = {
     bio: '“Một người bạn đời điềm tĩnh, ấm áp và luôn muốn tạo dựng một mái ấm bình yên cho người mình yêu thương nhất.”',
     traits: ['Xử Nữ', 'Kiến Trúc Sư', 'Yêu Trà Đạo'],
     avatar: '/assets/groom.jpg',
+    parents: {
+      father: 'Ông Nguyễn Văn Hùng',
+      mother: 'Bà Lê Thị Mỹ Lan',
+      address: 'Quận Phú Nhuận, TP. Hồ Chí Minh',
+    },
   },
   bride: {
     fullName: 'Trần Ngọc An',
@@ -28,6 +33,92 @@ export const COUPLE_CONFIG = {
     bio: '“Cô gái mang trái tim thuần khiết, yêu cái đẹp, nghệ thuật và nụ cười rạng ngời như đóa bạch trà đầu hạ.”',
     traits: ['Cự Giải', 'Nhà Thiết Kế', 'Yêu Hoa Cỏ'],
     avatar: '/assets/bride.jpg',
+    parents: {
+      father: 'Ông Trần Văn Quang',
+      mother: 'Bà Hoàng Thị Mai',
+      address: 'TP. Thủ Đức, TP. Hồ Chí Minh',
+    },
+  },
+};
+
+// Dữ liệu mẫu chuẩn xác theo mẫu thiệp @ST 1517 trong ảnh chụp thực tế
+export const ST1517_SAMPLE_CONFIG = {
+  groom: {
+    fullName: 'NGUYỄN QUỐC CƯỜNG',
+    shortName: 'QUỐC CƯỜNG',
+    title: 'Trưởng Nam',
+    parents: {
+      father: 'Ông NGUYỄN VĂN HÀ',
+      mother: 'Bà PHÙNG NGỌC THU',
+      address: 'Quận 10, TP.HCM',
+    },
+  },
+  bride: {
+    fullName: 'PHẠM CHÂU GIANG',
+    shortName: 'CHÂU GIANG',
+    title: 'Thứ Nữ',
+    parents: {
+      father: 'Ông PHẠM TUẤN ANH',
+      mother: 'Bà HỒ THỊ BÍCH NGỌC',
+      address: 'Quận 2, TP.HCM',
+    },
+  },
+  wedding: {
+    day: '28',
+    month: '12',
+    year: '2025',
+    yearShort: '25',
+    dayOfWeek: 'Chủ Nhật',
+    dateCompact: '28 . 12 . 2025',
+    lunarDate: 'Nhằm ngày 10 tháng 11 năm Ất Tỵ',
+    ceremonyTime: '10 giờ 00',
+    ceremonyLocation: 'Tư Gia',
+    receptionTime: '19 giờ 00',
+    venueName: 'THE ADORA CENTER',
+    hallName: 'OPAL - GROUND FLOOR',
+    address: '421 Ngô Gia Tự, Phường 9, Quận 5, TP. HCM',
+    timeline: [
+      { time: '18:00', title: 'Đón Khách', desc: 'Welcome & Photo Booth' },
+      { time: '19:00', title: 'Làm Lễ', desc: 'Wedding Ceremony' },
+      { time: '19:15', title: 'Khai Tiệc', desc: 'Dinner & Toast' },
+    ],
+    envelopeQuote: "you've\nmade\nour day.",
+  },
+};
+
+// Dữ liệu mẫu thiệp @ST 1558
+export const ST1558_SAMPLE_CONFIG = {
+  groom: {
+    fullName: 'Lê Minh',
+    shortName: 'Lê Minh',
+    parents: {
+      father: 'Ông Lê Văn Hùng',
+      mother: 'Bà Nguyễn Thị Mỹ Lan',
+      address: 'K701/49 Nguyễn Văn Linh, Thạc Gián, Thanh Khê, TP. Đà Nẵng',
+    },
+  },
+  bride: {
+    fullName: 'Nguyễn Thị Anh Thi',
+    shortName: 'Anh Thi',
+    parents: {
+      father: 'Ông Nguyễn Văn Quang',
+      mother: 'Bà Hồ Thị Mường',
+      address: '26 Phú Hưng Phú, Nam Đông, Thừa Thiên Huế',
+    },
+  },
+  wedding: {
+    day: '14',
+    month: '07',
+    year: '2024',
+    dayOfWeek: 'CHỦ NHẬT',
+    dateCompact: '14. 07. 2024',
+    lunarDate: 'Nhằm ngày 09 tháng 06 năm Giáp Thìn',
+    ceremonyTime: '10 Giờ 30',
+    ceremonyLocation: 'Tư Gia',
+    receptionTime: '17 GIỜ 00',
+    venueName: 'For You Palace',
+    hallName: 'Sảnh Rose',
+    address: 'Công viên trung tâm, Đường 2/9, Hòa Cường Bắc, Hải Châu, TP. Đà Nẵng',
   },
 };
 
@@ -79,7 +170,12 @@ export const EVENTS_CONFIG = {
     venueDetails: 'Sảnh Grand Ballroom · 194 Hoàng Văn Thụ, Phường 9, Quận Phú Nhuận, TP. HCM',
     address: '194 Hoàng Văn Thụ, Phường 9, Phú Nhuận, TP. HCM',
     googleMapsUrl: 'https://maps.google.com/?q=White+Palace+Hoang+Van+Thu+Phu+Nhuan',
-    googleCalendarUrl: 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Lễ+Cưới+Hoàng+Minh+%26+Ngọc+An&dates=20261212T093000Z/20261212T140000Z&details=Trân+trọng+kính+mời+quý+khách+đến+dự+tiệc+cưới+của+Hoàng+Minh+và+Ngọc+An!&location=White+Palace+194+Hoang+Van+Thu+Phu+Nhuan',
+    get googleCalendarUrl() {
+      const title = encodeURIComponent(`Lễ Cưới ${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName}`);
+      const details = encodeURIComponent(`Trân trọng kính mời quý khách đến dự tiệc cưới của ${COUPLE_CONFIG.groom.shortName} và ${COUPLE_CONFIG.bride.shortName}!`);
+      const location = encodeURIComponent(`${this.locationName} ${this.address}`);
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261212T093000Z/20261212T140000Z&details=${details}&location=${location}`;
+    },
   },
 };
 
@@ -145,13 +241,13 @@ export const GALLERY_CONFIG = {
     },
     {
       src: '/assets/groom.jpg',
-      title: 'Chú Rể Hoàng Minh',
+      get title() { return `Chú Rể ${COUPLE_CONFIG.groom.shortName}`; },
       caption: 'Bờ vai vững chãi và là chỗ dựa bình yên suốt cuộc đời.',
       category: 'portrait',
     },
     {
       src: '/assets/bride.jpg',
-      title: 'Cô Dâu Ngọc An',
+      get title() { return `Cô Dâu ${COUPLE_CONFIG.bride.shortName}`; },
       caption: 'Vẻ đẹp dịu dàng và nụ cười thắp sáng mọi sớm mai.',
       category: 'portrait',
     },

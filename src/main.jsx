@@ -29,6 +29,7 @@ import { Input, Label, ListBox, Select, TextArea, TextField } from '@heroui/reac
 import 'animate.css/animate.min.css';
 import './styles.css';
 import Reveal from './Reveal';
+import RoyalEnvelopeST1558 from './components/RoyalEnvelopeST1558';
 import {
   COUPLE_CONFIG,
   WEDDING_CONFIG,
@@ -41,6 +42,13 @@ import {
   MUSIC_CONFIG,
   NAV_CONFIG,
 } from './config';
+
+// Đồng bộ title & meta description với COUPLE_CONFIG (runtime)
+document.title = `${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName} — Thiệp Cưới Hạnh Phúc · ${WEDDING_CONFIG.dateCompact}`;
+const metaDesc = document.querySelector('meta[name="description"]');
+if (metaDesc) {
+  metaDesc.setAttribute('content', `Trân trọng kính mời quý khách đến dự Lễ Thành Hôn của ${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName} · ${WEDDING_CONFIG.dateCompact} tại ${EVENTS_CONFIG.reception.locationName}`);
+}
 
 // Rich Web Audio Romantic Piano Synthesizer (Canon in D Chords)
 class LuxuryAudioEngine {
@@ -259,135 +267,9 @@ function LuxuryCountdown() {
   );
 }
 
-// Royal Envelope Interactive Modal ("Mở Thiệp Mời Hoàng Gia")
-function RoyalEnvelopeModal({ isOpen, onClose }) {
-  const [isOpened, setIsOpened] = useState(false);
-
-  useEffect(() => {
-    if (!isOpen) {
-      const timer = setTimeout(() => setIsOpened(false), 350);
-      return () => clearTimeout(timer);
-    }
-  }, [isOpen]);
-
-
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 z-50 bg-[#0E1712]/85 flex items-center justify-center p-4 overflow-y-auto"
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 30 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 30 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl bg-[#FAF8F5] rounded-3xl p-4 sm:p-8 md:p-12 shadow-2xl gold-hairline my-6 text-center overflow-hidden max-h-[92vh] overflow-y-auto"
-          >
-            <button
-              onClick={onClose}
-              aria-label="Đóng"
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#1A241D]/60 hover:text-[#1A241D] p-2 rounded-full hover:bg-black/5 transition-colors z-30"
-            >
-              <X size={20} />
-            </button>
-
-            <AnimatePresence mode="wait" initial={false}>
-              {!isOpened ? (
-                /* Envelope Sealed View */
-                <motion.div key="sealed" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, y: -8 }} className="py-4 sm:py-6 flex flex-col items-center">
-                  <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.3em] sm:tracking-[0.35em] text-[#D4AF37] uppercase block mb-2 sm:mb-3">
-                    ROYAL WEDDING INVITATION
-                  </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#0E1712] font-normal mb-2">
-                    Thiệp Mời Thành Hôn
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#556358] max-w-md mx-auto mb-8 sm:mb-10 font-light px-2">
-                    Chạm vào con dấu sáp hoàng gia để mở bức thư mời trang trọng từ Minh & An.
-                  </p>
-
-                  {/* Wax Seal Click Trigger */}
-                  <motion.button
-                    whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.94 }}
-                    onClick={() => setIsOpened(true)}
-                    className="wax-seal-emblem w-24 h-24 sm:w-32 sm:h-32 rounded-full flex flex-col items-center justify-center cursor-pointer shadow-2xl relative group my-3 sm:my-4"
-                  >
-                    <Crown size={20} className="text-[#F3E0B5] mb-1" />
-                    <span className="font-serif text-xl sm:text-2xl font-bold tracking-wider text-[#FAF8F5]">
-                      {COUPLE_CONFIG.groom.nickName[0]} ✦ {COUPLE_CONFIG.bride.nickName[0]}
-                    </span>
-                    <span className="text-[7px] sm:text-[8px] tracking-[0.25em] text-[#E7CE9B] uppercase mt-0.5">
-                      {WEDDING_CONFIG.dateCompact}
-                    </span>
-                    <div className="absolute inset-0 rounded-full border border-[#D4AF37]/50 animate-ping opacity-25 pointer-events-none" />
-                  </motion.button>
-
-                  <span className="mt-6 sm:mt-8 text-xs font-semibold tracking-widest text-[#742636] uppercase flex items-center gap-2">
-                    <Sparkles size={14} /> Chạm để mở thiệp mời <Sparkles size={14} />
-                  </span>
-                </motion.div>
-              ) : (
-                /* Unsealed Golden Card View */
-                <motion.div
-                  key="opened"
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="py-2 sm:py-4"
-                >
-                  <div className="border-2 border-[#D4AF37]/40 p-4 sm:p-7 md:p-10 rounded-2xl bg-white/90 shadow-inner relative">
-                    {/* Corner Decorative Ornaments */}
-                    <div className="absolute top-2 left-2 text-[#D4AF37]/60 text-sm sm:text-lg">✦</div>
-                    <div className="absolute top-2 right-2 text-[#D4AF37]/60 text-sm sm:text-lg">✦</div>
-                    <div className="absolute bottom-2 left-2 text-[#D4AF37]/60 text-sm sm:text-lg">✦</div>
-                    <div className="absolute bottom-2 right-2 text-[#D4AF37]/60 text-sm sm:text-lg">✦</div>
-
-                    <span className="text-[9px] sm:text-[10px] font-bold tracking-[0.3em] sm:tracking-[0.35em] text-[#742636] uppercase block mb-2 sm:mb-3">
-                      TRÂN TRỌNG KÍNH MỜI
-                    </span>
-                    <h2 className="font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl text-[#0E1712] font-normal leading-tight">
-                      {COUPLE_CONFIG.groom.fullName}<br />
-                      <span className="font-script text-3xl sm:text-4xl md:text-5xl text-[#D4AF37]">&</span><br />
-                      {COUPLE_CONFIG.bride.fullName}
-                    </h2>
-
-                    <div className="my-4 sm:my-6 flex items-center justify-center gap-4 text-[#D4AF37]">
-                      <div className="h-[1px] w-12 bg-[#D4AF37]/60" />
-                      <Heart size={16} fill="currentColor" />
-                      <div className="h-[1px] w-12 bg-[#D4AF37]/60" />
-                    </div>
-
-                    <p className="font-serif italic text-sm sm:text-base md:text-lg text-[#334237] leading-relaxed max-w-md mx-auto mb-5 sm:mb-6 px-1">
-                      {WEDDING_CONFIG.invitationMessage}
-                    </p>
-
-                    <div className="bg-[#FAF8F5] p-4 rounded-xl gold-hairline-subtle text-left space-y-2 text-xs sm:text-sm text-[#334237] mb-6">
-                      <p><strong>Thời gian:</strong> {EVENTS_CONFIG.reception.time}</p>
-                      <p><strong>Địa điểm:</strong> {EVENTS_CONFIG.reception.locationName}</p>
-                      <p><strong>Địa chỉ:</strong> {EVENTS_CONFIG.reception.address}</p>
-                    </div>
-
-                    <button
-                      onClick={onClose}
-                      className="px-8 py-3 bg-[#742636] hover:bg-[#4E121E] text-white rounded-full text-xs font-semibold tracking-widest uppercase transition-colors shadow-lg"
-                    >
-                      Khám Phá Chi Tiết Website
-                    </button>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
+// Royal Envelope Interactive Modal ("Mở Thiệp Mời Hoàng Gia @ST 1558")
+function RoyalEnvelopeModal({ isOpen, onClose, onOpenRsvp, onExitComplete }) {
+  return <RoyalEnvelopeST1558 isOpen={isOpen} onClose={onClose} onOpenRsvp={onOpenRsvp} onExitComplete={onExitComplete} />;
 }
 
 // Lightbox Component
@@ -966,6 +848,10 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isRsvpOpen, setIsRsvpOpen] = useState(false);
   const [isEnvelopeOpen, setIsEnvelopeOpen] = useState(false);
+  const [isEnvelopePresent, setIsEnvelopePresent] = useState(false);
+  useEffect(() => {
+    if (isEnvelopeOpen) setIsEnvelopePresent(true);
+  }, [isEnvelopeOpen]);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
   const [copiedType, setCopiedType] = useState('');
@@ -979,10 +865,17 @@ export default function App() {
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
+
+    // Tự động mở phong bì nếu link chia sẻ có ?open=1 hoặc ?invite=1
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('open') === '1' || params.get('envelope') === '1' || params.get('invite') === '1' || params.get('thiep') === '1') {
+      setIsEnvelopeOpen(true);
+    }
+
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const hasOverlay = isRsvpOpen || isEnvelopeOpen || activeLightboxIndex !== null;
+  const hasOverlay = isRsvpOpen || isEnvelopeOpen || isEnvelopePresent || activeLightboxIndex !== null;
   useEffect(() => {
     if (!hasOverlay) return;
     const previousOverflow = document.body.style.overflow;
@@ -1741,7 +1634,7 @@ export default function App() {
                     : 'text-[#556358] hover:text-[#0E1712]'
                   }`}
               >
-                <span>Mừng Chú Rể</span> <span className="hidden sm:inline">(Hoàng Minh)</span>
+                <span>Mừng Chú Rể</span> <span className="hidden sm:inline">({COUPLE_CONFIG.groom.shortName})</span>
               </button>
               <button
                 onClick={() => setActiveGiftTab('bride')}
@@ -1750,7 +1643,7 @@ export default function App() {
                     : 'text-[#556358] hover:text-[#0E1712]'
                   }`}
               >
-                <span>Mừng Cô Dâu</span> <span className="hidden sm:inline">(Ngọc An)</span>
+                <span>Mừng Cô Dâu</span> <span className="hidden sm:inline">({COUPLE_CONFIG.bride.shortName})</span>
               </button>
             </div>
           </div>
@@ -1768,6 +1661,7 @@ export default function App() {
                 >
                   <div className="absolute top-4 right-6 text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase">
                     VIETCOMBANK
+                    {GIFT_CONFIG.groom.bankName.toUpperCase()}
                   </div>
 
                   <span className="text-[9px] font-bold tracking-[0.3em] text-[#D4AF37] uppercase block mb-1">
@@ -1908,7 +1802,12 @@ export default function App() {
       </footer>
 
       {/* Royal Envelope Modal */}
-      <RoyalEnvelopeModal isOpen={isEnvelopeOpen} onClose={() => setIsEnvelopeOpen(false)} />
+      <RoyalEnvelopeModal
+        isOpen={isEnvelopeOpen}
+        onExitComplete={() => { if (!isEnvelopeOpen) setIsEnvelopePresent(false); }}
+        onClose={() => setIsEnvelopeOpen(false)}
+        onOpenRsvp={() => setIsRsvpOpen(true)}
+      />
 
       {/* RSVP Modal Dialog */}
       <RoyalRSVPModal isOpen={isRsvpOpen} onClose={() => setIsRsvpOpen(false)} />
