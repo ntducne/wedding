@@ -162,7 +162,7 @@ export const EVENTS_CONFIG = {
     locationName: 'Trung Tâm Hội Nghị White Palace',
     venueDetails: 'Sảnh Grand Ballroom · 194 Hoàng Văn Thụ, Phường 9, Quận Phú Nhuận, TP. HCM',
     address: '194 Hoàng Văn Thụ, Phường 9, Phú Nhuận, TP. HCM',
-    googleMapsUrl: 'https://maps.google.com/?q=White+Palace+Hoang+Van+Thu+Phu+Nhuan',
+    googleMapsUrl: 'https://maps.google.com/?q=White+Palace,+194+Hoang+Van+Thu,+Phuong+9,+Phu+Nhuan,+TP.+Ho+Chi+Minh',
     get googleCalendarUrl() {
       const title = encodeURIComponent(`Lễ Cưới ${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName}`);
       const details = encodeURIComponent(`Trân trọng kính mời quý khách đến dự tiệc cưới của ${COUPLE_CONFIG.groom.shortName} và ${COUPLE_CONFIG.bride.shortName}!`);
