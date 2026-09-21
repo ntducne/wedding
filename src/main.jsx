@@ -31,6 +31,16 @@ import './styles.css';
 import Reveal from './Reveal';
 import RoyalEnvelopeST1558 from './components/RoyalEnvelopeST1558';
 import {
+  gsap,
+  ScrollTrigger,
+  initSmoothScroll,
+  destroySmoothScroll,
+  smoothScrollTo,
+  pauseScroll,
+  resumeScroll,
+} from './utils/gsapConfig';
+import WeddingMorphEmblem from './components/WeddingMorphEmblem';
+import {
   COUPLE_CONFIG,
   WEDDING_CONFIG,
   EVENTS_CONFIG,
@@ -858,6 +868,33 @@ export default function App() {
   const [activeGiftTab, setActiveGiftTab] = useState('groom');
   const [selectedGalleryTab, setSelectedGalleryTab] = useState('all');
   const [isScrolled, setIsScrolled] = useState(false);
+  const storyProgressRef = useRef(null);
+
+  // Initialize Lenis smooth scroll engine
+  useEffect(() => {
+    initSmoothScroll();
+    return () => {
+      destroySmoothScroll();
+    };
+  }, []);
+
+  // Love story timeline progress scrub with GSAP ScrollTrigger
+  useEffect(() => {
+    if (!storyProgressRef.current) return;
+    const ctx = gsap.context(() => {
+      gsap.to(storyProgressRef.current, {
+        height: '100%',
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#story',
+          start: 'top 75%',
+          end: 'bottom 85%',
+          scrub: 0.4,
+        },
+      });
+    });
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -877,20 +914,25 @@ export default function App() {
 
   const hasOverlay = isRsvpOpen || isEnvelopeOpen || isEnvelopePresent || activeLightboxIndex !== null;
   useEffect(() => {
-    if (!hasOverlay) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const handleEscape = (event) => {
-      if (event.key !== 'Escape' || event.defaultPrevented) return;
-      setIsRsvpOpen(false);
-      setIsEnvelopeOpen(false);
-      setActiveLightboxIndex(null);
-    };
-    document.addEventListener('keydown', handleEscape);
-    return () => {
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', handleEscape);
-    };
+    if (hasOverlay) {
+      pauseScroll();
+      const previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const handleEscape = (event) => {
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
+        setIsRsvpOpen(false);
+        setIsEnvelopeOpen(false);
+        setActiveLightboxIndex(null);
+      };
+      document.addEventListener('keydown', handleEscape);
+      return () => {
+        document.body.style.overflow = previousOverflow;
+        document.removeEventListener('keydown', handleEscape);
+        resumeScroll();
+      };
+    } else {
+      resumeScroll();
+    }
   }, [hasOverlay]);
 
   const heroRef = useRef(null);
@@ -925,10 +967,7 @@ export default function App() {
   };
 
   const scrollTo = (id) => {
-    const el = document.querySelector(id);
-    if (el) {
-      el.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
-    }
+    smoothScrollTo(id, { offset: -60, duration: 1.35 });
     setIsMenuOpen(false);
   };
 
@@ -988,8 +1027,14 @@ export default function App() {
             onClick={() => scrollTo('#home')}
             className="flex items-center gap-2 text-left group shrink-0 whitespace-nowrap"
           >
-            <div className="w-8 h-8 rounded-full border border-[#D4AF37]/60 bg-gradient-to-br from-[#742636] to-[#46141e] flex items-center justify-center text-[#F3E0B5] text-xs shadow-md group-hover:scale-105 transition-transform">
-              ✦
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#D4AF37]/60 bg-gradient-to-br from-[#742636] to-[#46141e] flex items-center justify-center p-0.5 shadow-md group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+              <WeddingMorphEmblem
+                className="w-full h-full"
+                autoCycle={true}
+                interval={3800}
+                strokeWidth={3.8}
+                showOuterRing={false}
+              />
             </div>
             <div className="flex items-baseline gap-1.5 whitespace-nowrap">
               <span className="font-serif text-lg sm:text-xl font-light tracking-[0.22em] text-white whitespace-nowrap">
@@ -1105,11 +1150,18 @@ export default function App() {
           style={{ y: reducedMotion ? 0 : heroContentY, opacity: reducedMotion ? 1 : heroOpacity }}
           className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center text-white flex flex-col items-center w-full"
         >
-          <Reveal delay={0}
-            className="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/10 backdrop-blur-md gold-hairline text-[9px] sm:text-[10px] font-bold tracking-[0.22em] sm:tracking-[0.35em] uppercase text-[#F3E0B5] mb-5 sm:mb-6 shadow-xl"
-          >
-            <Crown size={13} className="text-[#D4AF37]" />
-            {WEDDING_CONFIG.editionBadge}
+          <Reveal delay={0} className="flex flex-col items-center mb-5 sm:mb-6">
+            <WeddingMorphEmblem
+              className="w-16 h-16 sm:w-20 sm:h-20 mb-3.5 sm:mb-4"
+              autoCycle={true}
+              interval={3500}
+              strokeWidth={3}
+              showOuterRing={true}
+            />
+            <div className="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 sm:py-2 rounded-full bg-white/10 backdrop-blur-md gold-hairline text-[9px] sm:text-[10px] font-bold tracking-[0.22em] sm:tracking-[0.35em] uppercase text-[#F3E0B5] shadow-xl">
+              <Crown size={13} className="text-[#D4AF37]" />
+              {WEDDING_CONFIG.editionBadge}
+            </div>
           </Reveal>
 
           <Reveal as="h1" delay={0.2}
@@ -1283,7 +1335,11 @@ export default function App() {
 
           <div className="relative">
 
-            <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-[1px] bg-[#D4AF37]/50 -translate-x-1/2" />
+            <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-[1.5px] bg-[#D4AF37]/20 -translate-x-1/2" />
+            <div
+              ref={storyProgressRef}
+              className="absolute left-5 md:left-1/2 top-0 w-[2.5px] bg-gradient-to-b from-[#FFF2D1] via-[#D4AF37] to-[#742636] -translate-x-1/2 shadow-[0_0_12px_rgba(212,175,55,0.75)] origin-top h-0 pointer-events-none rounded-full"
+            />
 
             <div className="space-y-8 sm:space-y-14">
               {STORY_CONFIG.map((item, idx) => (
@@ -1754,8 +1810,14 @@ export default function App() {
       <section className="py-28 sm:py-36 bg-[#0E1712] text-white text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#D4AF37]/10 to-transparent pointer-events-none" />
         <div className="max-w-3xl mx-auto px-5 sm:px-8 relative z-10">
-          <div className="wax-seal-emblem w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-7 shadow-2xl">
-            <Crown size={28} className="text-[#D4AF37]" />
+          <div className="flex items-center justify-center mx-auto mb-7">
+            <WeddingMorphEmblem
+              className="w-20 h-20 sm:w-24 sm:h-24"
+              autoCycle={true}
+              interval={3200}
+              strokeWidth={3.4}
+              showOuterRing={true}
+            />
           </div>
 
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#D4AF37] block mb-3">

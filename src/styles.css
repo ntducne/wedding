@@ -1,5 +1,30 @@
 @import "tailwindcss";
 @import "@heroui/styles";
+@import "lenis/dist/lenis.css";
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.transform-gpu {
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.will-change-transform {
+  will-change: transform, opacity;
+}
 
 @theme {
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -178,7 +203,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
 
 @keyframes stardustFloat {
   0% {
-    transform: translateY(0) rotate(0deg) scale(0.6);
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.6);
     opacity: 0;
   }
   25% {
@@ -188,7 +213,7 @@ h1, h2, h3, h4, h5, h6, p, a, button {
     opacity: 0.9;
   }
   100% {
-    transform: translateY(-90vh) rotate(360deg) scale(1.1);
+    transform: translate3d(0, -90vh, 0) rotate(360deg) scale(1.1);
     opacity: 0;
   }
 }
@@ -197,6 +222,9 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   position: absolute;
   pointer-events: none;
   animation: stardustFloat linear infinite;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 
@@ -354,4 +382,23 @@ section[id] { scroll-margin-top: 6rem; }
     opacity: 1;
     animation: none !important;
   }
+}
+
+.modal-gold-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.45) rgba(14, 23, 18, 0.6);
+}
+.modal-gold-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.modal-gold-scrollbar::-webkit-scrollbar-track {
+  background: rgba(14, 23, 18, 0.6);
+  border-radius: 3px;
+}
+.modal-gold-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.45);
+  border-radius: 3px;
+}
+.modal-gold-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #D4AF37;
 }

@@ -1,31 +1,79 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import React, { useEffect, useRef } from 'react';
+import { gsap, ScrollTrigger } from './utils/gsapConfig';
 
+export default function Reveal({
+  as = 'div',
+  delay = 0,
+  duration = 0.95,
+  y = 35,
+  scale = 0.98,
+  blur = 4,
+  className = '',
+  style = {},
+  whileHover,
+  children,
+  stagger = 0,
+  ...props
+}) {
+  const elementRef = useRef(null);
 
-export default function Reveal({ as = 'div', delay = 0, className = '', style, whileHover, children, ...props }) {
-  const ref = useRef(null);
-  const inView = useInView(ref, { amount: 0.12 });
-  const reducedMotion = useReducedMotion();
-  const [finished, setFinished] = useState(false);
   useEffect(() => {
-    if (!inView) setFinished(false);
-  }, [inView]);
-  const visible = inView || reducedMotion;
-  const Component = motion[as];
+    const el = elementRef.current;
+    if (!el) return;
 
-  const animation = as === 'div' || whileHover ? 'animate__fadeIn' : 'animate__fadeInUp';
+    // Check prefers-reduced-motion
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReducedMotion) {
+      gsap.set(el, { opacity: 1, y: 0, scale: 1, filter: 'none' });
+      return;
+    }
+
+    // Set initial GPU-accelerated state
+    gsap.set(el, {
+      opacity: 0,
+      y: y,
+      scale: scale,
+      filter: blur > 0 ? `blur(${blur}px)` : 'none',
+      willChange: 'transform, opacity, filter',
+      force3D: true,
+    });
+
+    // Create ScrollTrigger tween
+    const trigger = ScrollTrigger.create({
+      trigger: el,
+      start: 'top 88%',
+      once: true,
+      onEnter: () => {
+        gsap.to(el, {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: duration,
+          delay: delay,
+          ease: 'power3.out',
+          clearProps: 'willChange,filter',
+        });
+      },
+    });
+
+    return () => {
+      trigger.kill();
+      gsap.killTweensOf(el);
+    };
+  }, [delay, duration, y, scale, blur]);
+
+  const Component = as;
 
   return (
     <Component
+      ref={elementRef}
+      className={`wedding-reveal transform-gpu ${className}`}
+      style={style}
       {...props}
-      ref={ref}
-      whileHover={whileHover}
-      data-reveal={visible ? 'visible' : 'pending'}
-      className={`wedding-reveal ${className} ${visible && !finished && !reducedMotion ? `animate__animated ${animation}` : ''}`}
-      style={{ ...style, animationDelay: reducedMotion ? '0s' : `${delay}s` }}
-      onAnimationEnd={(event) => {
-        if (event.target === event.currentTarget) setFinished(true);
-      }}
     >
       {children}
     </Component>

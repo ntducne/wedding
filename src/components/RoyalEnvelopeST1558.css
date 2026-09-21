@@ -1,4 +1,12 @@
-.st1594-paper{container-type:inline-size;position:relative;width:100%;height:100%;min-height:0;aspect-ratio:350/495;margin:auto;background:#690918;color:#f5e7de;overflow:hidden;box-shadow:3px 5px 9px #0003;font-family:Georgia,'Times New Roman',serif;text-align:left;border-radius:0}
+.st1594-paper{container-type:inline-size;position:relative;width:100%;height:100%;min-height:0;aspect-ratio:350/495;margin:auto;background:linear-gradient(160deg,#7A1424 0%,#600E1C 50%,#460611 100%);color:#f5e7de;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,0.45);font-family:Georgia,'Times New Roman',serif;text-align:left;border-radius:1.25rem;border:1px solid rgba(212,175,55,0.45);transition:border-color 0.3s ease,box-shadow 0.3s ease}
+.st1594-inner-frame{position:absolute;inset:3.5cqw;border-radius:calc(1.25rem - 3.5cqw);border:1px solid rgba(212,175,55,0.38);pointer-events:none;z-index:2;transition:border-color 0.3s ease}
+.st1594-inner-frame::after{content:'';position:absolute;inset:1.5cqw;border-radius:calc(1.25rem - 5cqw);border:0.5px dashed rgba(212,175,55,0.22);pointer-events:none}
+.st1594-white .st1594-inner-frame{border-color:rgba(107,17,31,0.28)}
+.st1594-white .st1594-inner-frame::after{border-color:rgba(107,17,31,0.18)}
+.st1594-envelope .st1594-inner-frame,.st1594-envelope-cover .st1594-inner-frame{display:none}
+
+.st1558-card-wrapper{border-radius:1.25rem;overflow:hidden;border:1.5px solid rgba(212,175,55,0.38);box-shadow:0 10px 25px rgba(0,0,0,0.7);transition:border-color 0.35s ease,box-shadow 0.35s ease,filter 0.35s ease}
+.st1558-card-wrapper.is-active{border-color:#F7E7CE!important;box-shadow:0 0 0 2.5px #D4AF37,0 0 30px rgba(212,175,55,0.55),0 20px 45px rgba(0,0,0,0.9)!important}
 .st1594-content{position:relative;width:100%;height:100%;min-height:139cqw;padding:8cqw;box-sizing:border-box;font-size:3.2cqw;line-height:1.25}
 .st1594-paper p,.st1594-paper h2,.st1594-paper h3,.st1594-paper h4{margin:0;font-weight:400}
 .st1594-white{background:#fffefd;color:#541321}
@@ -15,6 +23,8 @@
 .st1594-ceremony-date{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;align-items:center}.st1594-ceremony-date>div+div{border-left:1px solid #78404a;padding-left:4cqw}.st1594-ceremony-date h4{font-size:5.5cqw;text-transform:uppercase;margin:1cqw 0}.st1594-ceremony-date strong{font-size:11cqw;line-height:1;font-weight:400}
 .st1594-reception-flower{position:absolute;width:20cqw;height:48cqw;right:4cqw;top:5cqw}.st1594-reception-copy{padding-top:33cqw}.st1594-reception-copy>p:first-child{max-width:70%}.st1594-venue{font-size:8cqw;line-height:1.1;margin:5cqw 0 1.5cqw!important}.st1594-schedule{display:grid;grid-template-columns:1.2fr 1fr;gap:3cqw;margin:6cqw 0 3cqw;font-size:3.8cqw}.st1594-date{font-size:5cqw}.st1594-timeline{border-left:1px solid #f5e7de70;padding-left:3cqw;font-size:2.6cqw}.st1594-timeline p+p{margin-top:2cqw}.st1594-welcome{margin-top:5cqw!important}.st1594-signoff{font-size:8cqw;margin-top:8cqw!important}
 .st1594-thankyou .st1594-content{display:flex;align-items:center;justify-content:center;gap:3cqw}.st1594-thankyou p{font-size:15cqw;transform:rotate(-12deg);white-space:nowrap}.st1594-thankyou svg{width:23cqw;height:54cqw;flex-shrink:0}
+.st1594-timeline-card .st1594-content{padding:7cqw 6cqw;display:flex;flex-direction:column;justify-content:center}
+.st1594-guide .st1594-content{padding:7cqw 6cqw;display:flex;flex-direction:column;justify-content:center}
 .st1594-envelope{background:transparent;box-shadow:none}.st1594-envelope .st1594-content{padding:0}.st1594-envelope-shape{position:absolute;inset:0;width:100%;height:100%}.st1594-envelope-flower{position:absolute;top:20%;left:43%;width:15%;height:23%}
 .st1594-envelope-cover{aspect-ratio:550/380}.st1594-envelope-cover .st1594-content{min-height:69cqw;padding:9cqw 8cqw}.st1594-envelope-cover-flower{position:absolute;right:0;bottom:-4cqw;width:32cqw;height:72cqw}.st1594-envelope-names{position:relative;font-family:var(--font-sans),sans-serif;font-size:8cqw;font-weight:300;line-height:1.1;max-width:75%;margin:8cqw 0}.st1594-guest{position:relative;width:65%;font-size:2.9cqw}.st1594-guest p+p{min-height:7cqw;padding-top:2cqw;border-bottom:1px dotted #f5e7de80}.st1594-envelope-footer{position:relative;max-width:72%;font-size:2.6cqw;margin-top:3cqw!important;text-transform:uppercase}
 
