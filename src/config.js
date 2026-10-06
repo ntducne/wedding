@@ -3,9 +3,9 @@
 
 export const COUPLE_CONFIG = {
   groom: {
-    fullName: 'Nguyễn Hoàng Minh',
-    shortName: 'Hoàng Minh',
-    nickName: 'Minh',
+    fullName: 'Nguyễn Hữu Tùng',
+    shortName: 'Hữu Tùng',
+    nickName: 'Tùng',
     role: 'CHÚ RỂ · GROOM',
     badge: 'PORTRAIT I',
     bio: '“Một người bạn đời điềm tĩnh, ấm áp và luôn muốn tạo dựng một mái ấm bình yên cho người mình yêu thương nhất.”',
@@ -18,9 +18,9 @@ export const COUPLE_CONFIG = {
     },
   },
   bride: {
-    fullName: 'Trần Ngọc An',
-    shortName: 'Ngọc An',
-    nickName: 'An',
+    fullName: 'Trần Thị Thu Hoài',
+    shortName: 'Thu Hoài',
+    nickName: 'Hoài',
     role: 'CÔ DÂU · BRIDE',
     badge: 'PORTRAIT II',
     bio: '“Cô gái mang trái tim thuần khiết, yêu cái đẹp, nghệ thuật và nụ cười rạng ngời như đóa bạch trà đầu hạ.”',
@@ -37,8 +37,8 @@ export const COUPLE_CONFIG = {
 
 export const ST1517_SAMPLE_CONFIG = {
   groom: {
-    fullName: 'NGUYỄN QUỐC CƯỜNG',
-    shortName: 'QUỐC CƯỜNG',
+    fullName: 'NGUYỄN HỮU TÙNG',
+    shortName: 'HỮU TÙNG',
     title: 'Trưởng Nam',
     parents: {
       father: 'Ông NGUYỄN VĂN HÀ',
@@ -47,8 +47,8 @@ export const ST1517_SAMPLE_CONFIG = {
     },
   },
   bride: {
-    fullName: 'PHẠM CHÂU GIANG',
-    shortName: 'CHÂU GIANG',
+    fullName: 'TRẦN THỊ THU HOÀI',
+    shortName: 'THU HOÀI',
     title: 'Thứ Nữ',
     parents: {
       father: 'Ông PHẠM TUẤN ANH',
@@ -82,8 +82,8 @@ export const ST1517_SAMPLE_CONFIG = {
 
 export const ST1558_SAMPLE_CONFIG = {
   groom: {
-    fullName: 'Lê Minh',
-    shortName: 'Lê Minh',
+    fullName: 'Nguyễn Hữu Tùng',
+    shortName: 'Hữu Tùng',
     parents: {
       father: 'Ông Lê Văn Hùng',
       mother: 'Bà Nguyễn Thị Mỹ Lan',
@@ -91,8 +91,8 @@ export const ST1558_SAMPLE_CONFIG = {
     },
   },
   bride: {
-    fullName: 'Nguyễn Thị Anh Thi',
-    shortName: 'Anh Thi',
+    fullName: 'Trần Thị Thu Hoài',
+    shortName: 'Thu Hoài',
     parents: {
       father: 'Ông Nguyễn Văn Quang',
       mother: 'Bà Hồ Thị Mường',
@@ -118,25 +118,25 @@ export const ST1558_SAMPLE_CONFIG = {
 
 export const WEDDING_CONFIG = {
 
-  targetDate: new Date('2026-12-12T16:30:00+07:00'),
+  targetDate: new Date('2026-12-26T00:00:00+07:00'),
 
 
-  day: '12',
+  day: '26–27',
   monthYear: 'THÁNG MƯỜI HAI · 2026',
-  dayOfWeek: 'THỨ BẢY',
-  dateCompact: '12.12.2026',
-  timeCompact: '12.12',
-  lunarDate: 'Tức ngày 04 tháng 11 năm Bính Ngọ',
+  dayOfWeek: 'THỨ BẢY & CHỦ NHẬT',
+  dateCompact: '26–27.12.2026',
+  timeCompact: '26–27.12',
+  lunarDate: '',
 
 
   editionBadge: 'EDITION N° 12 · TRÂN TRỌNG KÍNH MỜI',
   romanticQuote: '“Hạnh phúc lớn nhất của cuộc đời là tìm được một người cùng ta già đi.”',
   invitationMessage: '“Sự hiện diện của Quý khách là niềm vinh hạnh to lớn và lời chúc phúc quý giá nhất cho khởi đầu hôn nhân của chúng mình.”',
   footerQuote: '“Tình yêu chân thật không bao giờ có hồi kết. Nó chỉ ngày một sâu đậm hơn theo năm tháng.”',
-  footerLocationTag: '12 · 12 · 2026 — WHITE PALACE, TP. HỒ CHÍ MINH',
+  footerLocationTag: '26–27 · 12 · 2026 — WHITE PALACE, TP. HỒ CHÍ MINH',
 
 
-  heroImage: '/assets/wedding-hero.png',
+  heroImage: '/assets/wedding-hero.jpeg',
 };
 
 
@@ -145,8 +145,8 @@ export const EVENTS_CONFIG = {
     subtitle: 'NGHI LỄ TRUYỀN THỐNG',
     title: 'Lễ Gia Tiên',
     description: 'Nghi thức báo cáo ông bà tổ tiên & gắn kết hai họ',
-    time: '09:00 — Thứ Bảy, 12.12.2026',
-    lunarTime: '(Tức ngày 04 tháng 11 năm Bính Ngọ)',
+    time: '09:00 — 26–27.12.2026',
+    lunarTime: '',
     locationName: 'Tư Gia Nhà Gái',
     address: '45 Đường số 8, Phường An Khánh, TP. Thủ Đức, TP. Hồ Chí Minh',
   },
@@ -167,7 +167,7 @@ export const EVENTS_CONFIG = {
       const title = encodeURIComponent(`Lễ Cưới ${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName}`);
       const details = encodeURIComponent(`Trân trọng kính mời quý khách đến dự tiệc cưới của ${COUPLE_CONFIG.groom.shortName} và ${COUPLE_CONFIG.bride.shortName}!`);
       const location = encodeURIComponent(`${this.locationName} ${this.address}`);
-      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261212T093000Z/20261212T140000Z&details=${details}&location=${location}`;
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261226/20261228&details=${details}&location=${location}`;
     },
   },
 };
@@ -204,7 +204,7 @@ export const STORY_CONFIG = [
   },
   {
     roman: 'CHAPTER V',
-    date: '12.12.2026',
+    date: '26–27.12.2026',
     title: 'Ngày Chung Đôi Trọn Đời',
     content: 'Khoảnh khắc thiêng liêng nhất khi chúng mình chính thức nắm tay nhau bước vào lễ đường, mở ra một hành trình hôn nhân viên mãn.',
     side: 'left',
@@ -221,7 +221,7 @@ export const GALLERY_CONFIG = {
   ],
   photos: [
     {
-      src: '/assets/wedding-hero.png',
+      src: '/assets/wedding-hero.jpeg',
       title: 'Khoảnh Khắc Bình Minh',
       caption: 'Nơi hai trái tim bắt đầu chung một nhịp đập dịu êm.',
       category: 'prewedding',
@@ -261,10 +261,10 @@ export const GALLERY_CONFIG = {
 
 
 export const DRESS_CODE_CONFIG = [
-  { name: 'Đỏ Rượu Marsala', subtitle: 'Lụa Satin', color: '#742636', border: 'border-white/40' },
-  { name: 'Be Sữa Champagne', subtitle: 'Voan Tơ', color: '#F4EFE6', border: 'border-[#D4AF37]/50' },
-  { name: 'Xanh Emerald', subtitle: 'Nhung Tuyết', color: '#132219', border: 'border-white/40' },
-  { name: 'Trắng Ngà Pearl', subtitle: 'Linen Cao Cấp', color: '#FFFFFF', border: 'border-[#D4AF37]/50' },
+  { name: 'Đỏ Rượu Marsala', subtitle: 'Lụa Satin', color: '#B33D54', border: 'border-white/40' },
+  { name: 'Be Sữa Champagne', subtitle: 'Voan Tơ', color: '#FFF1F4', border: 'border-[#BE4056]/50' },
+  { name: 'Xanh Emerald', subtitle: 'Nhung Tuyết', color: '#6B2D3D', border: 'border-white/40' },
+  { name: 'Trắng Ngà Pearl', subtitle: 'Linen Cao Cấp', color: '#FFFFFF', border: 'border-[#BE4056]/50' },
 ];
 
 
@@ -287,7 +287,7 @@ export const GIFT_CONFIG = {
 
 
 export const RSVP_CONFIG = {
-  apiUrl: 'https://ntducsite.vercel.app/api/wedding',
+  apiUrl: '/api/wedding',
   deadline: '25.11.2026',
   note: 'Vui lòng phản hồi trước ngày 25.11.2026 để chúng mình sắp xếp bàn tiệc chu đáo nhất.',
   relations: [
@@ -322,7 +322,7 @@ export const INITIAL_WISHES = [
     id: 1,
     name: 'Bảo Trâm & Minh Khang',
     relation: 'Phù dâu & Bạn thân',
-    message: 'Chúc mừng đôi bạn trẻ bước vào chương mới rực rỡ nhất! Chúc Hoàng Minh & Ngọc An một đời an yên, cùng nhau đi khắp thế gian và lúc nào cũng ngọt ngào như ngày đầu!',
+    message: 'Chúc mừng đôi bạn trẻ bước vào chương mới rực rỡ nhất! Chúc Hữu Tùng & Thu Hoài một đời an yên, cùng nhau đi khắp thế gian và lúc nào cũng ngọt ngào như ngày đầu!',
     emoji: '🥂',
     time: 'Vừa xong',
   },
@@ -338,7 +338,7 @@ export const INITIAL_WISHES = [
     id: 3,
     name: 'Quốc Tuấn & Nhóm Bạn Đại Học',
     relation: 'Hội bạn thân chú rể',
-    message: 'Chúc mừng người anh em đã tìm thấy bến đỗ bình yên của cuộc đời! Hẹn gặp cả hai ở bàn tiệc đêm 12.12 để quẩy hết mình nha!',
+    message: 'Chúc mừng người anh em đã tìm thấy bến đỗ bình yên của cuộc đời! Hẹn gặp cả hai ở bàn tiệc 26–27.12 để quẩy hết mình nha!',
     emoji: '🎉',
     time: 'Hôm qua',
   },

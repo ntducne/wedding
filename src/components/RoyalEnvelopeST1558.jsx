@@ -132,7 +132,7 @@ function RoyalCorner({ position = 'top-left' }) {
   return (
     <svg
       viewBox="0 0 36 36"
-      className={`w-5 h-5 sm:w-6 sm:h-6 pointer-events-none text-[#D4AF37] ${rotation}`}
+      className={`w-5 h-5 sm:w-6 sm:h-6 pointer-events-none text-[#BE4056] ${rotation}`}
       fill="none"
       stroke="currentColor"
     >
@@ -176,11 +176,11 @@ function RoyalWaxSeal({ isOpen = false }) {
     <div className="relative flex flex-col items-center select-none group">
       <div className="absolute -bottom-3.5 sm:-bottom-4 flex items-center justify-center pointer-events-none z-0">
         <div
-          className="w-2.5 sm:w-3 h-5 sm:h-6 bg-gradient-to-b from-[#8C1322] to-[#45070F] shadow-md transform -rotate-12 rounded-b-xs border-r border-[#D4AF37]/50"
+          className="w-2.5 sm:w-3 h-5 sm:h-6 bg-gradient-to-b from-[#8C1322] to-[#45070F] shadow-md transform -rotate-12 rounded-b-xs border-r border-[#BE4056]/50"
           style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%)' }}
         />
         <div
-          className="w-2.5 sm:w-3 h-5 sm:h-6 bg-gradient-to-b from-[#8C1322] to-[#45070F] shadow-md transform rotate-12 -ml-1 rounded-b-xs border-l border-[#D4AF37]/50"
+          className="w-2.5 sm:w-3 h-5 sm:h-6 bg-gradient-to-b from-[#8C1322] to-[#45070F] shadow-md transform rotate-12 -ml-1 rounded-b-xs border-l border-[#BE4056]/50"
           style={{ clipPath: 'polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%)' }}
         />
       </div>
@@ -191,25 +191,25 @@ function RoyalWaxSeal({ isOpen = false }) {
           background: 'radial-gradient(circle at 35% 32%, #B32034 0%, #851322 45%, #590915 80%, #35040B 100%)',
           boxShadow: '0 6px 18px rgba(0,0,0,0.75), inset 0 2px 4px rgba(255,255,255,0.4), inset 0 -3px 5px rgba(0,0,0,0.65)',
         }}
-        className="w-14 h-14 sm:w-16 sm:h-16 relative flex items-center justify-center z-10 transition-transform duration-300 group-hover:scale-105 border border-[#D4AF37]/65 shadow-2xl"
+        className="w-14 h-14 sm:w-16 sm:h-16 relative flex items-center justify-center z-10 transition-transform duration-300 group-hover:scale-105 border border-[#BE4056]/65 shadow-2xl"
       >
         <div
           ref={sealGlowRef}
-          className="absolute inset-0 rounded-full bg-[#D4AF37]/35 blur-sm pointer-events-none opacity-0 transition-opacity"
+          className="absolute inset-0 rounded-full bg-[#BE4056]/35 blur-sm pointer-events-none opacity-0 transition-opacity"
         />
 
         <div
           style={{
             boxShadow: 'inset 0 1px 3px rgba(255,255,255,0.4), inset 0 -1px 3px rgba(0,0,0,0.6)',
           }}
-          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#D4AF37]/85 flex items-center justify-center bg-gradient-to-br from-[#72101E] to-[#45070F] overflow-hidden"
+          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-[#BE4056]/85 flex items-center justify-center bg-gradient-to-br from-[#72101E] to-[#45070F] overflow-hidden"
         >
           <svg viewBox="0 0 100 100" className="w-8 h-8 sm:w-9 sm:h-9 filter drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.9)]">
             <defs>
               <linearGradient id="sealGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#FFF2D1" />
-                <stop offset="50%" stopColor="#FFE599" />
-                <stop offset="100%" stopColor="#C5A059" />
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="50%" stopColor="#FBD2DA" />
+                <stop offset="100%" stopColor="#AA3349" />
               </linearGradient>
             </defs>
             <path
@@ -221,7 +221,7 @@ function RoyalWaxSeal({ isOpen = false }) {
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            <circle cx="50" cy="50" r="2.6" fill="#FFF2D1" opacity="0.9" />
+            <circle cx="50" cy="50" r="2.6" fill="#FFFFFF" opacity="0.9" />
           </svg>
         </div>
 
@@ -229,7 +229,7 @@ function RoyalWaxSeal({ isOpen = false }) {
       </div>
 
       <div className="mt-0.5 sm:mt-1 z-20">
-        <span className="inline-flex items-center gap-1 text-[7.5px] sm:text-[9.5px] font-serif tracking-wider uppercase text-[#F3E0B5] bg-black/80 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 rounded-full border border-[#D4AF37]/50 shadow-lg group-hover:border-[#D4AF37] transition-all">
+        <span className="inline-flex items-center gap-1 text-[7.5px] sm:text-[9.5px] font-serif tracking-wider uppercase text-[#FFE5EA] bg-black/80 backdrop-blur-sm px-2 sm:px-2.5 py-0.5 rounded-full border border-[#BE4056]/50 shadow-lg group-hover:border-[#BE4056] transition-all">
           <span>✦</span>
           <span>{isOpen ? 'Thiệp Đã Mở' : 'Chạm mở thiệp'}</span>
           <span>✦</span>
@@ -240,7 +240,7 @@ function RoyalWaxSeal({ isOpen = false }) {
 }
 
 
-function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
+function ScallopedFlapLining({ logoColor = '#BE4056', pointing = 'up' }) {
   if (pointing === 'down') {
     return (
       <div className="relative w-full h-full overflow-hidden flex items-start justify-center">
@@ -259,7 +259,7 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
 
           <path
             d="M 24 0 L 476 0 Q 500 0, 500 24 Q 488 40, 469 47 Q 456 63, 438 70 Q 425 85, 406 92 Q 394 108, 375 115 Q 363 131, 344 138 Q 331 153, 313 160 Q 300 176, 281 183 Q 269 199, 250 216 Q 231 199, 219 183 Q 200 176, 187 160 Q 169 153, 156 138 Q 138 131, 125 115 Q 106 108, 94 92 Q 75 85, 62 70 Q 44 63, 31 47 Q 12 40, 0 24 Q 0 0, 24 0 Z"
-            fill="#FAF8F5"
+            fill="#FFFFFF"
             filter="url(#scallopShadowDown)"
           />
 
@@ -281,7 +281,7 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
           <path
             d="M 26 2 L 474 2 Q 494 2, 494 24 Q 482 40, 465 46 Q 453 61, 435 68 Q 422 83, 404 89 Q 392 104, 373 111 Q 361 127, 342 134 Q 329 149, 311 156 Q 298 171, 279 178 Q 268 193, 250 203 Q 232 193, 221 178 Q 202 171, 189 156 Q 171 149, 158 134 Q 139 127, 127 111 Q 108 104, 96 89 Q 78 83, 65 68 Q 47 61, 35 46 Q 18 40, 6 24 Q 6 2, 26 2 Z"
             fill="none"
-            stroke="#D4AF37"
+            stroke="#BE4056"
             strokeWidth="1.2"
             strokeOpacity="0.85"
           />
@@ -311,7 +311,7 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
 
         <path
           d="M 24 230 L 476 230 Q 500 230 500 206 Q 488 190 469 183 Q 456 167 438 160 Q 425 145 406 138 Q 394 122 375 115 Q 363 99 344 92 Q 331 77 313 70 Q 300 54 281 47 Q 269 31 250 14 Q 231 31 219 47 Q 200 54 187 70 Q 169 77 156 92 Q 138 99 125 115 Q 106 122 94 138 Q 75 145 62 160 Q 44 167 31 183 Q 12 190 0 206 Q 0 230 24 230 Z"
-          fill="#FAF8F5"
+          fill="#FFFFFF"
           filter="url(#scallopShadowUp)"
         />
 
@@ -324,7 +324,7 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
 
         <path
           d="M 40 226 L 460 226 Q 476 226 468 210 L 260 30 Q 250 18 240 30 L 32 210 Q 24 226 40 226 Z"
-          fill="#FAF8F5"
+          fill="#FFFFFF"
         />
       </svg>
 
@@ -344,7 +344,7 @@ function ScallopedFlapLining({ logoColor = '#D4AF37', pointing = 'up' }) {
 
 
 
-export function MagnoliaLineArt({ className = "w-48 h-48", color = "#FAF8F5", strokeWidth = 1.8 }) {
+export function MagnoliaLineArt({ className = "w-48 h-48", color = "#FFFFFF", strokeWidth = 1.8 }) {
   return (
     <svg viewBox="0 0 220 220" className={className} fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
       <path d="M 15,215 C 35,185 55,150 68,110 C 74,90 78,72 82,50" />
@@ -362,7 +362,7 @@ export function MagnoliaLineArt({ className = "w-48 h-48", color = "#FAF8F5", st
 }
 
 
-export function CoupleLineArt({ className = "w-40 h-52", color = "#FAF8F5", strokeWidth = 1.8 }) {
+export function CoupleLineArt({ className = "w-40 h-52", color = "#FFFFFF", strokeWidth = 1.8 }) {
   return (
     <svg viewBox="0 0 160 210" className={className} fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round">
       <path d="M 95,20 C 82,20 72,28 72,42 C 72,50 76,58 74,68 C 72,74 65,77 65,82 C 65,86 70,88 74,90 C 78,92 82,98 82,105 C 82,112 78,118 72,125" />
@@ -378,10 +378,10 @@ export function CoupleLineArt({ className = "w-40 h-52", color = "#FAF8F5", stro
 
 export function MonogramCapsule({ groomInitial = "C", brideInitial = "G", className = "w-9 h-16" }) {
   return (
-    <div className={`${className} rounded-full border border-[#FAF8F5]/80 flex flex-col items-center justify-center py-1 shadow-md bg-[#6B111F]/50 backdrop-blur-sm select-none`}>
-      <span className="font-serif text-xs sm:text-sm text-[#FAF8F5] leading-none font-semibold">{groomInitial}</span>
+    <div className={`${className} rounded-full border border-[#FFFFFF]/80 flex flex-col items-center justify-center py-1 shadow-md bg-[#6B111F]/50 backdrop-blur-sm select-none`}>
+      <span className="font-serif text-xs sm:text-sm text-[#FFFFFF] leading-none font-semibold">{groomInitial}</span>
       <div className="h-[0.5px] w-3 sm:w-3.5 bg-white/40 my-0.5"></div>
-      <span className="font-serif text-xs sm:text-sm text-[#FAF8F5] leading-none font-semibold">{brideInitial}</span>
+      <span className="font-serif text-xs sm:text-sm text-[#FFFFFF] leading-none font-semibold">{brideInitial}</span>
     </div>
   );
 }
@@ -424,7 +424,7 @@ export function WeddingReceptionCard({ data, guestName, isCompact = false }) {
           <div><p>VÀO LÚC {w.receptionTime}</p><p className="st1594-uppercase">{w.dayOfWeek}</p><p className="st1594-date">{w.day} | {w.month} | {w.year}</p></div>
           <div className="st1594-timeline"><p>♧ &nbsp; ĐÓN KHÁCH<br />&nbsp; &nbsp; {w.receptionTime}</p>{w.partyTime && <p>◎ &nbsp; NHẬP TIỆC<br />&nbsp; &nbsp; {w.partyTime}</p>}</div>
         </div>
-        <p className="st1594-lunar">({w.lunarDate})</p>
+        {w.lunarDate && <p className="st1594-lunar">({w.lunarDate})</p>}
         <p className="st1594-small st1594-uppercase st1594-welcome">Hân hạnh được đón tiếp!</p>
         <p className="st1594-script st1594-signoff">Thank you !</p>
       </div>
@@ -440,7 +440,7 @@ export function WeddingCeremonyCard({ data, isCompact = false }) {
       <div className="st1594-families">{[data.groom, data.bride].map((person, index) => <div key={index}><p>Ông/Bà</p><p>{person.parents?.father}</p><p>{person.parents?.mother}</p><p>{person.parents?.address}</p></div>)}</div>
       <p className="st1594-small st1594-uppercase">Trân trọng báo tin<br />Lễ thành hôn của con chúng tôi</p>
       <div className="st1594-couple-names"><h3>{data.groom.fullName}</h3><h3>{data.bride.fullName}</h3></div>
-      <div className="st1594-ceremony-date"><div><p className="st1594-small st1594-uppercase">Hôn lễ được cử hành tại</p><h4>{w.ceremonyLocation || 'Tư Gia'}</h4><p className="st1594-small">VÀO LÚC {w.ceremonyTime}</p></div><div><strong>{w.day}</strong><p className="st1594-small">THÁNG {w.month}/{w.year}</p><p className="st1594-lunar">({w.lunarDate})</p></div></div>
+      <div className="st1594-ceremony-date"><div><p className="st1594-small st1594-uppercase">Hôn lễ được cử hành tại</p><h4>{w.ceremonyLocation || 'Tư Gia'}</h4><p className="st1594-small">VÀO LÚC {w.ceremonyTime}</p></div><div><strong>{w.day}</strong><p className="st1594-small">THÁNG {w.month}/{w.year}</p>{w.lunarDate && <p className="st1594-lunar">({w.lunarDate})</p>}</div></div>
     </WeddingCardPaper>
   );
 }
@@ -466,42 +466,42 @@ export function WeddingTimelineCard({ data, isCompact = false }) {
     <WeddingCardPaper white className="st1594-timeline-card" isCompact={isCompact}>
       <WeddingInitials data={data} className="st1594-corner-initials" />
       <div className="text-center pt-2">
-        <span className="st1594-small st1594-uppercase tracking-[0.25em] text-[#742636] font-bold block mb-1">
+        <span className="st1594-small st1594-uppercase tracking-[0.25em] text-[#B33D54] font-bold block mb-1">
           CHƯƠNG TRÌNH HÔN LỄ
         </span>
-        <h3 className="font-serif text-[6cqw] font-bold text-[#742636] leading-tight mb-2.5 uppercase tracking-wide">
+        <h3 className="font-serif text-[6cqw] font-bold text-[#B33D54] leading-tight mb-2.5 uppercase tracking-wide">
           Wedding Timeline
         </h3>
 
-        <div className="space-y-2 text-left border-l border-[#742636]/30 ml-3 pl-3 py-0.5 text-[2.85cqw]">
+        <div className="space-y-2 text-left border-l border-[#B33D54]/30 ml-3 pl-3 py-0.5 text-[2.85cqw]">
           <div className="relative">
-            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#742636]" />
-            <strong className="text-[#742636] block">{w.ceremonyTime || '09:00'} · LỄ GIA TIÊN</strong>
-            <span className="text-[#556358] text-[2.4cqw]">Nghi thức thành hôn cử hành tại Tư Gia</span>
+            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#B33D54]" />
+            <strong className="text-[#B33D54] block">{w.ceremonyTime || '09:00'} · LỄ GIA TIÊN</strong>
+            <span className="text-[#79515C] text-[2.4cqw]">Nghi thức thành hôn cử hành tại Tư Gia</span>
           </div>
           <div className="relative">
-            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#742636]" />
-            <strong className="text-[#742636] block">{w.receptionTime || '18:00'} · ĐÓN KHÁCH</strong>
-            <span className="text-[#556358] text-[2.4cqw]">Check-in & Chụp ảnh lưu niệm tại Photobooth</span>
+            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#B33D54]" />
+            <strong className="text-[#B33D54] block">{w.receptionTime || '18:00'} · ĐÓN KHÁCH</strong>
+            <span className="text-[#79515C] text-[2.4cqw]">Check-in & Chụp ảnh lưu niệm tại Photobooth</span>
           </div>
           <div className="relative">
-            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#742636]" />
-            <strong className="text-[#742636] block">{w.partyTime || '19:15'} · LỄ CƯỚI CHÍNH THỨC</strong>
-            <span className="text-[#556358] text-[2.4cqw]">Lễ rước dâu rể, nghi thức cắt bánh & rót rượu</span>
+            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#B33D54]" />
+            <strong className="text-[#B33D54] block">{w.partyTime || '19:15'} · LỄ CƯỚI CHÍNH THỨC</strong>
+            <span className="text-[#79515C] text-[2.4cqw]">Lễ rước dâu rể, nghi thức cắt bánh & rót rượu</span>
           </div>
           <div className="relative">
-            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#742636]" />
-            <strong className="text-[#742636] block">19:45 · KHAI TIỆC MỪNG</strong>
-            <span className="text-[#556358] text-[2.4cqw]">Thưởng thức tiệc tối cùng hai bên gia đình</span>
+            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#B33D54]" />
+            <strong className="text-[#B33D54] block">19:45 · KHAI TIỆC MỪNG</strong>
+            <span className="text-[#79515C] text-[2.4cqw]">Thưởng thức tiệc tối cùng hai bên gia đình</span>
           </div>
           <div className="relative">
-            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#742636]" />
-            <strong className="text-[#742636] block">20:30 · ÂM NHẠC & AFTER PARTY</strong>
-            <span className="text-[#556358] text-[2.4cqw]">Hòa tấu âm nhạc & chụp hình kỷ niệm</span>
+            <span className="absolute -left-[16px] top-1 w-2 h-2 rounded-full bg-[#B33D54]" />
+            <strong className="text-[#B33D54] block">20:30 · ÂM NHẠC & AFTER PARTY</strong>
+            <span className="text-[#79515C] text-[2.4cqw]">Hòa tấu âm nhạc & chụp hình kỷ niệm</span>
           </div>
         </div>
 
-        <p className="font-serif italic text-[2.4cqw] text-[#742636]/70 mt-3">
+        <p className="font-serif italic text-[2.4cqw] text-[#B33D54]/70 mt-3">
           “Hân hạnh được đón tiếp và chung vui cùng quý khách”
         </p>
       </div>
@@ -515,10 +515,10 @@ export function WeddingGuideCard({ data, onOpenRsvp, isCompact = false }) {
     <WeddingCardPaper className="st1594-guide" isCompact={isCompact}>
       <TulipLineArt className="st1594-reception-flower" />
       <div className="text-center pt-2">
-        <span className="st1594-small st1594-uppercase tracking-[0.25em] text-[#D4AF37] font-bold block mb-1">
+        <span className="st1594-small st1594-uppercase tracking-[0.25em] text-[#BE4056] font-bold block mb-1">
           HƯỚNG DẪN DỰ TIỆC
         </span>
-        <h3 className="font-serif text-[6cqw] font-bold text-[#FAF8F5] leading-tight mb-2 uppercase tracking-wide">
+        <h3 className="font-serif text-[6cqw] font-bold text-[#FFFFFF] leading-tight mb-2 uppercase tracking-wide">
           Dress Code & Lưu Ý
         </h3>
 
@@ -532,7 +532,7 @@ export function WeddingGuideCard({ data, onOpenRsvp, isCompact = false }) {
             <span className="text-[2.4cqw] text-white/90">Warm White</span>
           </div>
           <div className="flex flex-col items-center gap-1">
-            <span className="w-5 h-5 rounded-full border border-white/50 shadow-md bg-[#D4AF37]" />
+            <span className="w-5 h-5 rounded-full border border-white/50 shadow-md bg-[#BE4056]" />
             <span className="text-[2.4cqw] text-white/90">Gold</span>
           </div>
         </div>
@@ -550,7 +550,7 @@ export function WeddingGuideCard({ data, onOpenRsvp, isCompact = false }) {
               e.stopPropagation();
               if (onOpenRsvp) onOpenRsvp();
             }}
-            className="px-3.5 py-1.5 rounded-full bg-[#D4AF37] hover:bg-[#FFE599] text-[#0E1712] text-[2.8cqw] font-bold tracking-wider uppercase transition-all shadow-md active:scale-95 cursor-pointer inline-flex items-center gap-1.5"
+            className="px-3.5 py-1.5 rounded-full bg-[#BE4056] hover:bg-[#AA3349] text-white text-[2.8cqw] font-bold tracking-wider uppercase transition-all shadow-md active:scale-95 cursor-pointer inline-flex items-center gap-1.5"
           >
             <Heart size={10} fill="currentColor" />
             <span>Xác Nhận Tham Dự (RSVP)</span>
@@ -566,7 +566,7 @@ export function WeddingLaceFlapPage({ isCompact = false }) {
     <WeddingCardPaper className="st1594-envelope" isCompact={isCompact}>
       <svg viewBox="0 0 350 480" preserveAspectRatio="none" className="st1594-envelope-shape" aria-hidden="true">
         <path d="M0 205Q0 188 10 180L167 26Q175 18 183 26L340 180Q350 188 350 205V455H0Z" fill="#690918" />
-        <path d="M12 203V194L169 41Q175 35 181 41L338 194V203L175 360Z" fill="#fffefd" />
+        <path d="M12 203V194L169 41Q175 35 181 41L338 194V203L175 360Z" fill="#FFFFFF" />
         <path d="M12 203H338L175 360Z" fill="#f7f5f3" />
         <path d="M0 205L175 362L350 205V455H0Z" fill="#720b1b" />
         <path d="M0 455L148 302Q151 299 155 299H195Q199 299 202 302L350 455" fill="#6b0919" stroke="#7d1524" strokeWidth=".7" />
@@ -590,41 +590,41 @@ export function WeddingEnvelopeCoverPage({ data, guestName, isCompact = false })
 
 export function WeddingRsvpBackPage({ data, onOpenRsvp, isCompact = false }) {
   return (
-    <div className={`paper-card-white rounded-r-2xl ${isCompact ? 'p-2.5 sm:p-4' : 'p-5 sm:p-7'} text-center relative max-w-md mx-auto w-full h-full flex flex-col justify-between border-r border-y border-[#D4AF37]/35 overflow-hidden select-none shadow-lg`}>
-      <div className={`border border-[#742636]/20 ${isCompact ? 'p-1.5 sm:p-3' : 'p-4 sm:p-5'} rounded-xl w-full h-full flex flex-col justify-between`}>
+    <div className={`paper-card-white rounded-r-2xl ${isCompact ? 'p-2.5 sm:p-4' : 'p-5 sm:p-7'} text-center relative max-w-md mx-auto w-full h-full flex flex-col justify-between border-r border-y border-[#BE4056]/35 overflow-hidden select-none shadow-lg`}>
+      <div className={`border border-[#B33D54]/20 ${isCompact ? 'p-1.5 sm:p-3' : 'p-4 sm:p-5'} rounded-xl w-full h-full flex flex-col justify-between`}>
         <div>
-          <span className="text-[7px] sm:text-[8px] font-bold tracking-[0.25em] text-[#742636] uppercase block">
+          <span className="text-[7px] sm:text-[8px] font-bold tracking-[0.25em] text-[#B33D54] uppercase block">
             HƯỚNG DẪN DỰ TIỆC
           </span>
-          <h4 className={`font-serif ${isCompact ? 'text-base sm:text-xl' : 'text-2xl'} text-[#742636] font-bold mt-0.5`}>
+          <h4 className={`font-serif ${isCompact ? 'text-base sm:text-xl' : 'text-2xl'} text-[#B33D54] font-bold mt-0.5`}>
             Lời Nhắn Gửi Yêu Thương
           </h4>
         </div>
 
-        <div className="my-0.5 text-left space-y-1 bg-[#742636]/5 p-2 rounded-lg border border-[#742636]/15 text-[7px] sm:text-[9px]">
-          <div className="flex items-start gap-1 text-[#1A241D]">
-            <span className="text-[#742636] font-bold">📍</span>
+        <div className="my-0.5 text-left space-y-1 bg-[#B33D54]/5 p-2 rounded-lg border border-[#B33D54]/15 text-[7px] sm:text-[9px]">
+          <div className="flex items-start gap-1 text-[#3D1821]">
+            <span className="text-[#B33D54] font-bold">📍</span>
             <span><strong>Địa điểm:</strong> {data.wedding.venueName} · {data.wedding.hallName}</span>
           </div>
-          <div className="flex items-start gap-1 text-[#1A241D]">
-            <span className="text-[#742636] font-bold">⏰</span>
+          <div className="flex items-start gap-1 text-[#3D1821]">
+            <span className="text-[#B33D54] font-bold">⏰</span>
             <span><strong>Đón khách:</strong> 18:00 · <strong>Khai tiệc:</strong> 19:15</span>
           </div>
-          <div className="flex items-start gap-1 text-[#1A241D]">
-            <span className="text-[#742636] font-bold">👗</span>
+          <div className="flex items-start gap-1 text-[#3D1821]">
+            <span className="text-[#B33D54] font-bold">👗</span>
             <span><strong>Dress Code:</strong> Bordeaux · Warm White · Neutral</span>
           </div>
         </div>
 
         <div className="pt-0.5">
-          <p className="font-serif italic text-[7px] sm:text-[8px] text-[#556358] mb-1 leading-tight">
+          <p className="font-serif italic text-[7px] sm:text-[8px] text-[#79515C] mb-1 leading-tight">
             “Rất mong nhận được phản hồi sớm để chúng tôi chuẩn bị chu đáo nhất.”
           </p>
           <button
             onClick={onOpenRsvp}
-            className="w-full py-1.5 sm:py-2 rounded-xl bg-[#6B111F] hover:bg-[#550B17] text-white text-[9px] sm:text-xs font-bold tracking-wider uppercase transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5 border border-[#D4AF37]/50 cursor-pointer"
+            className="w-full py-1.5 sm:py-2 rounded-xl bg-[#6B111F] hover:bg-[#550B17] text-white text-[9px] sm:text-xs font-bold tracking-wider uppercase transition-all shadow-md active:scale-95 flex items-center justify-center gap-1.5 border border-[#BE4056]/50 cursor-pointer"
           >
-            <Heart size={11} fill="currentColor" className="text-[#D4AF37]" />
+            <Heart size={11} fill="currentColor" className="text-[#BE4056]" />
             <span>Xác Nhận Tham Dự (RSVP)</span>
           </button>
         </div>
@@ -903,7 +903,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
           role="dialog"
           aria-modal="true"
           aria-label="Thiệp cưới"
-          className="relative w-full max-w-5xl bg-[#101812] border border-[#D4AF37]/40 rounded-3xl p-3 sm:p-5 md:p-6 shadow-2xl my-2 text-center overflow-hidden max-h-[96vh] flex flex-col"
+          className="relative w-full max-w-5xl bg-[#101812] border border-[#BE4056]/40 rounded-3xl p-3 sm:p-5 md:p-6 shadow-2xl my-2 text-center overflow-hidden max-h-[96vh] flex flex-col"
         >
 
           <button
@@ -915,10 +915,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
           </button>
 
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4AF37]/25 pb-2.5 mb-3 shrink-0 text-left px-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#BE4056]/25 pb-2.5 mb-3 shrink-0 text-left px-1">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#D4AF37] animate-pulse" />
-              <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-[#FAF8F5] uppercase">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#BE4056] animate-pulse" />
+              <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-[#FFFFFF] uppercase">
                 {viewMode === 'envelope'
                   ? (isBifoldOpen
                       ? '✉️ PHONG BÌ ĐÃ MỞ NẮP V-FLAP & RUỘT THIỆP'
@@ -1004,8 +1004,8 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                 onClick={handleToggleBifold}
                 className={`px-3.5 py-1 rounded-full font-bold text-[10px] sm:text-xs tracking-wider uppercase transition-all shadow flex items-center gap-1.5 active:scale-95 cursor-pointer ${
                   (viewMode === 'bifold' ? bookSpread > 0 : isBifoldOpen)
-                    ? 'bg-[#D4AF37] hover:bg-[#F3E0B5] text-[#0E1712]'
-                    : 'bg-[#742636] hover:bg-[#5A0E18] text-white border border-[#D4AF37]/50'
+                    ? 'bg-[#BE4056] hover:bg-[#FFE5EA] text-[#50212D]'
+                    : 'bg-[#B33D54] hover:bg-[#703042] text-white border border-[#BE4056]/50'
                 }`}
               >
                 {(viewMode === 'bifold' ? bookSpread > 0 : isBifoldOpen) ? (
@@ -1039,7 +1039,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                 transition={{ duration: 0.35, ease: 'easeInOut' }}
                 className="w-full flex flex-col items-center my-auto py-2"
               >
-                <p className="text-[11px] sm:text-xs text-[#FAF8F5]/85 mb-2.5 font-light text-center max-w-lg px-2">
+                <p className="text-[11px] sm:text-xs text-[#FFFFFF]/85 mb-2.5 font-light text-center max-w-lg px-2">
                   {bookSpread === 0
                     ? '📕 Cuốn sách thiệp cưới đang gập đóng. Chạm trực tiếp vào bìa sách để lật mở!'
                     : `📖 Đang mở Trang ${bookSpread === 1 ? '2 & 3' : bookSpread === 2 ? '4 & 5' : '6 & Bìa Sau'}. Chạm vào trang bên phải để lật tiếp, trang bên trái để lật lùi.`}
@@ -1057,7 +1057,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     <button
                       onClick={() => handleTurnBookPage(-1)}
                       disabled={flippingLeaf !== null}
-                      className="absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 z-50 p-2 sm:p-2.5 rounded-full bg-[#742636] hover:bg-[#5A0E18] text-[#FAF8F5] border border-[#D4AF37]/60 shadow-xl transition-all hover:scale-110 active:scale-95 cursor-pointer disabled:opacity-50"
+                      className="absolute -left-3 sm:-left-6 top-1/2 -translate-y-1/2 z-50 p-2 sm:p-2.5 rounded-full bg-[#B33D54] hover:bg-[#703042] text-[#FFFFFF] border border-[#BE4056]/60 shadow-xl transition-all hover:scale-110 active:scale-95 cursor-pointer disabled:opacity-50"
                       title={bookSpread === 1 ? 'Gập đóng bìa sách lại' : 'Lật lùi về trang trước'}
                     >
                       <ChevronLeft size={16} />
@@ -1069,7 +1069,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     <button
                       onClick={() => handleTurnBookPage(1)}
                       disabled={flippingLeaf !== null}
-                      className="absolute -right-3 sm:-right-6 top-1/2 -translate-y-1/2 z-50 p-2 sm:p-2.5 rounded-full bg-[#742636] hover:bg-[#5A0E18] text-[#FAF8F5] border border-[#D4AF37]/60 shadow-xl transition-all hover:scale-110 active:scale-95 cursor-pointer disabled:opacity-50"
+                      className="absolute -right-3 sm:-right-6 top-1/2 -translate-y-1/2 z-50 p-2 sm:p-2.5 rounded-full bg-[#B33D54] hover:bg-[#703042] text-[#FFFFFF] border border-[#BE4056]/60 shadow-xl transition-all hover:scale-110 active:scale-95 cursor-pointer disabled:opacity-50"
                       title="Lật sang trang sau"
                     >
                       <ChevronRight size={16} />
@@ -1094,7 +1094,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           : 'inset(0 0 0 50% round 16px)',
                         transition: 'clip-path 0.85s cubic-bezier(0.35, 0, 0.25, 1)',
                       }}
-                      className="absolute -inset-1 sm:-inset-2 rounded-2xl bg-gradient-to-br from-[#34070D] via-[#4D0A13] to-[#200407] border border-[#D4AF37]/50 shadow-[0_25px_60px_rgba(0,0,0,0.85)] pointer-events-none -z-10"
+                      className="absolute -inset-1 sm:-inset-2 rounded-2xl bg-gradient-to-br from-[#34070D] via-[#4D0A13] to-[#200407] border border-[#BE4056]/50 shadow-[0_25px_60px_rgba(0,0,0,0.85)] pointer-events-none -z-10"
                     />
 
 
@@ -1103,17 +1103,17 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         opacity: bookSpread > 0 ? 1 : 0,
                         transition: 'opacity 0.4s ease',
                       }}
-                      className="absolute top-0 bottom-0 left-0 w-1/2 rounded-l-2xl bg-[#3E0911] border-l border-t border-b border-[#D4AF37]/40 shadow-inner overflow-hidden pointer-events-none z-5"
+                      className="absolute top-0 bottom-0 left-0 w-1/2 rounded-l-2xl bg-[#3E0911] border-l border-t border-b border-[#BE4056]/40 shadow-inner overflow-hidden pointer-events-none z-5"
                     >
                       <div className="absolute inset-0 bg-gradient-to-tr from-black/50 via-transparent to-white/5" />
-                      <div className="absolute inset-2 border border-[#D4AF37]/20 rounded-xl flex items-center justify-center">
+                      <div className="absolute inset-2 border border-[#BE4056]/20 rounded-xl flex items-center justify-center">
                         <SongHyHeartLogo className="w-12 h-12 opacity-15" color="gold" />
                       </div>
                     </div>
 
 
                     <div
-                      className="absolute top-0 bottom-0 left-1/2 w-1/2 rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#D4AF37]/35 z-6"
+                      className="absolute top-0 bottom-0 left-1/2 w-1/2 rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#BE4056]/35 z-6"
                       style={{ pointerEvents: bookSpread === 3 && flippingLeaf === null ? 'auto' : 'none' }}
                     >
                       <WeddingRsvpBackPage data={currentData} onOpenRsvp={onOpenRsvp} isCompact={true} />
@@ -1124,7 +1124,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                             onClose();
                             if (onOpenRsvp) onOpenRsvp();
                           }}
-                          className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#742636] hover:bg-[#5A0E18] text-[#F3E0B5] text-[8px] sm:text-[9px] font-bold border border-[#D4AF37] shadow flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
+                          className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#B33D54] hover:bg-[#703042] text-[#FFE5EA] text-[8px] sm:text-[9px] font-bold border border-[#BE4056] shadow flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
                         >
                           <span>Xác Nhận RSVP ↗</span>
                         </button>
@@ -1137,7 +1137,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         width: `${Math.max(2, (3 - bookSpread) * 3 + 2)}px`,
                         transition: 'width 0.85s ease',
                       }}
-                      className="absolute top-1 bottom-1 -right-2 rounded-r-sm bg-gradient-to-r from-[#C2B59D] via-[#EFE7D8] to-[#DDD2C0] border-y border-r border-[#A89A80]/60 shadow-[2px_0_4px_rgba(0,0,0,0.4)] pointer-events-none z-5"
+                      className="absolute top-1 bottom-1 -right-2 rounded-r-sm bg-gradient-to-r from-[#BB7B8B] via-[#FFF1F4] to-[#E7BDC7] border-y border-r border-[#A76678]/60 shadow-[2px_0_4px_rgba(0,0,0,0.4)] pointer-events-none z-5"
                     />
                     {bookSpread > 0 && (
                       <div
@@ -1145,7 +1145,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           width: `${Math.max(2, bookSpread * 3)}px`,
                           transition: 'width 0.85s ease',
                         }}
-                        className="absolute top-1 bottom-1 -left-2 rounded-l-sm bg-gradient-to-l from-[#C2B59D] via-[#EFE7D8] to-[#DDD2C0] border-y border-l border-[#A89A80]/60 shadow-[-2px_0_4px_rgba(0,0,0,0.4)] pointer-events-none z-5"
+                        className="absolute top-1 bottom-1 -left-2 rounded-l-sm bg-gradient-to-l from-[#BB7B8B] via-[#FFF1F4] to-[#E7BDC7] border-y border-l border-[#A76678]/60 shadow-[-2px_0_4px_rgba(0,0,0,0.4)] pointer-events-none z-5"
                       />
                     )}
 
@@ -1191,31 +1191,31 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           pointerEvents: isTopRight(1) && flippingLeaf === null ? 'auto' : 'none',
                         }}
                         onClick={() => handleTurnBookPage(1)}
-                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#D4AF37]/50 cursor-pointer group"
+                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#BE4056]/50 cursor-pointer group"
                         title="Chạm vào bìa để mở cuốn sách cưới"
                       >
                         <WeddingMonogramCard data={currentData} isCompact={true} />
 
 
-                        <div className="absolute top-0 bottom-0 left-0 w-4 sm:w-6 bg-gradient-to-r from-[#240408] via-[#4D0A13] to-[#742636] border-r border-[#D4AF37]/50 flex flex-col justify-between items-center py-2.5 z-20 shadow-[2px_0_6px_rgba(0,0,0,0.6)]">
-                          <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#D4AF37]" />
-                          <span className="text-[#D4AF37] text-[8px] sm:text-[10px] select-none font-serif">✦</span>
-                          <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#D4AF37]" />
+                        <div className="absolute top-0 bottom-0 left-0 w-4 sm:w-6 bg-gradient-to-r from-[#240408] via-[#4D0A13] to-[#B33D54] border-r border-[#BE4056]/50 flex flex-col justify-between items-center py-2.5 z-20 shadow-[2px_0_6px_rgba(0,0,0,0.6)]">
+                          <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#BE4056]" />
+                          <span className="text-[#BE4056] text-[8px] sm:text-[10px] select-none font-serif">✦</span>
+                          <div className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#BE4056]" />
                         </div>
 
 
                         {bookSpread === 0 && (
                           <>
-                            <div className="absolute top-1 bottom-1 -right-2 w-2.5 rounded-r-sm bg-gradient-to-r from-[#C2B59D] via-[#EFE7D8] to-[#DDD2C0] border-y border-r border-[#A89A80]/60 shadow-[2px_0_4px_rgba(0,0,0,0.4)] pointer-events-none" />
-                            <div className="absolute -bottom-2 left-4 right-1 h-2 rounded-b-sm bg-gradient-to-b from-[#C2B59D] via-[#EFE7D8] to-[#DDD2C0] border-x border-b border-[#A89A80]/60 shadow-[0_2px_4px_rgba(0,0,0,0.4)] pointer-events-none" />
+                            <div className="absolute top-1 bottom-1 -right-2 w-2.5 rounded-r-sm bg-gradient-to-r from-[#BB7B8B] via-[#FFF1F4] to-[#E7BDC7] border-y border-r border-[#A76678]/60 shadow-[2px_0_4px_rgba(0,0,0,0.4)] pointer-events-none" />
+                            <div className="absolute -bottom-2 left-4 right-1 h-2 rounded-b-sm bg-gradient-to-b from-[#BB7B8B] via-[#FFF1F4] to-[#E7BDC7] border-x border-b border-[#A76678]/60 shadow-[0_2px_4px_rgba(0,0,0,0.4)] pointer-events-none" />
                           </>
                         )}
 
 
                         {bookSpread === 0 && (
                           <div className="absolute bottom-3 inset-x-0 text-center z-20 pointer-events-none">
-                            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/85 text-[#F3E0B5] text-[10px] sm:text-xs font-bold border border-[#D4AF37] shadow-2xl backdrop-blur-md animate-pulse">
-                              <BookOpen size={12} className="text-[#D4AF37]" />
+                            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/85 text-[#FFE5EA] text-[10px] sm:text-xs font-bold border border-[#BE4056] shadow-2xl backdrop-blur-md animate-pulse">
+                              <BookOpen size={12} className="text-[#BE4056]" />
                               <span>Chạm vào bìa để mở sách ✦</span>
                             </span>
                           </div>
@@ -1235,7 +1235,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           pointerEvents: isTopLeft(1) && flippingLeaf === null ? 'auto' : 'none',
                         }}
                         onClick={() => handleTurnBookPage(-1)}
-                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#D4AF37]/35 cursor-pointer group"
+                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#BE4056]/35 cursor-pointer group"
                         title="Chạm vào trang để gập bìa sách lại"
                       >
                         <WeddingLaceFlapPage data={currentData} isCompact={true} />
@@ -1250,7 +1250,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                               e.stopPropagation();
                               setFocusedCard('lace');
                             }}
-                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/75 hover:bg-black/95 text-[#F3E0B5] text-[8px] sm:text-[9px] font-medium border border-[#D4AF37]/50 shadow backdrop-blur-sm flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
+                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/75 hover:bg-black/95 text-[#FFE5EA] text-[8px] sm:text-[9px] font-medium border border-[#BE4056]/50 shadow backdrop-blur-sm flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
                           >
                             <span>Xem to ↗</span>
                           </button>
@@ -1258,7 +1258,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
 
                         <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
-                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
+                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#BE4056] text-[8px] sm:text-[9px] border border-[#BE4056]/40 backdrop-blur-sm shadow">
                             ◀ Gập bìa lại
                           </span>
                         </div>
@@ -1317,7 +1317,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           pointerEvents: isTopRight(2) && flippingLeaf === null ? 'auto' : 'none',
                         }}
                         onClick={() => handleTurnBookPage(1)}
-                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#D4AF37]/35 cursor-pointer group"
+                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#BE4056]/35 cursor-pointer group"
                         title="Chạm vào trang để lật sang trang sau"
                       >
                         <WeddingCeremonyCard data={currentData} isCompact={true} />
@@ -1332,7 +1332,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                               e.stopPropagation();
                               setFocusedCard('ceremony');
                             }}
-                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#742636] hover:bg-[#5A0E18] text-[#F3E0B5] text-[8px] sm:text-[9px] font-bold border border-[#D4AF37] shadow flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
+                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#B33D54] hover:bg-[#703042] text-[#FFE5EA] text-[8px] sm:text-[9px] font-bold border border-[#BE4056] shadow flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
                           >
                             <span>Xem to ↗</span>
                           </button>
@@ -1340,7 +1340,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
 
                         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
-                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
+                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#BE4056] text-[8px] sm:text-[9px] border border-[#BE4056]/40 backdrop-blur-sm shadow">
                             Lật tiếp theo ▶
                           </span>
                         </div>
@@ -1357,7 +1357,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           pointerEvents: isTopLeft(2) && flippingLeaf === null ? 'auto' : 'none',
                         }}
                         onClick={() => handleTurnBookPage(-1)}
-                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#D4AF37]/35 cursor-pointer group"
+                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#BE4056]/35 cursor-pointer group"
                         title="Chạm vào trang để lật lùi lại"
                       >
                         <WeddingReceptionCard data={currentData} guestName={guestName} onOpenRsvp={onOpenRsvp} isCompact={true} />
@@ -1372,7 +1372,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                               e.stopPropagation();
                               setFocusedCard('reception');
                             }}
-                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/75 hover:bg-black/95 text-[#F3E0B5] text-[8px] sm:text-[9px] font-medium border border-[#D4AF37]/50 shadow backdrop-blur-sm flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
+                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/75 hover:bg-black/95 text-[#FFE5EA] text-[8px] sm:text-[9px] font-medium border border-[#BE4056]/50 shadow backdrop-blur-sm flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
                           >
                             <span>Xem to ↗</span>
                           </button>
@@ -1380,7 +1380,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
 
                         <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
-                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
+                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#BE4056] text-[8px] sm:text-[9px] border border-[#BE4056]/40 backdrop-blur-sm shadow">
                             ◀ Lật lùi lại
                           </span>
                         </div>
@@ -1439,7 +1439,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           pointerEvents: isTopRight(3) && flippingLeaf === null ? 'auto' : 'none',
                         }}
                         onClick={() => handleTurnBookPage(1)}
-                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#D4AF37]/35 cursor-pointer group"
+                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#BE4056]/35 cursor-pointer group"
                         title="Chạm vào trang để lật sang trang sau"
                       >
                         <WeddingThankYouCard isCompact={true} />
@@ -1454,7 +1454,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                               e.stopPropagation();
                               setFocusedCard('thankyou');
                             }}
-                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#742636] hover:bg-[#5A0E18] text-[#F3E0B5] text-[8px] sm:text-[9px] font-bold border border-[#D4AF37] shadow flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
+                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#B33D54] hover:bg-[#703042] text-[#FFE5EA] text-[8px] sm:text-[9px] font-bold border border-[#BE4056] shadow flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
                           >
                             <span>Xem to ↗</span>
                           </button>
@@ -1462,7 +1462,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
 
                         <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
-                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
+                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#BE4056] text-[8px] sm:text-[9px] border border-[#BE4056]/40 backdrop-blur-sm shadow">
                             Lật tiếp theo ▶
                           </span>
                         </div>
@@ -1479,7 +1479,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                           pointerEvents: isTopLeft(3) && flippingLeaf === null ? 'auto' : 'none',
                         }}
                         onClick={() => handleTurnBookPage(-1)}
-                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#D4AF37]/35 cursor-pointer group"
+                        className="rounded-r-2xl overflow-hidden shadow-2xl border-y border-r border-[#BE4056]/35 cursor-pointer group"
                         title="Chạm vào trang để lật lùi lại"
                       >
                         <WeddingEnvelopeCoverPage data={currentData} guestName={guestName} isCompact={true} />
@@ -1494,7 +1494,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                               e.stopPropagation();
                               setFocusedCard('envelope_cover');
                             }}
-                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/75 hover:bg-black/95 text-[#F3E0B5] text-[8px] sm:text-[9px] font-medium border border-[#D4AF37]/50 shadow backdrop-blur-sm flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
+                            className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-black/75 hover:bg-black/95 text-[#FFE5EA] text-[8px] sm:text-[9px] font-medium border border-[#BE4056]/50 shadow backdrop-blur-sm flex items-center gap-1 cursor-pointer hover:scale-105 transition-all"
                           >
                             <span>Xem to ↗</span>
                           </button>
@@ -1502,7 +1502,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
 
                         <div className="absolute top-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-25">
-                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#D4AF37] text-[8px] sm:text-[9px] border border-[#D4AF37]/40 backdrop-blur-sm shadow">
+                          <span className="px-2 py-0.5 rounded-full bg-black/70 text-[#BE4056] text-[8px] sm:text-[9px] border border-[#BE4056]/40 backdrop-blur-sm shadow">
                             ◀ Lật lùi lại
                           </span>
                         </div>
@@ -1522,7 +1522,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
                     {bookSpread > 0 && (
                       <>
-                        <div className="absolute top-0 bottom-0 left-1/2 -ml-[2px] w-[4px] bg-gradient-to-r from-[#1A0306] via-[#0D0103] to-[#1A0306] border-x border-[#D4AF37]/35 z-40 pointer-events-none shadow-2xl" />
+                        <div className="absolute top-0 bottom-0 left-1/2 -ml-[2px] w-[4px] bg-gradient-to-r from-[#1A0306] via-[#0D0103] to-[#1A0306] border-x border-[#BE4056]/35 z-40 pointer-events-none shadow-2xl" />
                         <div className="absolute top-0 bottom-0 left-1/2 -ml-8 w-16 bg-gradient-to-r from-transparent via-black/40 to-transparent z-38 pointer-events-none" />
                       </>
                     )}
@@ -1548,10 +1548,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
                     {bookSpread > 0 && (
                       <>
-                        <div className="absolute top-1 left-1 w-3 sm:w-4 h-3 sm:h-4 border-t-2 border-l-2 border-[#D4AF37] rounded-tl-sm pointer-events-none z-35" />
-                        <div className="absolute bottom-1 left-1 w-3 sm:w-4 h-3 sm:h-4 border-b-2 border-l-2 border-[#D4AF37] rounded-bl-sm pointer-events-none z-35" />
-                        <div className="absolute top-1 right-1 w-3 sm:w-4 h-3 sm:h-4 border-t-2 border-r-2 border-[#D4AF37] rounded-tr-sm pointer-events-none z-35" />
-                        <div className="absolute bottom-1 right-1 w-3 sm:w-4 h-3 sm:h-4 border-b-2 border-r-2 border-[#D4AF37] rounded-br-sm pointer-events-none z-35" />
+                        <div className="absolute top-1 left-1 w-3 sm:w-4 h-3 sm:h-4 border-t-2 border-l-2 border-[#BE4056] rounded-tl-sm pointer-events-none z-35" />
+                        <div className="absolute bottom-1 left-1 w-3 sm:w-4 h-3 sm:h-4 border-b-2 border-l-2 border-[#BE4056] rounded-bl-sm pointer-events-none z-35" />
+                        <div className="absolute top-1 right-1 w-3 sm:w-4 h-3 sm:h-4 border-t-2 border-r-2 border-[#BE4056] rounded-tr-sm pointer-events-none z-35" />
+                        <div className="absolute bottom-1 right-1 w-3 sm:w-4 h-3 sm:h-4 border-b-2 border-r-2 border-[#BE4056] rounded-br-sm pointer-events-none z-35" />
                       </>
                     )}
                   </motion.div>
@@ -1562,28 +1562,28 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   <button
                     onClick={() => goToSpread(0)}
                     disabled={flippingLeaf !== null}
-                    className={`px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-medium transition-all cursor-pointer border ${bookSpread === 0 ? 'bg-[#D4AF37] text-[#0E1712] font-bold border-[#D4AF37] shadow' : 'bg-black/40 text-white/70 hover:text-white border-white/10'}`}
+                    className={`px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-medium transition-all cursor-pointer border ${bookSpread === 0 ? 'bg-[#BE4056] text-[#50212D] font-bold border-[#BE4056] shadow' : 'bg-black/40 text-white/70 hover:text-white border-white/10'}`}
                   >
                     📕 Bìa 1: Monogram
                   </button>
                   <button
                     onClick={() => goToSpread(1)}
                     disabled={flippingLeaf !== null}
-                    className={`px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-medium transition-all cursor-pointer border ${bookSpread === 1 ? 'bg-[#D4AF37] text-[#0E1712] font-bold border-[#D4AF37] shadow' : 'bg-black/40 text-white/70 hover:text-white border-white/10'}`}
+                    className={`px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-medium transition-all cursor-pointer border ${bookSpread === 1 ? 'bg-[#BE4056] text-[#50212D] font-bold border-[#BE4056] shadow' : 'bg-black/40 text-white/70 hover:text-white border-white/10'}`}
                   >
                     📖 Trang 2 - 3 (Nắp Ren & Báo Hỷ)
                   </button>
                   <button
                     onClick={() => goToSpread(2)}
                     disabled={flippingLeaf !== null}
-                    className={`px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-medium transition-all cursor-pointer border ${bookSpread === 2 ? 'bg-[#D4AF37] text-[#0E1712] font-bold border-[#D4AF37] shadow' : 'bg-black/40 text-white/70 hover:text-white border-white/10'}`}
+                    className={`px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-medium transition-all cursor-pointer border ${bookSpread === 2 ? 'bg-[#BE4056] text-[#50212D] font-bold border-[#BE4056] shadow' : 'bg-black/40 text-white/70 hover:text-white border-white/10'}`}
                   >
                     📖 Trang 4 - 5 (Tiệc Cưới & Cảm Ơn)
                   </button>
                   <button
                     onClick={() => goToSpread(3)}
                     disabled={flippingLeaf !== null}
-                    className={`px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-medium transition-all cursor-pointer border ${bookSpread === 3 ? 'bg-[#D4AF37] text-[#0E1712] font-bold border-[#D4AF37] shadow' : 'bg-black/40 text-white/70 hover:text-white border-white/10'}`}
+                    className={`px-2.5 py-1 rounded-full text-[9px] sm:text-[10px] font-medium transition-all cursor-pointer border ${bookSpread === 3 ? 'bg-[#BE4056] text-[#50212D] font-bold border-[#BE4056] shadow' : 'bg-black/40 text-white/70 hover:text-white border-white/10'}`}
                   >
                     📖 Trang 6 & Bìa Sau (RSVP)
                   </button>
@@ -1602,7 +1602,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                 className={`w-full flex flex-col items-center justify-center my-auto ${isBifoldOpen ? 'pt-28 sm:pt-36' : 'pt-20 sm:pt-28'} pb-6`}
               >
                 {!isBifoldOpen && (
-                  <p className="text-[11px] sm:text-xs text-[#FAF8F5]/85 mb-2.5 font-light text-center max-w-md px-2">
+                  <p className="text-[11px] sm:text-xs text-[#FFFFFF]/85 mb-2.5 font-light text-center max-w-md px-2">
                     {envelopeSide === 'front'
                       ? '💌 Mặt trước bì thư cưới hoàng gia @ST 1594. Chạm phong bì hoặc nút lật để sang mặt nắp mở 3D.'
                       : '💌 Chạm vào con dấu sáp hoặc nút mở để lật nắp 3D và bung toàn bộ thiệp cưới.'}
@@ -1617,7 +1617,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         e.stopPropagation();
                         setEnvelopeSide((s) => (s === 'back' ? 'front' : 'back'));
                       }}
-                      className="px-3 py-1 rounded-full bg-black/60 hover:bg-black/80 text-[#D4AF37] border border-[#D4AF37]/45 text-[10px] sm:text-xs font-medium backdrop-blur-sm transition-all shadow-md flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95"
+                      className="px-3 py-1 rounded-full bg-black/60 hover:bg-black/80 text-[#BE4056] border border-[#BE4056]/45 text-[10px] sm:text-xs font-medium backdrop-blur-sm transition-all shadow-md flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95"
                     >
                       <RotateCcw size={11} />
                       <span>
@@ -1664,10 +1664,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         style={{
                           background: 'linear-gradient(160deg, #6B1320 0%, #520D17 55%, #38060E 100%)',
                         }}
-                        className="absolute inset-0 rounded-2xl sm:rounded-3xl border border-[#D4AF37]/60 shadow-[0_25px_60px_-10px_rgba(0,0,0,0.9),0_0_25px_rgba(212,175,55,0.15)] overflow-hidden"
+                        className="absolute inset-0 rounded-2xl sm:rounded-3xl border border-[#BE4056]/60 shadow-[0_25px_60px_-10px_rgba(0,0,0,0.9),0_0_25px_rgba(190,64,86,0.15)] overflow-hidden"
                       >
 
-                        <div className="absolute inset-2 sm:inset-3 rounded-xl sm:rounded-2xl border border-[#D4AF37]/35 pointer-events-none" />
+                        <div className="absolute inset-2 sm:inset-3 rounded-xl sm:rounded-2xl border border-[#BE4056]/35 pointer-events-none" />
                         <div className="absolute top-2.5 left-2.5"><RoyalCorner position="top-left" /></div>
                         <div className="absolute top-2.5 right-2.5"><RoyalCorner position="top-right" /></div>
                         <div className="absolute bottom-2.5 left-2.5"><RoyalCorner position="bottom-left" /></div>
@@ -1718,7 +1718,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         >
                           <WeddingCeremonyCard data={currentData} isCompact={true} />
                           <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none">
-                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow backdrop-blur-sm transition-all ${hoveredEnvelopeCard === 'ceremony' ? 'bg-[#D4AF37] text-[#0E1712] border-[#FFF8DB]' : 'bg-[#742636]/90 text-[#F3E0B5] border-[#D4AF37]/50'}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow backdrop-blur-sm transition-all ${hoveredEnvelopeCard === 'ceremony' ? 'bg-[#BE4056] text-[#50212D] border-[#FFFFFF]' : 'bg-[#B33D54]/90 text-[#FFE5EA] border-[#BE4056]/50'}`}>
                               Báo Hỷ ↗
                             </span>
                           </div>
@@ -1766,7 +1766,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         >
                           <WeddingMonogramCard data={currentData} isCompact={true} />
                           <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none">
-                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow backdrop-blur-sm transition-all ${hoveredEnvelopeCard === 'monogram' ? 'bg-[#D4AF37] text-[#0E1712] border-[#FFF8DB]' : 'bg-[#742636]/90 text-[#F3E0B5] border-[#D4AF37]/50'}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow backdrop-blur-sm transition-all ${hoveredEnvelopeCard === 'monogram' ? 'bg-[#BE4056] text-[#50212D] border-[#FFFFFF]' : 'bg-[#B33D54]/90 text-[#FFE5EA] border-[#BE4056]/50'}`}>
                               Monogram ↗
                             </span>
                           </div>
@@ -1814,7 +1814,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         >
                           <WeddingTimelineCard data={currentData} isCompact={true} />
                           <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none">
-                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow backdrop-blur-sm transition-all ${hoveredEnvelopeCard === 'timeline' ? 'bg-[#D4AF37] text-[#0E1712] border-[#FFF8DB]' : 'bg-[#742636]/90 text-[#F3E0B5] border-[#D4AF37]/50'}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow backdrop-blur-sm transition-all ${hoveredEnvelopeCard === 'timeline' ? 'bg-[#BE4056] text-[#50212D] border-[#FFFFFF]' : 'bg-[#B33D54]/90 text-[#FFE5EA] border-[#BE4056]/50'}`}>
                               Lịch Trình ↗
                             </span>
                           </div>
@@ -1867,7 +1867,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                             isCompact={true}
                           />
                           <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none">
-                            <span className={`px-2.5 py-0.5 rounded-full text-[8.5px] sm:text-[9.5px] font-bold border shadow-lg transition-all ${hoveredEnvelopeCard === 'reception' ? 'bg-[#D4AF37] text-[#0E1712] border-[#FFF8DB]' : 'bg-[#742636] text-[#F3E0B5] border-[#D4AF37]'}`}>
+                            <span className={`px-2.5 py-0.5 rounded-full text-[8.5px] sm:text-[9.5px] font-bold border shadow-lg transition-all ${hoveredEnvelopeCard === 'reception' ? 'bg-[#BE4056] text-[#50212D] border-[#FFFFFF]' : 'bg-[#B33D54] text-[#FFE5EA] border-[#BE4056]'}`}>
                               ✦ Mời Tiệc ✦ ↗
                             </span>
                           </div>
@@ -1915,7 +1915,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         >
                           <WeddingGuideCard data={currentData} onOpenRsvp={onOpenRsvp} isCompact={true} />
                           <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none">
-                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow backdrop-blur-sm transition-all ${hoveredEnvelopeCard === 'guide' ? 'bg-[#D4AF37] text-[#0E1712] border-[#FFF8DB]' : 'bg-[#742636]/90 text-[#F3E0B5] border-[#D4AF37]/50'}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow backdrop-blur-sm transition-all ${hoveredEnvelopeCard === 'guide' ? 'bg-[#BE4056] text-[#50212D] border-[#FFFFFF]' : 'bg-[#B33D54]/90 text-[#FFE5EA] border-[#BE4056]/50'}`}>
                               Dress Code ↗
                             </span>
                           </div>
@@ -1963,15 +1963,15 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                         >
                           <WeddingThankYouCard isCompact={true} />
                           <div className="absolute bottom-2 inset-x-0 text-center pointer-events-none">
-                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow transition-all ${hoveredEnvelopeCard === 'thankyou' ? 'bg-[#D4AF37] text-[#0E1712] border-[#FFF8DB]' : 'bg-[#742636]/90 text-[#F3E0B5] border-[#D4AF37]/50'}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold border shadow transition-all ${hoveredEnvelopeCard === 'thankyou' ? 'bg-[#BE4056] text-[#50212D] border-[#FFFFFF]' : 'bg-[#B33D54]/90 text-[#FFE5EA] border-[#BE4056]/50'}`}>
                               Cảm Ơn ↗
                             </span>
                           </div>
                         </motion.div>
 
 
-                        <div className="absolute inset-x-8 sm:inset-x-14 bottom-3 h-5 bg-gradient-to-r from-transparent via-[#5A0E18]/85 to-transparent border-t border-[#D4AF37]/35 pointer-events-none z-19 rounded-full filter drop-shadow-md flex items-center justify-center">
-                          <span className="text-[7px] font-serif uppercase tracking-[0.3em] text-[#D4AF37]/70 hidden sm:inline">
+                        <div className="absolute inset-x-8 sm:inset-x-14 bottom-3 h-5 bg-gradient-to-r from-transparent via-[#703042]/85 to-transparent border-t border-[#BE4056]/35 pointer-events-none z-19 rounded-full filter drop-shadow-md flex items-center justify-center">
+                          <span className="text-[7px] font-serif uppercase tracking-[0.3em] text-[#BE4056]/70 hidden sm:inline">
                             · Royal Wedding Suite @ST 1558 ·
                           </span>
                         </div>
@@ -2018,7 +2018,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
                             <path
                               d="M 24 0 L 476 0 Q 500 0, 500 24 Q 488 40, 469 47 Q 456 63, 438 70 Q 425 85, 406 92 Q 394 108, 375 115 Q 363 131, 344 138 Q 331 153, 313 160 Q 300 176, 281 183 Q 269 199, 250 216 Q 231 199, 219 183 Q 200 176, 187 160 Q 169 153, 156 138 Q 138 131, 125 115 Q 106 108, 94 92 Q 75 85, 62 70 Q 44 63, 31 47 Q 12 40, 0 24 Q 0 0, 24 0 Z"
-                              fill="#FAF8F5"
+                              fill="#FFFFFF"
                               filter="url(#laceShadowOuter)"
                             />
 
@@ -2052,7 +2052,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                             <path
                               d="M 26 2 L 474 2 Q 494 2, 494 24 Q 482 40, 465 46 Q 453 61, 435 68 Q 422 83, 404 89 Q 392 104, 373 111 Q 361 127, 342 134 Q 329 149, 311 156 Q 298 171, 279 178 Q 268 193, 250 203 Q 232 193, 221 178 Q 202 171, 189 156 Q 171 149, 158 134 Q 139 127, 127 111 Q 108 104, 96 89 Q 78 83, 65 68 Q 47 61, 35 46 Q 18 40, 6 24 Q 6 2, 26 2 Z"
                               fill="none"
-                              stroke="#D4AF37"
+                              stroke="#BE4056"
                               strokeWidth="1.2"
                               strokeOpacity="0.8"
                             />
@@ -2091,34 +2091,34 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       >
 
                         <div className="absolute -left-4 -bottom-4 w-36 h-36 sm:w-44 sm:h-44 pointer-events-none opacity-30">
-                          <MagnoliaLineArt className="w-full h-full" color="#FAF8F5" />
+                          <MagnoliaLineArt className="w-full h-full" color="#FFFFFF" />
                         </div>
 
 
-                        <div className="absolute inset-x-3 bottom-3 top-[36%] rounded-b-2xl border-x border-b border-[#FAF8F5]/20 pointer-events-none" />
+                        <div className="absolute inset-x-3 bottom-3 top-[36%] rounded-b-2xl border-x border-b border-[#FFFFFF]/20 pointer-events-none" />
 
 
                         <div className="relative z-10 w-full max-w-sm flex flex-col items-center">
 
-                          <h3 className="font-serif font-bold text-base sm:text-xl md:text-2xl text-[#FAF8F5] tracking-wider uppercase filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] leading-tight">
+                          <h3 className="font-serif font-bold text-base sm:text-xl md:text-2xl text-[#FFFFFF] tracking-wider uppercase filter drop-shadow-[0_2px_4px_rgba(0,0,0,0.85)] leading-tight">
                             {currentData.groom.fullName} & {currentData.bride.fullName}
                           </h3>
 
 
                           <div className="flex items-center justify-center gap-2 mt-1">
-                            <div className="w-6 sm:w-10 h-[0.5px] bg-[#FAF8F5]/40" />
-                            <span className="font-serif text-[10px] sm:text-xs text-[#FAF8F5]/80 tracking-[0.25em] uppercase">
+                            <div className="w-6 sm:w-10 h-[0.5px] bg-[#FFFFFF]/40" />
+                            <span className="font-serif text-[10px] sm:text-xs text-[#FFFFFF]/80 tracking-[0.25em] uppercase">
                               {currentData.wedding.dateCompact || '28 . 12 . 2025'}
                             </span>
-                            <div className="w-6 sm:w-10 h-[0.5px] bg-[#FAF8F5]/40" />
+                            <div className="w-6 sm:w-10 h-[0.5px] bg-[#FFFFFF]/40" />
                           </div>
 
 
-                          <div className="mt-1.5 pt-1.5 border-t border-[#FAF8F5]/25 w-full flex flex-wrap items-center justify-center gap-1.5">
-                            <span className="text-[9px] sm:text-[10px] text-[#FAF8F5]/80 uppercase font-serif tracking-[0.18em]">
+                          <div className="mt-1.5 pt-1.5 border-t border-[#FFFFFF]/25 w-full flex flex-wrap items-center justify-center gap-1.5">
+                            <span className="text-[9px] sm:text-[10px] text-[#FFFFFF]/80 uppercase font-serif tracking-[0.18em]">
                               TRÂN TRỌNG KÍNH MỜI:
                             </span>
-                            <span className="text-xs sm:text-sm font-serif font-bold text-white border-b border-[#FAF8F5]/50 pb-0.5 tracking-wide">
+                            <span className="text-xs sm:text-sm font-serif font-bold text-white border-b border-[#FFFFFF]/50 pb-0.5 tracking-wide">
                               {guestName || 'Quý Khách & Người Thương'}
                             </span>
                           </div>
@@ -2145,7 +2145,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                             e.stopPropagation();
                             setEnvelopeSide('back');
                           }}
-                          className="px-2.5 py-1 rounded-full bg-black/50 hover:bg-black/75 text-[#FAF8F5] border border-white/30 text-[9px] sm:text-[10px] font-medium backdrop-blur-md transition-all shadow-md flex items-center gap-1 cursor-pointer hover:scale-105 active:scale-95"
+                          className="px-2.5 py-1 rounded-full bg-black/50 hover:bg-black/75 text-[#FFFFFF] border border-white/30 text-[9px] sm:text-[10px] font-medium backdrop-blur-md transition-all shadow-md flex items-center gap-1 cursor-pointer hover:scale-105 active:scale-95"
                         >
                           <RotateCcw size={10} />
                           <span>Lật nắp sau ↺</span>
@@ -2163,7 +2163,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     transition={{ delay: 0.45, duration: 0.4 }}
                     className="mt-6 w-full max-w-xl flex flex-col items-center px-2"
                   >
-                    <p className="text-[10px] sm:text-xs text-[#D4AF37] font-serif mb-2 tracking-wider uppercase text-center flex items-center gap-1.5">
+                    <p className="text-[10px] sm:text-xs text-[#BE4056] font-serif mb-2 tracking-wider uppercase text-center flex items-center gap-1.5">
                       <span>✦</span>
                       <span>Toàn bộ 6 thẻ thiệp — Chạm để phóng to xem chi tiết</span>
                       <span>✦</span>
@@ -2173,7 +2173,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       {/* 1. Báo Hỷ */}
                       <button
                         onClick={() => setFocusedCard('ceremony')}
-                        className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#2A080E] border border-[#E8E3DA] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
+                        className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#2A080E] border border-[#F5E1E6] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
                       >
                         <span className="text-sm">💒</span>
                         <span className="text-[11px] font-serif font-bold text-[#6B111F] mt-0.5">Báo Hỷ</span>
@@ -2183,17 +2183,17 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       {/* 2. Monogram */}
                       <button
                         onClick={() => setFocusedCard('monogram')}
-                        className="flex flex-col items-center p-2 rounded-xl bg-[#6B111F] hover:bg-[#550B17] text-[#FAF8F5] border border-[#8C1B2E] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
+                        className="flex flex-col items-center p-2 rounded-xl bg-[#6B111F] hover:bg-[#550B17] text-[#FFFFFF] border border-[#8C1B2E] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
                       >
                         <span className="text-sm">🎨</span>
-                        <span className="text-[11px] font-serif font-bold text-[#FAF8F5] mt-0.5">Bìa Nghệ Thuật</span>
+                        <span className="text-[11px] font-serif font-bold text-[#FFFFFF] mt-0.5">Bìa Nghệ Thuật</span>
                         <span className="text-[9px] text-white/70 line-clamp-1">Monogram Đôi</span>
                       </button>
 
                       {/* 3. Lịch Trình */}
                       <button
                         onClick={() => setFocusedCard('timeline')}
-                        className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#2A080E] border border-[#E8E3DA] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
+                        className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#2A080E] border border-[#F5E1E6] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
                       >
                         <span className="text-sm">⏱️</span>
                         <span className="text-[11px] font-serif font-bold text-[#6B111F] mt-0.5">Lịch Trình</span>
@@ -2203,7 +2203,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       {/* 4. Tiệc Cưới */}
                       <button
                         onClick={() => setFocusedCard('reception')}
-                        className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#6B111F] border border-[#E8E3DA] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
+                        className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#6B111F] border border-[#F5E1E6] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
                       >
                         <span className="text-sm">🥂</span>
                         <span className="text-[11px] font-serif font-bold mt-0.5">Mời Tiệc</span>
@@ -2213,17 +2213,17 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       {/* 5. Dress Code */}
                       <button
                         onClick={() => setFocusedCard('guide')}
-                        className="flex flex-col items-center p-2 rounded-xl bg-[#6B111F] hover:bg-[#550B17] text-[#FAF8F5] border border-[#8C1B2E] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
+                        className="flex flex-col items-center p-2 rounded-xl bg-[#6B111F] hover:bg-[#550B17] text-[#FFFFFF] border border-[#8C1B2E] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
                       >
                         <span className="text-sm">👗</span>
-                        <span className="text-[11px] font-serif font-bold text-[#FAF8F5] mt-0.5">Dress Code</span>
+                        <span className="text-[11px] font-serif font-bold text-[#FFFFFF] mt-0.5">Dress Code</span>
                         <span className="text-[9px] text-white/70 line-clamp-1">Hướng Dẫn & RSVP</span>
                       </button>
 
                       {/* 6. Cảm Ơn */}
                       <button
                         onClick={() => setFocusedCard('thankyou')}
-                        className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#6B111F] border border-[#E8E3DA] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
+                        className="flex flex-col items-center p-2 rounded-xl bg-white/95 hover:bg-white text-[#6B111F] border border-[#F5E1E6] shadow-md transition-all hover:scale-105 active:scale-95 text-center group cursor-pointer"
                       >
                         <span className="text-sm">💌</span>
                         <span className="text-[11px] font-serif font-bold mt-0.5">Cảm Ơn</span>
@@ -2249,10 +2249,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
                   <div className="flex flex-wrap items-center justify-between border-b border-white/15 pb-3 mb-4 gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#FCD34D] text-[#1a1a1a] text-[10px] sm:text-xs font-black tracking-wider shadow">
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#E34B64] text-[#1a1a1a] text-[10px] sm:text-xs font-black tracking-wider shadow">
                         @ST 1594
                       </span>
-                      <span className="text-xs sm:text-sm font-serif font-bold text-[#FAF8F5] tracking-wide">
+                      <span className="text-xs sm:text-sm font-serif font-bold text-[#FFFFFF] tracking-wide">
                         TRỌN BỘ 6 MẢNH THIỆP CƯỚI CHUẨN MẪU THỰC TẾ
                       </span>
                     </div>
@@ -2266,10 +2266,10 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
                     <div
                       onClick={() => setFocusedCard('ceremony')}
-                      className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
+                      className="group relative rounded-2xl bg-[#5A2634] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#BE4056] hover:shadow-[0_12px_28px_rgba(190,64,86,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
                     >
                       <div className="flex items-center justify-between pb-1.5 border-b border-white/10 text-[10px]">
-                        <span className="font-bold text-[#FCD34D] tracking-widest">01 · BÁO HỶ TƯ GIA</span>
+                        <span className="font-bold text-[#E34B64] tracking-widest">01 · BÁO HỶ TƯ GIA</span>
                         <span className="text-white/60 group-hover:text-white">Lễ Thành Hôn 2 Họ</span>
                       </div>
                       <div className="my-2.5 aspect-[350/495] rounded-2xl overflow-hidden shadow-md">
@@ -2277,17 +2277,17 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                       <div className="pt-1.5 flex items-center justify-between text-[10px] text-white/70 border-t border-white/10">
                         <span>Hôn lễ tại {currentData.wedding.ceremonyLocation}</span>
-                        <span className="text-[#D4AF37] font-semibold group-hover:underline">Phóng to ↗</span>
+                        <span className="text-[#BE4056] font-semibold group-hover:underline">Phóng to ↗</span>
                       </div>
                     </div>
 
 
                     <div
                       onClick={() => setFocusedCard('monogram')}
-                      className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
+                      className="group relative rounded-2xl bg-[#5A2634] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#BE4056] hover:shadow-[0_12px_28px_rgba(190,64,86,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
                     >
                       <div className="flex items-center justify-between pb-1.5 border-b border-white/10 text-[10px]">
-                        <span className="font-bold text-[#FCD34D] tracking-widest">02 · BÌA NGHỆ THUẬT</span>
+                        <span className="font-bold text-[#E34B64] tracking-widest">02 · BÌA NGHỆ THUẬT</span>
                         <span className="text-white/60 group-hover:text-white">Monogram & Hoa Tulip</span>
                       </div>
                       <div className="my-2.5 aspect-[350/495] rounded-2xl overflow-hidden shadow-md">
@@ -2295,17 +2295,17 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                       <div className="pt-1.5 flex items-center justify-between text-[10px] text-white/70 border-t border-white/10">
                         <span>Monogram tên cô dâu & chú rể</span>
-                        <span className="text-[#D4AF37] font-semibold group-hover:underline">Phóng to ↗</span>
+                        <span className="text-[#BE4056] font-semibold group-hover:underline">Phóng to ↗</span>
                       </div>
                     </div>
 
 
                     <div
                       onClick={() => setFocusedCard('timeline')}
-                      className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
+                      className="group relative rounded-2xl bg-[#5A2634] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#BE4056] hover:shadow-[0_12px_28px_rgba(190,64,86,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
                     >
                       <div className="flex items-center justify-between pb-1.5 border-b border-white/10 text-[10px]">
-                        <span className="font-bold text-[#FCD34D] tracking-widest">03 · LỊCH TRÌNH TIỆC</span>
+                        <span className="font-bold text-[#E34B64] tracking-widest">03 · LỊCH TRÌNH TIỆC</span>
                         <span className="text-white/60 group-hover:text-white">Wedding Timeline</span>
                       </div>
                       <div className="my-2.5 aspect-[350/495] rounded-2xl overflow-hidden shadow-md">
@@ -2313,17 +2313,17 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                       <div className="pt-1.5 flex items-center justify-between text-[10px] text-white/70 border-t border-white/10">
                         <span>Chương trình chi tiết hôn lễ</span>
-                        <span className="text-[#D4AF37] font-semibold group-hover:underline">Phóng to ↗</span>
+                        <span className="text-[#BE4056] font-semibold group-hover:underline">Phóng to ↗</span>
                       </div>
                     </div>
 
 
                     <div
                       onClick={() => setFocusedCard('reception')}
-                      className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
+                      className="group relative rounded-2xl bg-[#5A2634] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#BE4056] hover:shadow-[0_12px_28px_rgba(190,64,86,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
                     >
                       <div className="flex items-center justify-between pb-1.5 border-b border-white/10 text-[10px]">
-                        <span className="font-bold text-[#FCD34D] tracking-widest">04 · THẺ MỜI TIỆC CHÍNH</span>
+                        <span className="font-bold text-[#E34B64] tracking-widest">04 · THẺ MỜI TIỆC CHÍNH</span>
                         <span className="text-white/60 group-hover:text-white">Địa điểm & Giờ dự tiệc</span>
                       </div>
                       <div className="my-2.5 aspect-[350/495] rounded-2xl overflow-hidden shadow-md">
@@ -2331,17 +2331,17 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                       <div className="pt-1.5 flex items-center justify-between text-[10px] text-white/70 border-t border-white/10">
                         <span>Thiệp đỏ burgundy mạ vàng</span>
-                        <span className="text-[#D4AF37] font-semibold group-hover:underline">Phóng to ↗</span>
+                        <span className="text-[#BE4056] font-semibold group-hover:underline">Phóng to ↗</span>
                       </div>
                     </div>
 
 
                     <div
                       onClick={() => setFocusedCard('guide')}
-                      className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
+                      className="group relative rounded-2xl bg-[#5A2634] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#BE4056] hover:shadow-[0_12px_28px_rgba(190,64,86,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
                     >
                       <div className="flex items-center justify-between pb-1.5 border-b border-white/10 text-[10px]">
-                        <span className="font-bold text-[#FCD34D] tracking-widest">05 · HƯỚNG DẪN & DRESS CODE</span>
+                        <span className="font-bold text-[#E34B64] tracking-widest">05 · HƯỚNG DẪN & DRESS CODE</span>
                         <span className="text-white/60 group-hover:text-white">Dress Code & Lưu Ý</span>
                       </div>
                       <div className="my-2.5 aspect-[350/495] rounded-2xl overflow-hidden shadow-md">
@@ -2349,17 +2349,17 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                       <div className="pt-1.5 flex items-center justify-between text-[10px] text-white/70 border-t border-white/10">
                         <span>Màu trang phục & chỉ dẫn</span>
-                        <span className="text-[#D4AF37] font-semibold group-hover:underline">Phóng to ↗</span>
+                        <span className="text-[#BE4056] font-semibold group-hover:underline">Phóng to ↗</span>
                       </div>
                     </div>
 
 
                     <div
                       onClick={() => setFocusedCard('thankyou')}
-                      className="group relative rounded-2xl bg-[#111A14] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#D4AF37] hover:shadow-[0_12px_28px_rgba(212,175,55,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
+                      className="group relative rounded-2xl bg-[#5A2634] border border-[#8C1B2E]/50 p-3 flex flex-col justify-between shadow-xl hover:border-[#BE4056] hover:shadow-[0_12px_28px_rgba(190,64,86,0.2)] transition-all cursor-pointer hover:scale-[1.01]"
                     >
                       <div className="flex items-center justify-between pb-1.5 border-b border-white/10 text-[10px]">
-                        <span className="font-bold text-[#FCD34D] tracking-widest">06 · THIỆP CẢM ƠN</span>
+                        <span className="font-bold text-[#E34B64] tracking-widest">06 · THIỆP CẢM ƠN</span>
                         <span className="text-white/60 group-hover:text-white">Thank you & Hoa Tulip</span>
                       </div>
                       <div className="my-2.5 aspect-[350/495] rounded-2xl overflow-hidden shadow-md">
@@ -2367,7 +2367,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                       </div>
                       <div className="pt-1.5 flex items-center justify-between text-[10px] text-white/70 border-t border-white/10">
                         <span>Lời tri ân chân thành</span>
-                        <span className="text-[#D4AF37] font-semibold group-hover:underline">Phóng to ↗</span>
+                        <span className="text-[#BE4056] font-semibold group-hover:underline">Phóng to ↗</span>
                       </div>
                     </div>
                   </div>
@@ -2392,7 +2392,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
           </div>
 
 
-          <div className="pt-2.5 border-t border-[#D4AF37]/25 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 px-1">
+          <div className="pt-2.5 border-t border-[#BE4056]/25 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0 px-1">
             <div className="flex items-center gap-1.5 text-white/70 text-[11px]">
               <span>Kính gửi:</span>
               {isEditingGuest ? (
@@ -2401,16 +2401,16 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                     type="text"
                     value={guestName}
                     onChange={(e) => setGuestName(e.target.value)}
-                    className="bg-black/50 border border-[#D4AF37]/60 rounded-md px-2 py-0.5 text-white text-xs outline-none focus:border-[#D4AF37] max-w-[150px]"
+                    className="bg-black/50 border border-[#BE4056]/60 rounded-md px-2 py-0.5 text-white text-xs outline-none focus:border-[#BE4056] max-w-[150px]"
                     placeholder="Nhập tên khách..."
                     autoFocus
                   />
-                  <button onClick={() => setIsEditingGuest(false)} className="px-2 py-0.5 bg-[#D4AF37] text-[#0E1712] rounded font-bold text-[10px]">Lưu</button>
+                  <button onClick={() => setIsEditingGuest(false)} className="px-2 py-0.5 bg-[#BE4056] text-white rounded font-bold text-[10px]">Lưu</button>
                 </div>
               ) : (
                 <button
                   onClick={() => setIsEditingGuest(true)}
-                  className="text-[#D4AF37] font-semibold underline underline-offset-2 hover:text-white transition-colors"
+                  className="text-[#BE4056] font-semibold underline underline-offset-2 hover:text-white transition-colors"
                   title="Bấm để sửa tên khách mời"
                 >
                   {guestName} ✎
@@ -2436,9 +2436,9 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   onClose();
                   if (onOpenRsvp) onOpenRsvp();
                 }}
-                className="px-4 py-1.5 rounded-full bg-[#742636] hover:bg-[#5A0E18] text-white text-[11px] font-bold tracking-wider uppercase transition-colors shadow flex items-center gap-1.5 border border-[#D4AF37]/40 cursor-pointer"
+                className="px-4 py-1.5 rounded-full bg-[#B33D54] hover:bg-[#703042] text-white text-[11px] font-bold tracking-wider uppercase transition-colors shadow flex items-center gap-1.5 border border-[#BE4056]/40 cursor-pointer"
               >
-                <Heart size={12} fill="currentColor" className="text-[#D4AF37]" />
+                <Heart size={12} fill="currentColor" className="text-[#BE4056]" />
                 <span>Xác Nhận Tham Dự (RSVP)</span>
               </button>
             </div>
@@ -2578,7 +2578,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
                   </span>
                   <button
                     onClick={() => setFocusedCard(null)}
-                    className="text-[#D4AF37] hover:underline cursor-pointer font-semibold"
+                    className="text-[#BE4056] hover:underline cursor-pointer font-semibold"
                   >
                     Đóng xem to ✕
                   </button>

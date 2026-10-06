@@ -53,7 +53,7 @@ export async function exportWeddingCards({ cards, format, onProgress }) {
         pixelRatio: 1,
         canvasWidth: Math.round(card.widthMm / 25.4 * PRINT_DPI),
         canvasHeight: Math.round(card.heightMm / 25.4 * PRINT_DPI),
-        backgroundColor: '#fffefd',
+        backgroundColor: '#FFFFFF',
       });
       const blob = await new Promise((resolve, reject) => canvas.toBlob((value) => value ? resolve(value) : reject(new Error('Không thể tạo ảnh PNG.')), 'image/png'));
       const png = withPrintResolution(new Uint8Array(await blob.arrayBuffer()), PRINT_DPI);
