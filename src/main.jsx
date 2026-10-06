@@ -942,7 +942,7 @@ export default function App() {
       <GoldenStardust />
 
 
-      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center gap-2.5">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3">
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -964,8 +964,8 @@ export default function App() {
             </>
           ) : (
             <>
-              <VolumeX size={15} className="text-[#89636D]" />
-              <span className="hidden sm:inline text-[#89636D]">Bật nhạc</span>
+              <VolumeX size={18} strokeWidth={2.2} className="text-[#8B0000] shrink-0" />
+              <span className="hidden sm:inline text-[#8B0000]">Bật nhạc</span>
             </>
           )}
         </motion.button>
@@ -974,9 +974,9 @@ export default function App() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsRsvpOpen(true)}
-          className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#8B0000] hover:bg-[#3D1821] text-white text-xs font-semibold tracking-widest uppercase shadow-xl gold-hairline flex items-center gap-2 whitespace-nowrap"
+          className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#8B0000] hover:brightness-90 text-white text-xs font-semibold tracking-widest uppercase shadow-xl gold-hairline flex items-center gap-2 whitespace-nowrap"
         >
-          <Heart size={14} fill="currentColor" className="text-[#8B0000]" />
+          <Heart size={18} fill="currentColor" className="text-white shrink-0" />
           <span>Hồi Âm</span>
         </motion.button>
       </div>
@@ -1278,9 +1278,9 @@ export default function App() {
                   className={`relative flex flex-col md:flex-row items-start md:items-center pl-10 md:pl-0 ${item.side === 'right' ? 'md:flex-row-reverse' : ''
                     }`}
                 >
-                  <div className="w-full md:w-1/2 px-0 md:px-8 text-left">
+                  <div className="w-full md:w-1/2 px-0 md:px-5 text-left">
                     <div
-                      className={`glass-luxury-light p-5 sm:p-8 rounded-2xl shadow-sm gold-hairline ${item.side === 'right' ? 'md:text-right' : 'md:text-left'
+                      className={`glass-luxury-light p-5 sm:p-6 rounded-2xl shadow-sm gold-hairline ${item.side === 'right' ? 'md:text-right' : 'md:text-left'
                         }`}
                     >
                       <div
@@ -1292,7 +1292,7 @@ export default function App() {
                         </span>
                         <span className="text-xs text-[#8B0000] font-semibold">· {item.date}</span>
                       </div>
-                      <h3 className="font-serif text-xl sm:text-2xl text-[#8B0000] font-semibold mb-2">
+                      <h3 className="font-serif text-lg sm:text-xl text-[#8B0000] font-semibold leading-snug text-balance mb-3">
                         {item.title}
                       </h3>
                       <p className="text-sm sm:text-base text-[#79515C] leading-relaxed font-light">
