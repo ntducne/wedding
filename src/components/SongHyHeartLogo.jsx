@@ -3,7 +3,7 @@ import React from 'react';
 
 export default function SongHyHeartLogo({
   className = 'w-10 h-10',
-  color = '#BE4056',
+  color = '#8B0000',
   strokeWidth = 3.2,
   showShine = true,
 }) {
@@ -18,8 +18,8 @@ export default function SongHyHeartLogo({
       <defs>
         <linearGradient id="goldFoilGrad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#F9E8B8" />
-          <stop offset="35%" stopColor="#BE4056" />
-          <stop offset="70%" stopColor="#963047" />
+          <stop offset="35%" stopColor="#8B0000" />
+          <stop offset="70%" stopColor="#8B0000" />
           <stop offset="100%" stopColor="#FFE5EA" />
         </linearGradient>
       </defs>

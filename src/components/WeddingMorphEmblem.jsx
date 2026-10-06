@@ -141,7 +141,7 @@ export default function WeddingMorphEmblem({
       {/* Background Radial Luxury Glow */}
       <div
         ref={glowRef}
-        className="absolute inset-0 rounded-full bg-[#BE4056]/20 blur-md pointer-events-none transition-transform duration-500 group-hover:scale-125"
+        className="absolute inset-0 rounded-full bg-[#8B0000]/20 blur-md pointer-events-none transition-transform duration-500 group-hover:scale-125"
       />
 
       <svg
@@ -153,19 +153,19 @@ export default function WeddingMorphEmblem({
         <defs>
           <linearGradient id="morphGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="35%" stopColor="#BE4056" />
-            <stop offset="70%" stopColor="#963047" />
+            <stop offset="35%" stopColor="#8B0000" />
+            <stop offset="70%" stopColor="#8B0000" />
             <stop offset="100%" stopColor="#F9E8B8" />
           </linearGradient>
 
           <radialGradient id="morphCenterGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#BE4056" stopOpacity="0.25" />
-            <stop offset="70%" stopColor="#B33D54" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#8B0000" stopOpacity="0.25" />
+            <stop offset="70%" stopColor="#8B0000" stopOpacity="0.1" />
             <stop offset="100%" stopColor="transparent" stopOpacity="0" />
           </radialGradient>
 
           <filter id="goldShineGlow" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#BE4056" floodOpacity="0.6" />
+            <feDropShadow dx="0" dy="1" stdDeviation="2" floodColor="#8B0000" floodOpacity="0.6" />
           </filter>
         </defs>
 
@@ -208,7 +208,7 @@ export default function WeddingMorphEmblem({
           strokeWidth={strokeWidth}
           strokeLinecap="round"
           strokeLinejoin="round"
-          fill="rgba(190,64,86, 0.08)"
+          fill="rgba(139,0,0, 0.08)"
           filter="url(#goldShineGlow)"
           className="transition-all duration-300"
         />
@@ -231,7 +231,7 @@ export default function WeddingMorphEmblem({
       {/* Optional caption badge below */}
       {showBadge && (
         <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap pointer-events-none">
-          <span className="text-[9px] font-medium tracking-widest uppercase text-[#BE4056] bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-full border border-[#BE4056]/30">
+          <span className="text-[9px] font-medium tracking-widest uppercase text-[#8B0000] bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-full border border-[#8B0000]">
             {currentShape.name}
           </span>
         </div>

@@ -261,27 +261,25 @@ export const GALLERY_CONFIG = {
 
 
 export const DRESS_CODE_CONFIG = [
-  { name: 'Đỏ Rượu Marsala', subtitle: 'Lụa Satin', color: '#B33D54', border: 'border-white/40' },
-  { name: 'Be Sữa Champagne', subtitle: 'Voan Tơ', color: '#FFF1F4', border: 'border-[#BE4056]/50' },
-  { name: 'Xanh Emerald', subtitle: 'Nhung Tuyết', color: '#6B2D3D', border: 'border-white/40' },
-  { name: 'Trắng Ngà Pearl', subtitle: 'Linen Cao Cấp', color: '#FFFFFF', border: 'border-[#BE4056]/50' },
+  { name: 'Đỏ Rượu Marsala', subtitle: 'Lụa Satin', color: '#8B0000', border: 'border-white/40' },
+  { name: 'Be Sữa Champagne', subtitle: 'Voan Tơ', color: '#FFF1F4', border: 'border-[#8B0000]' },
+  { name: 'Xanh Emerald', subtitle: 'Nhung Tuyết', color: '#8B0000', border: 'border-white/40' },
+  { name: 'Trắng Ngà Pearl', subtitle: 'Linen Cao Cấp', color: '#FFFFFF', border: 'border-[#8B0000]' },
 ];
 
 
 export const GIFT_CONFIG = {
   groom: {
     bankName: 'Vietcombank',
-    branch: 'Chi nhánh TP. HCM',
-    accountNumber: '1028701928',
-    accountHolder: 'NGUYEN HOANG MINH',
-    qrUrl: 'https://api.vietqr.io/image/970436-1028701928-compact.png?accountName=NGUYEN%20HOANG%20MINH&amount=0',
+    accountNumber: '1014394417',
+    accountHolder: 'NGUYEN HUU TUNG',
+    qrUrl: 'https://api.vietqr.io/image/970436-1014394417-compact.png?accountName=NGUYEN%20HUU%20TUNG&amount=0',
   },
   bride: {
     bankName: 'Techcombank',
-    branch: 'Chi nhánh Sài Gòn',
-    accountNumber: '19036781239',
-    accountHolder: 'TRAN NGOC AN',
-    qrUrl: 'https://api.vietqr.io/image/970407-19036781239-compact.png?accountName=TRAN%20NGOC%20AN&amount=0',
+    accountNumber: '19037545604010',
+    accountHolder: 'TRAN THI THU HOAI',
+    qrUrl: '/assets/bride-qr.png',
   },
 };
 
@@ -301,9 +299,9 @@ export const RSVP_CONFIG = {
 
 
 export const MUSIC_CONFIG = {
-  title: 'Canon in D',
-  composer: 'Johann Pachelbel',
-  subtitle: 'Piano & Overtone Harmonics',
+  src: '/music.mp3',
+  title: 'Nhạc cưới',
+  subtitle: 'Giai điệu ngày chung đôi',
 };
 
 
@@ -312,7 +310,7 @@ export const NAV_CONFIG = [
   { href: '#story', label: 'Chuyện Tình', mobileLabel: 'Chuyện Tình Yêu' },
   { href: '#event', label: 'Lễ Cưới', mobileLabel: 'Lễ Cưới & Tiệc Mừng' },
   { href: '#gallery', label: 'Khoảnh Khắc', mobileLabel: 'Album Khoảnh Khắc' },
-  { href: '#wishes', label: 'Sổ Lưu Bút', mobileLabel: 'Sổ Lưu Bút Hoàng Gia' },
+  { href: '#wishes', label: 'Sổ Lưu Bút', mobileLabel: 'Sổ Lưu Bút' },
   { href: '#gift', label: 'Mừng Cưới', mobileLabel: 'Hộp Mừng Cưới' },
 ];
 
