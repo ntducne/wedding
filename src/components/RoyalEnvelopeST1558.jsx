@@ -437,7 +437,7 @@ export function WeddingCeremonyCard({ data, isCompact = false }) {
   return (
     <WeddingCardPaper white className="st1594-ceremony" isCompact={isCompact}>
       <WeddingInitials data={data} className="st1594-corner-initials" />
-      <div className="st1594-families">{[data.groom, data.bride].map((person, index) => <div key={index}><p>Ông/Bà</p><p>{person.parents?.father}</p><p>{person.parents?.mother}</p><p>{person.parents?.address}</p></div>)}</div>
+      <div className="st1594-families">{[data.groom, data.bride].map((person, index) => <div key={index}><p>{index === 0 ? 'NHÀ TRAI' : 'NHÀ GÁI'}</p><p>{person.parents?.father}</p><p>{person.parents?.mother}</p><p>{person.parents?.address}</p></div>)}</div>
       <p className="st1594-small st1594-uppercase">Trân trọng báo tin<br />Lễ thành hôn của con chúng tôi</p>
       <div className="st1594-couple-names"><h3>{data.groom.fullName}</h3><h3>{data.bride.fullName}</h3></div>
       <div className="st1594-ceremony-date"><div><p className="st1594-small st1594-uppercase">Hôn lễ được cử hành tại</p><h4>{w.ceremonyLocation || 'Tư Gia'}</h4><p className="st1594-small">VÀO LÚC {w.ceremonyTime}</p></div><div><strong>{w.day}</strong><p className="st1594-small">THÁNG {w.month}/{w.year}</p>{w.lunarDate && <p className="st1594-lunar">({w.lunarDate})</p>}</div></div>
@@ -540,7 +540,7 @@ export function WeddingGuideCard({ data, onOpenRsvp, isCompact = false }) {
         <div className="text-left space-y-1 bg-black/30 p-2.5 rounded-xl border border-white/15 text-[2.7cqw] my-2">
           <p className="text-white/95">📍 <strong>Địa điểm:</strong> {w.venueName} · {w.hallName || 'Sảnh Grand Ballroom'}</p>
           <p className="text-white/95">⏰ <strong>Đón khách:</strong> {w.receptionTime || '18:00'} · <strong>Khai tiệc:</strong> {w.partyTime || '19:15'}</p>
-          <p className="text-white/80">🚗 <strong>Gửi xe:</strong> Bãi đỗ ô tô & xe máy tại sảnh chính White Palace</p>
+          <p className="text-white/80">🚗 <strong>Gửi xe:</strong> Vui lòng theo hướng dẫn của trung tâm tiệc cưới</p>
           <p className="text-white/80">🌱 <strong>Tiệc chay:</strong> Vui lòng đăng ký trước qua nút RSVP bên dưới</p>
         </div>
 
@@ -848,9 +848,9 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
       lunarDate: WEDDING_CONFIG.lunarDate,
       ceremonyTime: '09:00',
       ceremonyLocation: EVENTS_CONFIG.ceremony.locationName,
-      receptionTime: '17:30',
+      receptionTime: EVENTS_CONFIG.reception.receptionTime,
       venueName: EVENTS_CONFIG.reception.locationName,
-      hallName: 'Sảnh Grand Ballroom',
+      hallName: '',
       address: EVENTS_CONFIG.reception.address,
     },
   };

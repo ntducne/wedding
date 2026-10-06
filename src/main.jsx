@@ -1175,6 +1175,11 @@ export default function App() {
             <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#8B0000] font-normal mb-2 sm:mb-3">
               {COUPLE_CONFIG.groom.fullName}
             </h3>
+            <div className="text-sm leading-7 text-[#603E47] mb-5">
+              <p className="text-[10px] uppercase tracking-widest font-bold text-[#8B0000] mb-1">Nhà trai</p>
+              <p>{COUPLE_CONFIG.groom.parents.father}</p>
+              <p>{COUPLE_CONFIG.groom.parents.mother}</p>
+            </div>
             <p className="font-serif italic text-sm sm:text-base text-[#79515C] leading-relaxed mb-6 font-light max-w-sm">
               {COUPLE_CONFIG.groom.bio}
             </p>
@@ -1214,6 +1219,11 @@ export default function App() {
             <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#8B0000] font-normal mb-2 sm:mb-3">
               {COUPLE_CONFIG.bride.fullName}
             </h3>
+            <div className="text-sm leading-7 text-[#603E47] mb-5">
+              <p className="text-[10px] uppercase tracking-widest font-bold text-[#8B0000] mb-1">Nhà gái</p>
+              <p>{COUPLE_CONFIG.bride.parents.father}</p>
+              <p>{COUPLE_CONFIG.bride.parents.mother}</p>
+            </div>
             <p className="font-serif italic text-sm sm:text-base text-[#79515C] leading-relaxed mb-6 font-light max-w-sm">
               {COUPLE_CONFIG.bride.bio}
             </p>
@@ -1326,132 +1336,48 @@ export default function App() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 items-stretch mb-16">
-
-          <Reveal delay={0}
-            className="rounded-3xl overflow-hidden glass-luxury-light gold-hairline shadow-2xl flex flex-col"
-          >
-            <div className="bg-[#8B0000] text-white p-6 sm:p-10 border-b border-[#8B0000]">
-              <span className="inline-flex items-center rounded-full border border-white/60 bg-[#FFF1F4] px-4 py-2 mb-3 text-xs sm:text-sm font-extrabold tracking-[0.12em] text-[#8B0000] uppercase shadow-sm">
-                {EVENTS_CONFIG.ceremony.subtitle}
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-light">{EVENTS_CONFIG.ceremony.title}</h3>
-              <p className="text-xs text-white/70 mt-1 font-light">
-                {EVENTS_CONFIG.ceremony.description}
-              </p>
+        <Reveal className="reception-feature mb-8">
+          <div className="reception-feature-heading">
+            <div>
+              <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#8B0000]">{EVENTS_CONFIG.reception.subtitle}</span>
+              <h3 className="reception-title">{EVENTS_CONFIG.reception.title}</h3>
+              <p className="reception-couple">{COUPLE_CONFIG.groom.nickName} <span>&</span> {COUPLE_CONFIG.bride.nickName}</p>
+              <p className="text-sm sm:text-base text-[#603E47] leading-7 mt-5 max-w-lg">{EVENTS_CONFIG.reception.description}</p>
             </div>
-
-            <div className="p-6 sm:p-10 flex-1 flex flex-col justify-between space-y-6">
-              <div className="space-y-5">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-full bg-[#8B0000]/5 text-[#8B0000] mt-0.5 gold-hairline-subtle shrink-0">
-                    <Calendar size={18} />
-                  </div>
-                  <div>
-                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#8B0000]">Thời gian</h4>
-                    <p className="font-serif text-lg sm:text-xl font-medium text-[#8B0000] mt-0.5">
-                      {EVENTS_CONFIG.ceremony.time}
-                    </p>
-                    <p className="text-xs text-[#89636D]">{EVENTS_CONFIG.ceremony.lunarTime}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-full bg-[#8B0000]/5 text-[#8B0000] mt-0.5 gold-hairline-subtle shrink-0">
-                    <MapPin size={18} />
-                  </div>
-                  <div>
-                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#8B0000]">Địa điểm tư gia</h4>
-                    <p className="font-serif text-lg sm:text-xl font-medium text-[#8B0000] mt-0.5">
-                      {EVENTS_CONFIG.ceremony.locationName}
-                    </p>
-                    <p className="text-sm text-[#79515C] leading-relaxed font-light">
-                      {EVENTS_CONFIG.ceremony.address}
-                    </p>
-                  </div>
-                </div>
+            <div className="reception-date-stamp">
+              <Heart size={20} strokeWidth={1.2} className="mb-5" />
+              <span className="text-[10px] tracking-[0.2em] font-semibold">{WEDDING_CONFIG.dayOfWeek}</span>
+              <span className="font-serif text-6xl sm:text-7xl leading-none my-3">{WEDDING_CONFIG.day}</span>
+              <span className="text-xs tracking-[0.2em]">THÁNG {WEDDING_CONFIG.dateCompact.split('.')[1]} · {WEDDING_CONFIG.dateCompact.split('.')[2]}</span>
+            </div>
+          </div>
+          <div className="reception-details">
+            <div>
+              <h4 className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#8B0000] mb-6"><Clock size={17} /> Chương trình tiệc</h4>
+              <ol className="reception-program">
+                {EVENTS_CONFIG.reception.program.map((item, index) => {
+                  const [time, ...description] = item.split(' — ');
+                  return <li key={item} className="flex gap-4 sm:gap-6">
+                    <span className="font-serif text-2xl text-[#8B0000] shrink-0 w-16">{time}</span>
+                    <div className="pb-6"><span className="text-[9px] font-semibold uppercase tracking-widest text-[#79515C]">{String(index + 1).padStart(2, '0')}</span><p className="text-sm text-[#603E47] leading-6 mt-1">{description.join(' — ') || item}</p></div>
+                  </li>;
+                })}
+              </ol>
+            </div>
+            <div className="reception-venue">
+              <div>
+                <h4 className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#8B0000] mb-4"><MapPin size={17} /> Địa điểm tổ chức</h4>
+                <p className="font-serif text-2xl sm:text-3xl text-[#8B0000] leading-snug">{EVENTS_CONFIG.reception.locationName}</p>
+                <p className="text-sm text-[#603E47] leading-7 mt-3">{EVENTS_CONFIG.reception.venueDetails}</p>
               </div>
-
-              <div className="pt-4 border-t border-[#8B0000] flex flex-col xs:flex-row gap-2.5 sm:gap-3 w-full">
-                <button
-                  onClick={() => handleCopy(EVENTS_CONFIG.ceremony.address, 'ceremony-addr')}
-                  className="w-full xs:w-auto text-center justify-center px-5 py-2.5 rounded-full border border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000] hover:brightness-90 hover:text-white transition-colors text-xs font-semibold tracking-wider flex items-center gap-2 whitespace-nowrap"
-                >
-                  {copiedType === 'ceremony-addr' ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copiedType === 'ceremony-addr' ? 'Đã sao chép địa chỉ' : 'Sao chép địa chỉ'}</span>
-                </button>
+              <div className="flex flex-wrap gap-3 mt-6">
+                <a href={EVENTS_CONFIG.reception.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#8B0000] text-white text-xs font-semibold hover:brightness-90"><Navigation size={15} /> Chỉ đường</a>
+                <a href={EVENTS_CONFIG.reception.googleCalendarUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#8B0000] text-[#8B0000] text-xs font-semibold hover:bg-white"><Calendar size={15} /> Lưu vào lịch</a>
               </div>
             </div>
-          </Reveal>
+          </div>
+        </Reveal>
 
-
-          <Reveal delay={0.15}
-            className="rounded-3xl overflow-hidden glass-luxury-light gold-hairline shadow-2xl flex flex-col"
-          >
-            <div className="bg-[#8B0000] text-white p-6 sm:p-10 border-b border-[#8B0000]">
-              <span className="inline-flex items-center rounded-full border border-white/60 bg-[#FFF1F4] px-4 py-2 mb-3 text-xs sm:text-sm font-extrabold tracking-[0.12em] text-[#8B0000] uppercase shadow-sm">
-                {EVENTS_CONFIG.reception.subtitle}
-              </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-light">{EVENTS_CONFIG.reception.title}</h3>
-              <p className="text-xs text-white/70 mt-1 font-light">
-                {EVENTS_CONFIG.reception.description}
-              </p>
-            </div>
-
-            <div className="p-6 sm:p-10 flex-1 flex flex-col justify-between space-y-6">
-              <div className="space-y-5">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-full bg-[#8B0000]/5 text-[#8B0000] mt-0.5 gold-hairline-subtle shrink-0">
-                    <Clock size={18} />
-                  </div>
-                  <div>
-                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#8B0000]">Chương trình tiệc</h4>
-                    {EVENTS_CONFIG.reception.program.map((p) => (
-                      <p key={p} className="text-sm text-[#79515C] font-light">{p}</p>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-full bg-[#8B0000]/5 text-[#8B0000] mt-0.5 gold-hairline-subtle shrink-0">
-                    <MapPin size={18} />
-                  </div>
-                  <div>
-                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-[#8B0000]">Địa điểm tổ chức</h4>
-                    <p className="font-serif text-lg sm:text-xl font-medium text-[#8B0000] mt-0.5">
-                      {EVENTS_CONFIG.reception.locationName}
-                    </p>
-                    <p className="text-sm text-[#79515C] leading-relaxed font-light">
-                      {EVENTS_CONFIG.reception.venueDetails}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-[#8B0000] flex flex-col xs:flex-row gap-2.5 sm:gap-3 w-full">
-                <a
-                  href={EVENTS_CONFIG.reception.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full xs:w-auto text-center justify-center px-5 py-2.5 rounded-full bg-[#8B0000] text-white hover:bg-[#8B0000] hover:brightness-90 transition-colors text-xs font-semibold tracking-wider flex items-center gap-2 shadow-md whitespace-nowrap"
-                >
-                  <Navigation size={14} />
-                  <span>Google Maps</span>
-                </a>
-
-                <a
-                  href={EVENTS_CONFIG.reception.googleCalendarUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full xs:w-auto text-center justify-center px-5 py-2.5 rounded-full border border-[#8B0000] text-[#8B0000] hover:bg-[#8B0000] hover:brightness-90/10 transition-colors text-xs font-semibold tracking-wider flex items-center gap-2 whitespace-nowrap"
-                >
-                  <Calendar size={14} />
-                  <span>Lưu Vào Lịch</span>
-                </a>
-              </div>
-            </div>
-          </Reveal>
-        </div>
 
 
         <Reveal delay={0}

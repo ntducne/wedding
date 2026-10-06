@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/ha-tinh", "destination": "/index.html" },
+    { "source": "/ha-tinh/", "destination": "/index.html" }
+  ]
+}

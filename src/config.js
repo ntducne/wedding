@@ -1,6 +1,18 @@
 
 
 
+const isHaTinhInvitation = typeof window !== 'undefined' &&
+  window.location.pathname.replace(/\/+$/, '') === '/ha-tinh';
+
+const receptionVenue = isHaTinhInvitation ? {
+  locationName: 'Sân bóng Xóm Ích Hậu',
+  address: 'Xã Đông Kinh, Tỉnh Hà Tĩnh',
+  googleMapsUrl: 'https://maps.app.goo.gl/XxmVhjtVRLp4iQAh9?g_st=ic',
+} : {
+  locationName: 'Trung tâm Tiệc Cưới Hoàng Gia 2',
+  address: 'Số 39, ngõ 74 Nguyễn Thị Định, Hà Nội',
+};
+
 export const COUPLE_CONFIG = {
   groom: {
     fullName: 'Nguyễn Hữu Tùng',
@@ -9,11 +21,11 @@ export const COUPLE_CONFIG = {
     role: 'CHÚ RỂ · GROOM',
     badge: 'PORTRAIT I',
     bio: '“Một người bạn đời điềm tĩnh, ấm áp và luôn muốn tạo dựng một mái ấm bình yên cho người mình yêu thương nhất.”',
-    traits: ['Xử Nữ', 'Kiến Trúc Sư', 'Yêu Trà Đạo'],
+    traits: ['Song Ngư', 'Software Engineer', 'Yêu Thu Hoài'],
     avatar: '/assets/groom.jpg',
     parents: {
-      father: 'Ông Nguyễn Văn Hùng',
-      mother: 'Bà Lê Thị Mỹ Lan',
+      father: 'Ông Nguyễn Hữu Sinh',
+      mother: 'Bà Đoàn Thị Điệp',
       address: 'Quận Phú Nhuận, TP. Hồ Chí Minh',
     },
   },
@@ -24,11 +36,11 @@ export const COUPLE_CONFIG = {
     role: 'CÔ DÂU · BRIDE',
     badge: 'PORTRAIT II',
     bio: '“Cô gái mang trái tim thuần khiết, yêu cái đẹp, nghệ thuật và nụ cười rạng ngời như đóa bạch trà đầu hạ.”',
-    traits: ['Cự Giải', 'Nhà Thiết Kế', 'Yêu Hoa Cỏ'],
+    traits: ['Bạch Dương', 'Quality Control', 'Yêu Hoa Cỏ'],
     avatar: '/assets/bride.jpg',
     parents: {
-      father: 'Ông Trần Văn Quang',
-      mother: 'Bà Hoàng Thị Mai',
+      father: 'Ông Trần Quốc Nam',
+      mother: 'Bà Nguyễn Thị Nguyệt',
       address: 'TP. Thủ Đức, TP. Hồ Chí Minh',
     },
   },
@@ -118,14 +130,14 @@ export const ST1558_SAMPLE_CONFIG = {
 
 export const WEDDING_CONFIG = {
 
-  targetDate: new Date('2026-12-26T00:00:00+07:00'),
+  targetDate: new Date(isHaTinhInvitation ? '2026-12-19T08:00:00+07:00' : '2026-12-27T00:00:00+07:00'),
 
 
-  day: '26–27',
+  day: isHaTinhInvitation ? '19' : '27',
   monthYear: 'THÁNG MƯỜI HAI · 2026',
-  dayOfWeek: 'THỨ BẢY & CHỦ NHẬT',
-  dateCompact: '26–27.12.2026',
-  timeCompact: '26–27.12',
+  dayOfWeek: isHaTinhInvitation ? 'THỨ BẢY' : 'CHỦ NHẬT',
+  dateCompact: isHaTinhInvitation ? '19.12.2026' : '27.12.2026',
+  timeCompact: isHaTinhInvitation ? '19.12' : '27.12',
   lunarDate: '',
 
 
@@ -133,7 +145,7 @@ export const WEDDING_CONFIG = {
   romanticQuote: '“Hạnh phúc lớn nhất của cuộc đời là tìm được một người cùng ta già đi.”',
   invitationMessage: '“Sự hiện diện của Quý khách là niềm vinh hạnh to lớn và lời chúc phúc quý giá nhất cho khởi đầu hôn nhân của chúng mình.”',
   footerQuote: '“Tình yêu chân thật không bao giờ có hồi kết. Nó chỉ ngày một sâu đậm hơn theo năm tháng.”',
-  footerLocationTag: '26–27 · 12 · 2026 — WHITE PALACE, TP. HỒ CHÍ MINH',
+  footerLocationTag: `${isHaTinhInvitation ? '19' : '27'} · 12 · 2026 — ${isHaTinhInvitation ? 'XÓM ÍCH HẬU, HÀ TĨNH' : 'HOÀNG GIA 2, HÀ NỘI'}`,
 
 
   heroImage: '/assets/wedding-hero.jpeg',
@@ -145,7 +157,7 @@ export const EVENTS_CONFIG = {
     subtitle: 'NGHI LỄ TRUYỀN THỐNG',
     title: 'Lễ Gia Tiên',
     description: 'Nghi thức báo cáo ông bà tổ tiên & gắn kết hai họ',
-    time: '09:00 — 26–27.12.2026',
+    time: `09:00 — ${WEDDING_CONFIG.dateCompact}`,
     lunarTime: '',
     locationName: 'Tư Gia Nhà Gái',
     address: '45 Đường số 8, Phường An Khánh, TP. Thủ Đức, TP. Hồ Chí Minh',
@@ -154,20 +166,26 @@ export const EVENTS_CONFIG = {
     subtitle: 'TIỆC MỪNG CHÍNH THỨC',
     title: 'Lễ Thành Hôn & Tiệc Cưới',
     description: 'Đón tiếp quý quan khách, đối tác & bạn bè thân thiết',
-    program: [
+    receptionTime: isHaTinhInvitation ? '08:00' : '17:30',
+    program: isHaTinhInvitation ? [
+      '08:00 — Đón khách & bắt đầu tiệc cưới',
+    ] : [
       '16:30 — Đón khách & Welcome Drinks',
       '17:30 — Nghi thức làm lễ & Khui rượu chúc mừng',
       '18:00 — Khai tiệc, hòa tấu âm nhạc & trò chơi',
     ],
-    locationName: 'Trung Tâm Hội Nghị White Palace',
-    venueDetails: 'Sảnh Grand Ballroom · 194 Hoàng Văn Thụ, Phường 9, Quận Phú Nhuận, TP. HCM',
-    address: '194 Hoàng Văn Thụ, Phường 9, Phú Nhuận, TP. HCM',
-    googleMapsUrl: 'https://maps.google.com/?q=White+Palace,+194+Hoang+Van+Thu,+Phuong+9,+Phu+Nhuan,+TP.+Ho+Chi+Minh',
+    locationName: receptionVenue.locationName,
+    venueDetails: receptionVenue.address,
+    address: receptionVenue.address,
+    get googleMapsUrl() {
+      return receptionVenue.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${this.locationName}, ${this.address}`)}`;
+    },
     get googleCalendarUrl() {
       const title = encodeURIComponent(`Lễ Cưới ${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName}`);
-      const details = encodeURIComponent(`Trân trọng kính mời quý khách đến dự tiệc cưới của ${COUPLE_CONFIG.groom.shortName} và ${COUPLE_CONFIG.bride.shortName}!`);
+      const details = encodeURIComponent(`Trân trọng kính mời quý khách đến dự tiệc cưới của ${COUPLE_CONFIG.groom.shortName} và ${COUPLE_CONFIG.bride.shortName}! Bắt đầu lúc ${this.receptionTime}, ngày ${WEDDING_CONFIG.dateCompact}.`);
       const location = encodeURIComponent(`${this.locationName} ${this.address}`);
-      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=20261226/20261228&details=${details}&location=${location}`;
+      const dates = isHaTinhInvitation ? '20261219/20261220' : '20261227/20261228';
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${dates}&details=${details}&location=${location}`;
     },
   },
 };
@@ -204,7 +222,7 @@ export const STORY_CONFIG = [
   },
   {
     roman: 'CHAPTER V',
-    date: '26–27.12.2026',
+    date: WEDDING_CONFIG.dateCompact,
     title: 'Ngày Chung Đôi Trọn Đời',
     content: 'Khoảnh khắc thiêng liêng nhất khi chúng mình chính thức nắm tay nhau bước vào lễ đường, mở ra một hành trình hôn nhân viên mãn.',
     side: 'left',
@@ -336,7 +354,7 @@ export const INITIAL_WISHES = [
     id: 3,
     name: 'Quốc Tuấn & Nhóm Bạn Đại Học',
     relation: 'Hội bạn thân chú rể',
-    message: 'Chúc mừng người anh em đã tìm thấy bến đỗ bình yên của cuộc đời! Hẹn gặp cả hai ở bàn tiệc 26–27.12 để quẩy hết mình nha!',
+    message: 'Chúc mừng người anh em đã tìm thấy bến đỗ bình yên của cuộc đời! Hẹn gặp cả hai ở bàn tiệc 27.12 để quẩy hết mình nha!',
     emoji: '🎉',
     time: 'Hôm qua',
   },
