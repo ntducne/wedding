@@ -73,50 +73,49 @@ function playCloseChime() {
 }
 
 
-function playPageTurnSound() {
+let pageAudioContext;
+let pageNoiseBuffer;
+
+function playPageTurnSound(direction = 1) {
   try {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return;
-    const ctx = new AudioContext();
-    if (ctx.state === 'suspended') ctx.resume();
+    const ctx = pageAudioContext ?? (pageAudioContext = new AudioContext());
+    if (ctx.state === 'suspended') void ctx.resume();
 
-
-    const bufferSize = Math.floor(ctx.sampleRate * 0.28);
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const output = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) {
-      output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.08));
+    if (!pageNoiseBuffer) {
+      pageNoiseBuffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate), ctx.sampleRate);
+      const samples = pageNoiseBuffer.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
     }
 
-    const whiteNoise = ctx.createBufferSource();
-    whiteNoise.buffer = buffer;
+    const now = ctx.currentTime;
+    const rustle = (start, peak, end, volume, fromHz, toHz) => {
+      const source = ctx.createBufferSource();
+      source.buffer = pageNoiseBuffer;
+      const highpass = ctx.createBiquadFilter();
+      highpass.type = 'highpass';
+      highpass.frequency.value = 400;
+      const lowpass = ctx.createBiquadFilter();
+      lowpass.type = 'lowpass';
+      lowpass.frequency.setValueAtTime(fromHz, now + start);
+      lowpass.frequency.exponentialRampToValueAtTime(toHz, now + end);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0, now + start);
+      gain.gain.linearRampToValueAtTime(volume, now + peak);
+      gain.gain.linearRampToValueAtTime(0, now + end);
+      source.connect(highpass);
+      highpass.connect(lowpass);
+      lowpass.connect(gain);
+      gain.connect(ctx.destination);
+      source.start(now + start, Math.random() * 0.1);
+      source.stop(now + end);
+    };
 
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(1200, ctx.currentTime);
-    filter.frequency.exponentialRampToValueAtTime(700, ctx.currentTime + 0.26);
-    filter.Q.value = 1.6;
-
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(0.32, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.26);
-
-    whiteNoise.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    whiteNoise.start();
-
-
-    const osc = ctx.createOscillator();
-    const oscGain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(987.77, ctx.currentTime);
-    oscGain.gain.setValueAtTime(0.035, ctx.currentTime);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
-    osc.connect(oscGain);
-    oscGain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.3);
+    // Paper lifts, brushes past the other pages, then settles on the opposite side.
+    rustle(0, 0.16, 0.45, 0.055, direction > 0 ? 1100 : 1700, 3200);
+    rustle(0.20, 0.43, 0.72, 0.08, 1800, direction > 0 ? 4700 : 3300);
+    rustle(0.62, 0.69, 0.82, 0.045, 900, 1500);
   } catch (e) {}
 }
 
@@ -769,8 +768,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     if (delta > 0) {
       if (bookSpread >= 3) return;
       const targetLeaf = bookSpread + 1;
-      playPageTurnSound();
-      if (bookSpread === 0) playOpenChime();
+      playPageTurnSound(1);
       setTurnDirection(1);
       setFlippingLeaf(targetLeaf);
       setBookSpread((prev) => prev + 1);
@@ -778,8 +776,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
     } else {
       if (bookSpread <= 0) return;
       const targetLeaf = bookSpread;
-      playPageTurnSound();
-      if (bookSpread === 1) playCloseChime();
+      playPageTurnSound(-1);
       setTurnDirection(-1);
       setFlippingLeaf(targetLeaf);
       setBookSpread((prev) => prev - 1);
@@ -790,10 +787,8 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
   const goToSpread = (targetSpread) => {
     if (flippingLeaf !== null || targetSpread === bookSpread) return;
-    playPageTurnSound();
     const dir = targetSpread > bookSpread ? 1 : -1;
-    if (targetSpread === 0) playCloseChime();
-    if (bookSpread === 0) playOpenChime();
+    playPageTurnSound(dir);
     setTurnDirection(dir);
     setFlippingLeaf(dir > 0 ? targetSpread : bookSpread);
     setBookSpread(targetSpread);

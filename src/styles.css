@@ -503,6 +503,12 @@ section[id] { scroll-margin-top: 6rem; }
 .farewell-secondary:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
 .farewell-signature { margin-top: 40px; font-family: var(--font-script); font-size: 32px; }
 .farewell-signature span { padding: 0 8px; color: #FFDCE3; }
+.wedding-footer { padding: 54px 20px 62px; text-align: center; background: linear-gradient(180deg, #FFFDFC 0%, #FFF7F3 100%); color: #8B0000; }
+.wedding-footer-ornament { display: flex; align-items: center; justify-content: center; gap: 14px; color: #C59069; margin-bottom: 18px; }
+.wedding-footer-ornament span { width: 42px; height: 1px; background: #D8B79C; }
+.wedding-footer-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .28em; }
+.wedding-footer-title { margin-top: 8px; font-family: var(--font-cormorant); font-size: clamp(36px, 6vw, 52px); font-style: italic; font-weight: 500; line-height: 1.1; }
+.wedding-footer-note { margin: 12px auto 0; max-width: 440px; color: #79515C; font-size: 12px; line-height: 1.7; }
 @media (max-width: 640px) {
   .wedding-farewell { padding: 80px 12px 60px; }
   .farewell-frame { inset: 14px; border-radius: 100px 100px 10px 10px; }

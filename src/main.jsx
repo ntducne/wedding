@@ -300,18 +300,130 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
 }
 
 
+function WeddingDressIcon() {
+  return (
+    <svg viewBox="0 0 64 72" width="58" height="64" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M23 9 18 5l-5 9 8 4 4-5M41 9l5-4 5 9-8 4-4-5" />
+      <path d="M23 9c2 4 5 6 9 6s7-2 9-6l-3 15c-2 2-4 3-6 3s-4-1-6-3L23 9Z" />
+      <path d="M26 24 21 34C18 43 13 51 8 61c14 7 34 7 48 0-5-10-10-18-13-27l-5-10" />
+      <path d="M26 27c4 2 8 2 12 0M22 35c6 3 14 3 20 0M24 39 17 59M40 39l7 20M32 40v23" opacity=".72" />
+      <path d="M8 61c14 7 34 7 48 0" strokeWidth="2.5" />
+    </svg>
+  );
+}
+
+function RSVPFireworks() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = canvasRef.current;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+
+    let width = 0;
+    let height = 0;
+    let frame;
+    const particles = [];
+    const colors = ['#FFD76A', '#FFF2C6', '#F7A8B8', '#FFFFFF', '#E8B34D'];
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+    const burst = (x, y) => {
+      for (let i = 0; i < 54; i++) {
+        const angle = (Math.PI * 2 * i) / 54 + Math.random() * 0.12;
+        const speed = 1.7 + Math.random() * 3.4;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.012 + Math.random() * 0.009,
+          size: 1.5 + Math.random() * 2.3,
+          color: colors[i % colors.length],
+        });
+      }
+    };
+    resize();
+    window.addEventListener('resize', resize);
+    const burstTimes = [0, 380, 820, 1350, 1900];
+    const burstPositions = [[0.22, 0.32], [0.78, 0.28], [0.5, 0.2], [0.16, 0.57], [0.84, 0.53]];
+    let burstsFired = 0;
+    const timers = burstTimes.map((delay, index) => window.setTimeout(() => {
+      const [x, y] = burstPositions[index];
+      burst(width * x, height * y);
+      burstsFired += 1;
+    }, delay));
+
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const particle = particles[i];
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vx *= 0.988;
+        particle.vy = particle.vy * 0.988 + 0.035;
+        particle.life -= particle.decay;
+        if (particle.life <= 0) {
+          particles.splice(i, 1);
+          continue;
+        }
+        context.globalAlpha = particle.life;
+        context.fillStyle = particle.color;
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.size * particle.life, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+      if (burstsFired < burstTimes.length || particles.length > 0) {
+        frame = window.requestAnimationFrame(draw);
+      }
+    };
+    frame = window.requestAnimationFrame(draw);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      timers.forEach(window.clearTimeout);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="fixed inset-0 z-10 pointer-events-none" aria-hidden="true" />;
+}
+
+const EMPTY_RSVP_FORM = {
+  name: '',
+  phone: '',
+  attending: 'yes',
+  side: 'both',
+  guests: '1',
+  message: '',
+};
+
 function RoyalRSVPModal({ isOpen, onClose }) {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    attending: 'yes',
-    side: 'both',
-    guests: '1',
-    message: '',
-  });
+  const [formData, setFormData] = useState({ ...EMPTY_RSVP_FORM });
   const [isSuccess, setIsSuccess] = useState(false);
+  const [submittedAttendance, setSubmittedAttendance] = useState(null);
+  const [showFireworks, setShowFireworks] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const requestControllerRef = useRef(null);
+
+  useEffect(() => {
+    if (isOpen) return;
+    requestControllerRef.current?.abort();
+    requestControllerRef.current = null;
+    setFormData({ ...EMPTY_RSVP_FORM });
+    setIsSuccess(false);
+    setSubmittedAttendance(null);
+    setShowFireworks(false);
+    setIsLoading(false);
+    setErrorMessage('');
+  }, [isOpen]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -322,6 +434,8 @@ function RoyalRSVPModal({ isOpen, onClose }) {
     }
     setIsLoading(true);
     setErrorMessage('');
+    const controller = new AbortController();
+    requestControllerRef.current = controller;
 
     try {
       const payload = {
@@ -335,6 +449,7 @@ function RoyalRSVPModal({ isOpen, onClose }) {
 
       const response = await fetch(RSVP_CONFIG.apiUrl, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
         },
@@ -351,20 +466,22 @@ function RoyalRSVPModal({ isOpen, onClose }) {
         );
       }
 
+      setSubmittedAttendance(payload.attending);
+      setShowFireworks(payload.attending === 'yes');
       setIsSuccess(true);
     } catch (err) {
+      if (err.name === 'AbortError') return;
       console.error('Error submitting RSVP:', err);
       setErrorMessage(
         err.message || 'Không thể kết nối đến máy chủ. Vui lòng kiểm tra lại kết nối mạng!'
       );
     } finally {
+      if (requestControllerRef.current === controller) requestControllerRef.current = null;
       setIsLoading(false);
     }
   };
 
   const handleReset = () => {
-    setIsSuccess(false);
-    setErrorMessage('');
     onClose();
   };
 
@@ -376,43 +493,51 @@ function RoyalRSVPModal({ isOpen, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          onClick={onClose}
+          onClick={handleReset}
           className="fixed inset-0 z-50 bg-[#8B0000]/80 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
+          {isSuccess && showFireworks && <RSVPFireworks />}
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 25 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 25 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl bg-[#FFFFFF] rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl gold-hairline my-6 overflow-hidden max-h-[92vh] overflow-y-auto"
+            className="relative z-20 w-full max-w-xl bg-[#FFFFFF] rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl gold-hairline my-6 overflow-hidden max-h-[92vh] overflow-y-auto"
           >
             <button
               aria-label="Đóng"
-              onClick={onClose}
+              onClick={handleReset}
               className="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#3D1821]/60 hover:text-[#3D1821] p-2 rounded-full hover:bg-black/5 transition-colors"
             >
               <X size={20} />
             </button>
 
             {isSuccess ? (
-              <div className="py-10 text-center">
+              <div className="relative py-5 sm:py-8 text-center">
+                <div className="absolute left-2 top-4 text-[#D7AA64]/70" aria-hidden="true"><Sparkles size={22} strokeWidth={1.2} /></div>
+                <div className="absolute right-3 top-14 text-[#D7AA64]/70" aria-hidden="true"><Sparkles size={16} strokeWidth={1.2} /></div>
                 <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-                  className="w-20 h-20 bg-[#8B0000] text-[#8B0000] rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl border border-[#8B0000]"
+                  className="relative w-28 h-28 bg-[#8B0000] text-[#FFF8EE] rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_12px_30px_rgba(139,0,0,0.2)] border-[6px] border-[#FFF0D9]"
                 >
-                  <Check size={36} />
+                  {submittedAttendance === 'yes' ? <WeddingDressIcon /> : <Mail size={48} strokeWidth={1.3} />}
                 </motion.div>
                 <span className="text-[10px] font-bold tracking-[0.3em] text-[#8B0000] uppercase block mb-2">
-                  HỒI ÂM HOÀN TẤT
+                  {submittedAttendance === 'yes' ? 'HỒI ÂM HOÀN TẤT' : 'ĐÃ NHẬN LỜI HỒI ÂM'}
                 </span>
-                <h3 className="font-serif text-3xl sm:text-4xl text-[#8B0000] mb-3 font-normal">
-                  Trân Trọng Cảm Ơn Quý Khách!
+                <h3 className="font-serif text-3xl sm:text-4xl text-[#8B0000] mb-3 font-normal max-w-md mx-auto leading-tight">
+                  {submittedAttendance === 'yes' ? 'Trân Trọng Cảm Ơn Quý Khách!' : 'Cảm Ơn Quý Khách Đã Hồi Âm!'}
                 </h3>
-                <p className="text-[#79515C] text-sm leading-relaxed max-w-md mx-auto mb-8 font-light">
-                  Phản hồi của quý khách đã được lưu lại trang trọng. Chúng mình rất mong chờ được đón tiếp quý khách tại tiệc mừng!
+                <div className="flex items-center justify-center gap-3 mb-5" aria-hidden="true">
+                  <span className="w-12 h-px bg-[#D7AA64]" /><Heart size={13} className="text-[#8B0000]" fill="currentColor" /><span className="w-12 h-px bg-[#D7AA64]" />
+                </div>
+                <p className="text-[#79515C] text-sm leading-relaxed max-w-md mx-auto mb-7 font-light">
+                  {submittedAttendance === 'yes'
+                    ? 'Phản hồi của quý khách đã được lưu lại trang trọng. Chúng mình rất mong chờ được đón tiếp quý khách tại tiệc mừng!'
+                    : 'Chúng mình rất tiếc vì chưa thể đón tiếp quý khách trong ngày vui. Cảm ơn quý khách đã dành thời gian hồi âm và gửi lời chúc đến hai đứa!'}
                 </p>
                 <button
                   onClick={handleReset}
@@ -625,7 +750,7 @@ const Guestbook = memo(function Guestbook() {
   return (
     <section id="wishes" className="wedding-decorated-section py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
         <WeddingDecoration kind="letter" side="right" />
-      <div className="text-center max-w-2xl mx-auto mb-16">
+      <Reveal className="text-center max-w-2xl mx-auto mb-16">
         <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
           GUESTBOOK
         </span>
@@ -640,11 +765,11 @@ const Guestbook = memo(function Guestbook() {
         <p className="text-[#79515C] text-base leading-relaxed font-light">
           Mỗi lời chúc phúc từ quý khách là món quà vô giá, tiếp thêm yêu thương cho hành trình trăm năm của đôi bạn trẻ.
         </p>
-      </div>
+      </Reveal>
 
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 sm:gap-8 items-start">
-      <div className="glass-luxury-light rounded-3xl p-6 sm:p-8 gold-hairline shadow-2xl">
+      <Reveal className="glass-luxury-light rounded-3xl p-6 sm:p-8 gold-hairline shadow-2xl">
 
         {wishErrorMessage && (
           <motion.div
@@ -766,8 +891,8 @@ const Guestbook = memo(function Guestbook() {
             </button>
           </div>
         </form>
-      </div>
-      <aside className="guestbook-stream" aria-label="Lời chúc từ khách mời">
+      </Reveal>
+      <Reveal as="aside" delay={0.12} className="guestbook-stream" aria-label="Lời chúc từ khách mời">
         <div className="flex items-center gap-3 mb-5">
           <Heart size={18} className="text-[#8B0000]" />
           <h3 className="font-serif text-2xl text-[#8B0000]">Những lời yêu thương</h3>
@@ -796,7 +921,7 @@ const Guestbook = memo(function Guestbook() {
             <p className="text-sm leading-6">Lời chúc được duyệt sẽ xuất hiện tại đây.</p>
           </div>
         )}
-      </aside>
+      </Reveal>
       </div>
     </section>
   );
@@ -1120,19 +1245,19 @@ export default function App() {
       </section>
 
       <div className="bg-[#8B0000] text-white px-5 py-7 sm:py-9">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 md:gap-12">
+        <Reveal className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 md:gap-12">
           <div className="text-center md:text-left md:max-w-sm">
             <span className="hero-eyebrow">Đếm từng khoảnh khắc</span>
             <p className="font-serif italic text-lg sm:text-xl text-white/80 mt-2">{WEDDING_CONFIG.romanticQuote}</p>
           </div>
           <div className="w-full max-w-md"><LuxuryCountdown /></div>
-        </div>
+        </Reveal>
       </div>
 
 
       <section id="couple" className="wedding-decorated-section py-20 sm:py-32 md:py-36 px-4 sm:px-8 max-w-6xl mx-auto">
         <WeddingDecoration kind="rings" side="right" />
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+        <Reveal className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
             THE COUPLE · VỀ CHÚNG MÌNH
           </span>
@@ -1147,7 +1272,7 @@ export default function App() {
           <p className="text-[#79515C] text-sm sm:text-base md:text-lg leading-relaxed font-light">
             Hai nửa mảnh ghép hoàn hảo, tìm thấy sự đồng điệu trong tâm hồn và cùng nhau vẽ nên câu chuyện hạnh phúc dài lâu.
           </p>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-stretch">
 
@@ -1245,7 +1370,7 @@ export default function App() {
       <section id="story" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4] relative">
         <WeddingDecoration kind="letter" side="left" />
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
+          <Reveal className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
               CHAPTERS OF LOVE
             </span>
@@ -1260,7 +1385,7 @@ export default function App() {
             <p className="text-[#79515C] text-base leading-relaxed font-light">
               Những chương hồi kỷ niệm được dệt nên từ những thấu hiểu, sẻ chia và tình yêu chân thành qua năm tháng.
             </p>
-          </div>
+          </Reveal>
 
 
           <div className="relative">
@@ -1319,7 +1444,7 @@ export default function App() {
 
       <section id="event" className="wedding-decorated-section py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
         <WeddingDecoration kind="glasses" side="right" />
-        <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
+        <Reveal className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
             WEDDING ITINERARY
           </span>
@@ -1334,7 +1459,7 @@ export default function App() {
           <p className="text-[#79515C] text-base leading-relaxed font-light">
             Trân trọng gửi đến quý khách thời gian và địa điểm tổ chức các nghi thức trọng đại.
           </p>
-        </div>
+        </Reveal>
 
         <Reveal className="reception-feature mb-8">
           <div className="reception-feature-heading">
@@ -1412,7 +1537,7 @@ export default function App() {
       <section id="gallery" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4]">
         <WeddingDecoration kind="bouquet" side="left" />
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+          <Reveal className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
               EXQUISITE GALLERY
             </span>
@@ -1444,7 +1569,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-          </div>
+          </Reveal>
 
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -1455,9 +1580,9 @@ export default function App() {
                   layout="position"
                   exit={{ opacity: 0, scale: 0.98 }}
                   whileHover={{ y: -6 }}
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 1, scale: 0.985 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ amount: 0.2 }}
+                  viewport={{ amount: 0.2, once: false }}
                   transition={{ duration: 0.3, layout: { type: 'spring', stiffness: 300, damping: 32 } }}
                   // Tạm tắt mở ảnh phóng to.
                   // onClick={() => setActiveLightboxIndex(index)}
@@ -1511,7 +1636,7 @@ export default function App() {
       <section id="gift" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4]">
         <WeddingDecoration kind="bouquet" side="right" />
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
+          <Reveal className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
               WEDDING GIFT
             </span>
@@ -1526,15 +1651,11 @@ export default function App() {
             <p className="text-[#603E47] text-base leading-relaxed font-normal">
               Sự hiện diện của quý khách là món quà quý giá nhất. Tuy nhiên, nếu quý khách ở xa hoặc mong muốn gửi gắm lời chúc mừng, xin vui lòng tham khảo thông tin mừng cưới dưới đây:
             </p>
-          </div>
+          </Reveal>
 
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-md md:max-w-none mx-auto">
-                <motion.div
-                  key="groom-account"
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                <Reveal
                   className="glass-luxury-dark text-white rounded-3xl p-8 sm:p-10 gold-hairline shadow-2xl text-center relative overflow-hidden pt-14 sm:pt-14"
                 >
                   <div className="absolute top-4 right-6 text-[10px] font-bold tracking-widest text-[#FFDCE3] uppercase">
@@ -1574,12 +1695,9 @@ export default function App() {
                     {copiedType === 'groom' ? <Check size={16} /> : <Copy size={16} />}
                     {copiedType === 'groom' ? 'Đã sao chép số tài khoản!' : 'Sao chép số tài khoản'}
                   </button>
-                </motion.div>
-                <motion.div
-                  key="bride-account"
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                </Reveal>
+                <Reveal
+                  delay={0.12}
                   className="glass-luxury-dark text-white rounded-3xl p-8 sm:p-10 gold-hairline shadow-2xl text-center relative overflow-hidden pt-14 sm:pt-14"
                 >
                   <div className="absolute top-4 right-6 text-[10px] font-bold tracking-widest text-[#FFDCE3] uppercase">
@@ -1619,7 +1737,7 @@ export default function App() {
                     {copiedType === 'bride' ? <Check size={16} /> : <Copy size={16} />}
                     {copiedType === 'bride' ? 'Đã sao chép số tài khoản!' : 'Sao chép số tài khoản'}
                   </button>
-                </motion.div>
+                </Reveal>
           </div>
         </div>
       </section>
@@ -1652,8 +1770,15 @@ export default function App() {
       </section>
 
 
-      <footer className="py-16 text-center bg-white border-t border-[#8B0000]">
-        <h2 className="font-calligraphy text-5xl sm:text-6xl text-[#8B0000]">Cảm ơn</h2>
+      <footer className="wedding-footer">
+        <Reveal>
+          <div className="wedding-footer-ornament" aria-hidden="true">
+            <span /><Heart size={16} strokeWidth={1.5} /><span />
+          </div>
+          <p className="wedding-footer-eyebrow">TỪ HAI CHÚNG MÌNH</p>
+          <h2 className="wedding-footer-title">Cảm ơn vì đã ở đây</h2>
+          <p className="wedding-footer-note">Từng lời chúc và tình cảm của bạn, chúng mình luôn trân quý.</p>
+        </Reveal>
       </footer>
 
 

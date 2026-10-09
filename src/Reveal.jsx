@@ -31,33 +31,42 @@ export default function Reveal({
       return;
     }
 
-    // Set initial GPU-accelerated state
-    gsap.set(el, {
+    const initialState = {
       opacity: 0,
       y: y,
       scale: scale,
       filter: blur > 0 ? `blur(${blur}px)` : 'none',
       willChange: 'transform, opacity, filter',
       force3D: true,
-    });
+    };
+    let hasRevealed = false;
 
-    // Create ScrollTrigger tween
+    const reveal = () => {
+      gsap.killTweensOf(el);
+      gsap.fromTo(el, hasRevealed ? {
+        opacity: 1,
+        y: 12,
+        scale: 0.995,
+        filter: 'blur(1px)',
+      } : initialState, {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        filter: 'blur(0px)',
+        duration: hasRevealed ? Math.min(duration, 0.55) : duration,
+        delay: hasRevealed ? 0 : delay,
+        ease: 'power3.out',
+        clearProps: 'willChange,filter',
+      });
+      hasRevealed = true;
+    };
+
     const trigger = ScrollTrigger.create({
       trigger: el,
-      start: 'top 88%',
-      once: true,
-      onEnter: () => {
-        gsap.to(el, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          filter: 'blur(0px)',
-          duration: duration,
-          delay: delay,
-          ease: 'power3.out',
-          clearProps: 'willChange,filter',
-        });
-      },
+      start: 'top bottom',
+      end: 'bottom top',
+      onEnter: reveal,
+      onEnterBack: reveal,
     });
 
     return () => {
