@@ -4,10 +4,8 @@ import { gsap, ScrollTrigger } from './utils/gsapConfig';
 export default function Reveal({
   as = 'div',
   delay = 0,
-  duration = 0.95,
-  y = 35,
-  scale = 0.98,
-  blur = 4,
+  duration = 0.6,
+  y = 20,
   className = '',
   style = {},
   whileHover,
@@ -27,17 +25,13 @@ export default function Reveal({
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     if (prefersReducedMotion) {
-      gsap.set(el, { opacity: 1, y: 0, scale: 1, filter: 'none' });
+      gsap.set(el, { opacity: 1, y: 0 });
       return;
     }
 
     const initialState = {
       opacity: 0,
       y: y,
-      scale: scale,
-      filter: blur > 0 ? `blur(${blur}px)` : 'none',
-      willChange: 'transform, opacity, filter',
-      force3D: true,
     };
     let hasRevealed = false;
 
@@ -45,18 +39,13 @@ export default function Reveal({
       gsap.killTweensOf(el);
       gsap.fromTo(el, hasRevealed ? {
         opacity: 1,
-        y: 12,
-        scale: 0.995,
-        filter: 'blur(1px)',
+        y: 8,
       } : initialState, {
         opacity: 1,
         y: 0,
-        scale: 1,
-        filter: 'blur(0px)',
-        duration: hasRevealed ? Math.min(duration, 0.55) : duration,
+        duration: hasRevealed ? Math.min(duration, 0.35) : duration,
         delay: hasRevealed ? 0 : delay,
         ease: 'power3.out',
-        clearProps: 'willChange,filter',
       });
       hasRevealed = true;
     };
@@ -66,21 +55,20 @@ export default function Reveal({
       start: 'top bottom',
       end: 'bottom top',
       onEnter: reveal,
-      onEnterBack: reveal,
     });
 
     return () => {
       trigger.kill();
       gsap.killTweensOf(el);
     };
-  }, [delay, duration, y, scale, blur]);
+  }, [delay, duration, y]);
 
   const Component = as;
 
   return (
     <Component
       ref={elementRef}
-      className={`wedding-reveal transform-gpu ${className}`}
+      className={`wedding-reveal ${className}`}
       style={style}
       {...props}
     >

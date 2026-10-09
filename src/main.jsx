@@ -86,9 +86,9 @@ const audioPlayer = new LuxuryAudioEngine();
 const GoldenStardust = memo(function GoldenStardust() {
   const reducedMotion = useReducedMotion();
   const particles = useMemo(() => {
-    return Array.from({ length: 36 }).map((_, i) => ({
+    return Array.from({ length: 18 }).map((_, i) => ({
       id: i,
-      left: `${2 + ((i * 13) % 36) * (96 / 36)}%`,
+      left: `${2 + ((i * 13) % 18) * (96 / 18)}%`,
       delay: `${-((i * 7.3) % (14 + (i % 5) * 3))}s`,
       duration: `${14 + (i % 5) * 3}s`,
       size: 10 + (i % 4) * 4,
@@ -1582,7 +1582,7 @@ export default function App() {
                   whileHover={{ y: -6 }}
                   initial={{ opacity: 1, scale: 0.985 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ amount: 0.2, once: false }}
+                  viewport={{ amount: 0.2, once: true }}
                   transition={{ duration: 0.3, layout: { type: 'spring', stiffness: 300, damping: 32 } }}
                   // Tạm tắt mở ảnh phóng to.
                   // onClick={() => setActiveLightboxIndex(index)}
