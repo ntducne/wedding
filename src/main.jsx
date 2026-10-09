@@ -494,7 +494,7 @@ function RoyalRSVPModal({ isOpen, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleReset}
-          className="fixed inset-0 z-50 bg-[#8B0000]/80 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-[#8B0000]/20 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
           {isSuccess && showFireworks && <RSVPFireworks />}
           <motion.div
@@ -1111,7 +1111,7 @@ export default function App() {
         <div
           className={`pointer-events-auto max-w-6xl mx-auto rounded-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between transition-colors duration-500 shadow-2xl ${isScrolled
               ? 'bg-[#8B0000]/90 backdrop-blur-2xl border border-[#8B0000] text-white shadow-[0_15px_35px_rgba(0,0,0,0.45)]'
-              : 'bg-black/35 backdrop-blur-xl border border-white/20 text-white shadow-[0_10px_30px_rgba(0,0,0,0.3)]'
+              : 'bg-[#5B1722]/85 backdrop-blur-xl border border-[#F6D9DE]/30 text-white shadow-[0_10px_30px_rgba(65,12,24,0.28)]'
             }`}
         >
 
