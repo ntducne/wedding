@@ -657,7 +657,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
   const [turnDirection, setTurnDirection] = useState(1);
   const [flippingLeaf, setFlippingLeaf] = useState(null);
 
-  const [viewMode, setViewMode] = useState('bifold');
+  const [viewMode, setViewMode] = useState('static');
   const [focusedCard, setFocusedCard] = useState(null);
   const [guestName, setGuestName] = useState('Quý Khách & Người Thương');
   const [isEditingGuest, setIsEditingGuest] = useState(false);
@@ -716,10 +716,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
         setGuestName(decodeURIComponent(guest));
       }
 
-      const mode = params.get('mode');
-      if (mode === 'envelope' || mode === 'bifold' || mode === 'flatlay') {
-        setViewMode('bifold');
-      }
+      setViewMode('static');
     }
   }, []);
 
@@ -887,7 +884,7 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
         exit={{ opacity: 0 }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
         onClick={onClose}
-        className="fixed inset-0 z-50 bg-black/20 backdrop-blur-[5px] flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
+        className="fixed inset-0 z-50 bg-black/15 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
       >
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 30 }}
@@ -1025,9 +1022,60 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
 
           <div
             data-lenis-prevent
-            className="flex-1 overflow-y-auto px-1 sm:px-3 py-8 flex flex-col items-center justify-center w-full min-h-0 modal-gold-scrollbar"
+            className="flex-1 overflow-y-auto overscroll-contain px-1 sm:px-3 py-2 sm:py-3 flex flex-col items-center justify-center w-full min-h-0 modal-gold-scrollbar"
           >
           <AnimatePresence mode="wait">
+
+            {viewMode === 'static' && (
+              <motion.article
+                key="static-invitation"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35 }}
+                className="relative mx-auto w-full max-w-2xl overflow-hidden border border-[#B99A62] bg-[#FFFCF7] px-5 py-5 text-[#48252A] shadow-[0_24px_80px_rgba(0,0,0,0.3)] sm:px-10 sm:py-6"
+              >
+                <div className="pointer-events-none absolute inset-2 border border-[#B99A62]/45 sm:inset-3" />
+                <img src="/magnolia_flower_dark_st1517.png" alt="" className="pointer-events-none absolute -left-5 -top-7 w-20 opacity-[0.12] sm:w-28" />
+                <img src="/couple_lineart_st1517.png" alt="" className="pointer-events-none absolute -bottom-8 -right-4 w-16 opacity-[0.08] brightness-0 sm:w-24" />
+                <div className="relative mx-auto flex max-w-2xl flex-col items-center text-center">
+                  <div className="flex items-center justify-center gap-3">
+                    <img src="/magnolia_flower_dark_st1517.png" alt="" className="h-8 w-auto opacity-65" />
+                    <span className="text-[8px] font-semibold uppercase tracking-[0.28em] text-[#9A7840] sm:text-[9px]">THIỆP MỜI</span>
+                    <img src="/magnolia_flower_dark_st1517.png" alt="" className="h-8 w-auto -scale-x-100 opacity-65" />
+                  </div>
+                  <p className="mt-1 font-serif text-[10px] uppercase tracking-[0.15em] text-[#79515C]">Trân trọng kính mời {guestName}</p>
+                  <h2 className="mt-1 font-serif text-lg text-[#7D1828] sm:text-xl">
+                    {COUPLE_CONFIG.groom.shortName} <span className="mx-1 italic text-[#B99A62]">&</span> {COUPLE_CONFIG.bride.shortName}
+                  </h2>
+
+                  <section className="relative mt-4 w-full overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-[#6F1725] via-[#7D1828] to-[#4E101B] px-5 py-5 text-left text-white shadow-[0_18px_45px_rgba(84,20,31,0.28)] sm:px-8 sm:py-7">
+                    <div className="pointer-events-none absolute inset-2 rounded-[1.1rem] border border-[#E8D2A6]/45 sm:inset-3" />
+                    <img src="/magnolia_flower_st1517.png" alt="" className="pointer-events-none absolute -bottom-8 -right-3 w-28 opacity-20 sm:w-36" />
+                    <div className="relative grid grid-cols-[1fr_58px] items-center gap-3 sm:grid-cols-[1fr_76px] sm:gap-6">
+                      <div>
+                        <p className="text-[8px] font-semibold uppercase tracking-[0.24em] text-[#F1DFAE] sm:text-[9px]">{EVENTS_CONFIG.reception.subtitle}</p>
+                        <h3 className="mt-2 font-serif text-2xl leading-tight sm:text-3xl">{EVENTS_CONFIG.reception.title}</h3>
+                        <p className="mt-3 text-sm font-semibold tracking-wide text-white sm:text-base">{EVENTS_CONFIG.reception.receptionTime}</p>
+                        <p className="text-[10px] uppercase tracking-[0.18em] text-[#F1DFAE]">{WEDDING_CONFIG.dateCompact} · {WEDDING_CONFIG.dayOfWeek}</p>
+                        <div className="my-3 h-px w-12 bg-[#E8D2A6]/70" />
+                        <p className="font-serif text-base sm:text-lg">{EVENTS_CONFIG.reception.locationName}</p>
+                        <p className="mt-1 max-w-md text-[10px] leading-4 text-white/80 sm:text-xs">{EVENTS_CONFIG.reception.venueDetails}</p>
+                      </div>
+                      <div className="flex h-28 items-center justify-center rounded-xl bg-[#FFFCF7] p-1.5 shadow-md sm:h-40 sm:p-2">
+                        <img src={WEDDING_CONFIG.day === '19' ? '/didot_191226_st1517.png' : '/didot_271226_st1517.png'} alt={WEDDING_CONFIG.dateCompact} className="h-full w-auto object-contain" />
+                      </div>
+                    </div>
+                  </section>
+
+                  <p className="mt-3 max-w-lg text-[10px] leading-4 text-[#79515C] sm:text-[11px]">{WEDDING_CONFIG.invitationMessage.replace(/[“”]/g, '')}</p>
+                  <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
+                    <button onClick={onOpenRsvp} className="rounded-full bg-[#7D1828] px-5 py-2.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-white shadow transition hover:bg-[#5B1722]">Xác nhận tham dự</button>
+                    <a href={EVENTS_CONFIG.reception.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="px-2 py-2 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#7D1828] underline decoration-[#B99A62] underline-offset-4">Xem đường đi</a>
+                  </div>
+                </div>
+              </motion.article>
+            )}
 
             {viewMode === 'bifold' && (
               <motion.div

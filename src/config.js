@@ -2,7 +2,7 @@
 
 
 const isHaTinhInvitation = typeof window !== 'undefined' &&
-  window.location.pathname.replace(/\/+$/, '') === '/ha-tinh';
+  window.location.pathname.replace(/\/+$/, '') === '/38';
 
 const receptionVenue = isHaTinhInvitation ? {
   locationName: 'Sân bóng Xóm Ích Hậu',
@@ -37,7 +37,7 @@ export const COUPLE_CONFIG = {
     badge: 'PORTRAIT II',
     bio: '“Cô gái mang trái tim thuần khiết, yêu cái đẹp, nghệ thuật và nụ cười rạng ngời như đóa bạch trà đầu hạ.”',
     traits: ['Bạch Dương', 'Quality Control', 'Yêu Hoa Cỏ'],
-    avatar: '/assets/bride.jpg',
+    avatar: '/assets/IMG_9758-display.jpg',
     parents: {
       father: 'Ông Trần Quốc Nam',
       mother: 'Bà Nguyễn Thị Nguyệt',
@@ -232,40 +232,64 @@ export const GALLERY_CONFIG = {
   ],
   photos: [
     {
-      src: '/assets/wedding-hero.jpeg',
-      title: 'Khoảnh Khắc Bình Minh',
-      caption: 'Nơi hai trái tim bắt đầu chung một nhịp đập dịu êm.',
+      src: '/assets/IMG_9535.JPG',
+      title: 'Khoảnh Khắc Yêu Thương',
+      caption: 'Một khoảnh khắc dịu dàng trong hành trình về chung một nhà.',
       category: 'prewedding',
     },
     {
-      src: '/assets/gallery-1.jpg',
-      title: 'Bước Cùng Hạnh Phúc',
-      caption: 'Nụ cười rạng ngời trên con đường ngập tràn hương hoa và tình yêu.',
+      src: '/assets/IMG_9703.JPG',
+      title: 'Ngày Mình Bên Nhau',
+      caption: 'Cùng nhau lưu giữ những phút giây thật đẹp.',
       category: 'prewedding',
     },
     {
-      src: '/assets/groom.jpg',
-      get title() { return `Chú Rể ${COUPLE_CONFIG.groom.shortName}`; },
-      caption: 'Bờ vai vững chãi và là chỗ dựa bình yên suốt cuộc đời.',
-      category: 'portrait',
+      src: '/assets/IMG_9704.JPG',
+      title: 'Nụ Cười Hạnh Phúc',
+      caption: 'Niềm vui giản dị khi có nhau trong từng khoảnh khắc.',
+      category: 'prewedding',
     },
     {
-      src: '/assets/bride.jpg',
-      get title() { return `Cô Dâu ${COUPLE_CONFIG.bride.shortName}`; },
-      caption: 'Vẻ đẹp dịu dàng và nụ cười thắp sáng mọi sớm mai.',
-      category: 'portrait',
+      src: '/assets/IMG_9726.JPG',
+      title: 'Dưới Tán Cây Ngày Chung Đôi',
+      caption: 'Cùng nhau lưu lại dấu mốc mới giữa khoảng xanh bình yên.',
+      category: 'prewedding',
     },
     {
-      src: '/assets/gallery-2.jpg',
-      title: 'Nhẫn Cưới & Lời Thề Nguyện',
-      caption: 'Hai chiếc nhẫn trao tay, bản giao hưởng tình yêu trăm năm bắt đầu.',
-      category: 'detail',
+      src: '/assets/IMG_9758.JPG',
+      title: 'Chuyện Tình Của Chúng Mình',
+      caption: 'Thêm một trang thật đẹp trong câu chuyện tình yêu.',
+      category: 'prewedding',
     },
     {
-      src: '/assets/gallery-3.jpg',
-      title: 'Bàn Tiệc Dưới Ánh Sao',
-      caption: 'Không gian ấm cúng, lung linh nến hoa đón chào những người thương.',
-      category: 'detail',
+      src: '/assets/IMG_9759.JPG',
+      title: 'Khoảnh Khắc Ngọt Ngào',
+      caption: 'Một ngày đáng nhớ bên người mình thương.',
+      category: 'prewedding',
+    },
+    {
+      src: '/assets/IMG_9761.JPG',
+      title: 'Cùng Nhau Trọn Đời',
+      caption: 'Từ hôm nay, mình viết tiếp hành trình chung đôi.',
+      category: 'prewedding',
+    },
+    {
+      src: '/assets/IMG_9773.JPG',
+      title: 'Một Ánh Nhìn, Một Lời Hẹn',
+      caption: 'Tựa nhẹ bên nhau, bình yên nghe tình yêu lên tiếng.',
+      category: 'prewedding',
+    },
+    {
+      src: '/assets/IMG_9779.JPG',
+      title: 'Nụ Cười Trong Ngày Cưới',
+      caption: 'Nụ cười rạng rỡ bên bó hoa và người bạn đời thương mến.',
+      category: 'prewedding',
+    },
+    {
+      src: '/assets/IMG_9786.JPG',
+      title: 'Hẹn Ước Bên Nhau',
+      caption: 'Cùng nhau ký tên vào khởi đầu của một hành trình mới.',
+      category: 'prewedding',
     },
   ],
 };
@@ -298,7 +322,7 @@ export const GIFT_CONFIG = {
 export const RSVP_CONFIG = {
   apiUrl: '/api/wedding',
   deadline: '25.11.2026',
-  note: 'Vui lòng phản hồi trước ngày 25.11.2026 để chúng mình sắp xếp bàn tiệc chu đáo nhất.',
+  note: 'Cảm ơn bạn đã dành tình cảm và cùng chúng mình chia sẻ niềm vui trong ngày đặc biệt này.',
   relations: [
     'Bạn bè thân thiết',
     'Họ Hàng & Gia Đình',
@@ -318,7 +342,6 @@ export const MUSIC_CONFIG = {
 
 export const NAV_CONFIG = [
   { href: '#couple', label: 'Cặp Đôi', mobileLabel: 'Cô Dâu & Chú Rể' },
-  { href: '#story', label: 'Chuyện Tình', mobileLabel: 'Chuyện Tình Yêu' },
   { href: '#event', label: 'Lễ Cưới', mobileLabel: 'Lễ Cưới & Tiệc Mừng' },
   { href: '#gallery', label: 'Khoảnh Khắc', mobileLabel: 'Album Khoảnh Khắc' },
   { href: '#wishes', label: 'Sổ Lưu Bút', mobileLabel: 'Sổ Lưu Bút' },

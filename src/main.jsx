@@ -12,6 +12,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ChevronDown,
   X,
   Send,
   Sparkles,
@@ -26,6 +27,8 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { Input, Label, ListBox, Select, TextArea, TextField } from '@heroui/react';
+import { MorphIcon } from 'morphicons/react';
+import { Heart as HeartShape, Gem as GemShape, Crown as CrownShape, Sparkles as SparklesShape } from 'lucide';
 import 'animate.css/animate.min.css';
 import './styles.css';
 import Reveal from './Reveal';
@@ -81,6 +84,30 @@ class LuxuryAudioEngine {
 }
 
 const audioPlayer = new LuxuryAudioEngine();
+
+function MorphingHeaderMark() {
+  const [iconIndex, setIconIndex] = useState(0);
+  const icons = [HeartShape, GemShape, CrownShape, SparklesShape];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setIconIndex((current) => (current + 1) % icons.length);
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <MorphIcon
+      icon={icons[iconIndex]}
+      spring="smooth"
+      reducedMotion="user"
+      size={27}
+      strokeWidth={2.2}
+      color="#8B0000"
+      label="Biểu tượng tình yêu"
+    />
+  );
+}
 
 
 const GoldenStardust = memo(function GoldenStardust() {
@@ -214,7 +241,7 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4"
+        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4"
       >
         <button
           onClick={onClose}
@@ -265,9 +292,6 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
           </div>
 
           <div className="mt-4 text-center text-white px-2">
-            <span className="text-[10px] font-semibold tracking-[0.3em] text-[#8B0000] uppercase">
-              KHOẢNH KHẮC {String(currentIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-            </span>
             <h4 className="font-serif text-xl sm:text-2xl font-light mt-1 text-[#FFFFFF]">{photo.title}</h4>
             <p className="text-xs text-white/70 mt-1 font-light max-w-lg mx-auto">{photo.caption}</p>
 
@@ -494,7 +518,7 @@ function RoyalRSVPModal({ isOpen, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={handleReset}
-          className="fixed inset-0 z-50 bg-[#8B0000]/20 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/10 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
         >
           {isSuccess && showFireworks && <RSVPFireworks />}
           <motion.div
@@ -550,7 +574,7 @@ function RoyalRSVPModal({ isOpen, onClose }) {
               <div>
                 <div className="text-center mb-7">
                   <span className="text-[10px] font-bold tracking-[0.35em] text-[#8B0000] uppercase block mb-1.5">
-                    R.S.V.P · XÁC NHẬN THAM DỰ
+                    XÁC NHẬN THAM DỰ
                   </span>
                   <h3 className="font-serif text-3xl sm:text-4xl text-[#8B0000] font-normal">
                     Hẹn Gặp Quý Khách
@@ -938,7 +962,6 @@ export default function App() {
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
   const [copiedType, setCopiedType] = useState('');
-  const [selectedGalleryTab, setSelectedGalleryTab] = useState('all');
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState(null);
   const storyProgressRef = useRef(null);
@@ -1034,11 +1057,21 @@ export default function App() {
 
 
   const galleryPhotos = GALLERY_CONFIG.photos;
+  const galleryLayout = galleryPhotos.map((photo) => ({ photo }));
+  const galleryImageDimensions = {
+    '/assets/IMG_9535.JPG': [3316, 5120],
+    '/assets/IMG_9703.JPG': [2539, 3528],
+    '/assets/IMG_9704.JPG': [3354, 5120],
+    '/assets/IMG_9726.JPG': [3328, 5120],
+    '/assets/IMG_9758.JPG': [3648, 5472],
+    '/assets/IMG_9759.JPG': [3648, 5610],
+    '/assets/IMG_9761.JPG': [4808, 3426],
+    '/assets/IMG_9773.JPG': [3648, 5472],
+    '/assets/IMG_9779.JPG': [3648, 5588],
+    '/assets/IMG_9786.JPG': [3648, 5566],
+  };
 
-  const filteredPhotos = useMemo(() => {
-    if (selectedGalleryTab === 'all') return galleryPhotos;
-    return galleryPhotos.filter((p) => p.category === selectedGalleryTab);
-  }, [selectedGalleryTab, galleryPhotos]);
+  const filteredPhotos = galleryLayout.map((item) => item.photo);
 
   const handleCopy = (text, type) => {
     navigator.clipboard.writeText(text);
@@ -1119,14 +1152,8 @@ export default function App() {
             onClick={() => scrollTo('#home')}
             className="flex items-center gap-2 text-left group shrink-0 whitespace-nowrap"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#8B0000] bg-gradient-to-br from-[#8B0000] to-[#8B0000] flex items-center justify-center p-0.5 shadow-md group-hover:scale-105 transition-transform overflow-hidden shrink-0">
-              <WeddingMorphEmblem
-                className="w-full h-full"
-                autoCycle={true}
-                interval={3800}
-                strokeWidth={3.8}
-                showOuterRing={false}
-              />
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#F8E7BD] bg-[#FFF7E6] ring-2 ring-white/50 flex items-center justify-center p-0.5 shadow-[0_0_12px_rgba(248,231,189,0.55)] group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+              <MorphingHeaderMark />
             </div>
             <span className="header-couple-name">
               <span>{COUPLE_CONFIG.groom.nickName}</span>
@@ -1204,7 +1231,7 @@ export default function App() {
           <img loading="eager" fetchPriority="high" decoding="async"
             src={WEDDING_CONFIG.heroImage}
             alt={`${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName}`}
-            className="h-full w-full object-cover object-[center_58%]" />
+            className="h-full w-full object-cover object-[center_79%]" />
           <div className="hero-editorial-gradient absolute inset-0" />
         </motion.div>
 
@@ -1242,9 +1269,18 @@ export default function App() {
             <button onClick={() => setIsRsvpOpen(true)} className="hero-rsvp-button">Xác nhận tham dự <span aria-hidden="true">→</span></button>
           </Reveal>
         </motion.div>
+        <button
+          type="button"
+          onClick={() => scrollTo('#countdown')}
+          aria-label="Cuộn xuống xem thêm"
+          className="hero-scroll-hint"
+          style={{ opacity: heroOpacity, pointerEvents: 'auto' }}
+        >
+          <ChevronDown size={17} strokeWidth={1.8} />
+        </button>
       </section>
 
-      <div className="bg-[#8B0000] text-white px-5 py-7 sm:py-9">
+      <div id="countdown" className="bg-[#8B0000] text-white px-5 py-7 sm:py-9">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 md:gap-12">
           <div className="text-center md:text-left md:max-w-sm">
             <span className="hero-eyebrow">Đếm từng khoảnh khắc</span>
@@ -1284,7 +1320,7 @@ export default function App() {
               {COUPLE_CONFIG.groom.badge}
             </div>
 
-            <div className="w-48 h-64 xs:w-56 xs:h-72 sm:w-64 sm:h-84 rounded-t-full rounded-b-2xl overflow-hidden shadow-2xl mb-6 sm:mb-8 gold-hairline relative">
+            <div className="w-56 h-80 xs:w-64 xs:h-96 sm:w-72 sm:h-[27rem] rounded-t-full rounded-b-2xl overflow-hidden shadow-2xl mb-6 sm:mb-8 gold-hairline relative">
               <img
                 loading="lazy"
                 decoding="async"
@@ -1297,15 +1333,15 @@ export default function App() {
             <span className="text-[10px] font-bold tracking-[0.3em] text-[#8B0000] uppercase mb-1">
               {COUPLE_CONFIG.groom.role}
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#8B0000] font-normal mb-2 sm:mb-3">
+            <h3 className="min-h-[3.5rem] flex items-center justify-center font-serif text-2xl sm:text-3xl md:text-4xl text-[#8B0000] font-normal mb-2 sm:mb-3">
               {COUPLE_CONFIG.groom.fullName}
             </h3>
-            <div className="text-sm leading-7 text-[#603E47] mb-5">
+            <div className="min-h-24 text-sm leading-7 text-[#603E47] mb-5">
               <p className="text-[10px] uppercase tracking-widest font-bold text-[#8B0000] mb-1">Nhà trai</p>
               <p>{COUPLE_CONFIG.groom.parents.father}</p>
               <p>{COUPLE_CONFIG.groom.parents.mother}</p>
             </div>
-            <p className="font-serif italic text-sm sm:text-base text-[#79515C] leading-relaxed mb-6 font-light max-w-sm">
+            <p className="min-h-24 font-serif italic text-sm sm:text-base text-[#79515C] leading-relaxed mb-6 font-light max-w-sm">
               {COUPLE_CONFIG.groom.bio}
             </p>
 
@@ -1328,28 +1364,28 @@ export default function App() {
               {COUPLE_CONFIG.bride.badge}
             </div>
 
-            <div className="w-48 h-64 xs:w-56 xs:h-72 sm:w-64 sm:h-84 rounded-t-full rounded-b-2xl overflow-hidden shadow-2xl mb-6 sm:mb-8 gold-hairline relative">
+            <div className="w-56 h-80 xs:w-64 xs:h-96 sm:w-72 sm:h-[27rem] rounded-t-full rounded-b-2xl overflow-hidden shadow-2xl mb-6 sm:mb-8 gold-hairline relative">
               <img
                 loading="lazy"
                 decoding="async"
                 src={COUPLE_CONFIG.bride.avatar}
                 alt={COUPLE_CONFIG.bride.fullName}
-                className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover object-[50%_16%] scale-[1.22] hover:scale-[1.26] transition-transform duration-700"
               />
             </div>
 
             <span className="text-[10px] font-bold tracking-[0.3em] text-[#8B0000] uppercase mb-1">
               {COUPLE_CONFIG.bride.role}
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl md:text-4xl text-[#8B0000] font-normal mb-2 sm:mb-3">
+            <h3 className="min-h-[3.5rem] flex items-center justify-center font-serif text-2xl sm:text-3xl md:text-4xl text-[#8B0000] font-normal mb-2 sm:mb-3">
               {COUPLE_CONFIG.bride.fullName}
             </h3>
-            <div className="text-sm leading-7 text-[#603E47] mb-5">
+            <div className="min-h-24 text-sm leading-7 text-[#603E47] mb-5">
               <p className="text-[10px] uppercase tracking-widest font-bold text-[#8B0000] mb-1">Nhà gái</p>
               <p>{COUPLE_CONFIG.bride.parents.father}</p>
               <p>{COUPLE_CONFIG.bride.parents.mother}</p>
             </div>
-            <p className="font-serif italic text-sm sm:text-base text-[#79515C] leading-relaxed mb-6 font-light max-w-sm">
+            <p className="min-h-24 font-serif italic text-sm sm:text-base text-[#79515C] leading-relaxed mb-6 font-light max-w-sm">
               {COUPLE_CONFIG.bride.bio}
             </p>
 
@@ -1367,7 +1403,7 @@ export default function App() {
 
 
 
-      <section id="story" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4] relative">
+      {false && <section id="story" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4] relative">
         <WeddingDecoration kind="letter" side="left" />
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
@@ -1439,7 +1475,7 @@ export default function App() {
             </div>
           </div>
         </div>
-      </section>
+      </section>}
 
 
       <section id="event" className="wedding-decorated-section py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
@@ -1505,7 +1541,7 @@ export default function App() {
 
 
 
-        <Reveal delay={0}
+        {false && <Reveal delay={0}
           className="glass-luxury-light rounded-3xl p-8 sm:p-12 gold-hairline max-w-3xl mx-auto text-center shadow-xl"
         >
           <span className="text-[10px] font-bold tracking-[0.35em] text-[#8B0000] uppercase block mb-1">
@@ -1530,13 +1566,13 @@ export default function App() {
               </div>
             ))}
           </div>
-        </Reveal>
+        </Reveal>}
       </section>
 
 
       <section id="gallery" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4]">
         <WeddingDecoration kind="bouquet" side="left" />
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="max-w-[90rem] mx-auto px-3 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
               EXQUISITE GALLERY
@@ -1552,51 +1588,33 @@ export default function App() {
             <p className="text-[#79515C] text-base leading-relaxed font-light">
               Những thước phim tình yêu đong đầy cảm xúc, ghi dấu bước ngoặt trọng đại nhất của hai chúng mình.
             </p>
-
-
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-8">
-              {GALLERY_CONFIG.categories.map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setSelectedGalleryTab(tab.id)}
-                  aria-pressed={selectedGalleryTab === tab.id}
-                  className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wider uppercase border transition-colors ${selectedGalleryTab === tab.id
-                      ? 'bg-[#8B0000] text-white border-[#8B0000] shadow-md'
-                      : 'bg-white text-[#8B0000] border-[#8B0000] hover:bg-[#FFF1F4] hover:border-[#8B0000]'
-                    }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
           </div>
 
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
             <AnimatePresence initial={false} mode="popLayout">
-              {filteredPhotos.map((photo, index) => (
+              {galleryLayout.map(({ photo }, index) => (
                 <motion.div
                   key={photo.src}
-                  layout="position"
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  whileHover={{ y: -6 }}
-                  initial={{ opacity: 0, scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.98 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ amount: 0.2 }}
-                  transition={{ duration: 0.3, layout: { type: 'spring', stiffness: 300, damping: 32 } }}
-                  // Tạm tắt mở ảnh phóng to.
-                  // onClick={() => setActiveLightboxIndex(index)}
-                  className="group relative h-80 sm:h-96 rounded-3xl overflow-hidden shadow-xl bg-black/10 gold-hairline"
+                  viewport={{ amount: 0.2, once: true }}
+                  transition={{ duration: 0.3 }}
+                  onClick={() => setActiveLightboxIndex(index)}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Phóng to ảnh: ${photo.title}`}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setActiveLightboxIndex(index);
+                    }
+                  }}
+                  className="group relative mb-6 sm:mb-8 break-inside-avoid rounded-2xl overflow-hidden shadow-xl bg-white p-2 gold-hairline cursor-zoom-in"
                 >
-                  <img
-                    loading="lazy"
-                    decoding="async"
-                    src={photo.src}
-                    alt={photo.title}
-                    className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white">
-                    <h4 className="font-serif text-2xl font-light mt-1 text-[#FFFFFF]">{photo.title}</h4>
+                  <img loading="lazy" decoding="async" src={photo.src} alt={photo.title} className="block w-full h-auto rounded-xl object-contain" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-6 text-white">
+                    <h4 className="font-serif text-xl sm:text-2xl font-light mt-1 text-white">{photo.title}</h4>
                     <p className="text-xs text-white/80 line-clamp-2 mt-1 font-light">{photo.caption}</p>
                   </div>
                 </motion.div>
