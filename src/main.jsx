@@ -86,9 +86,9 @@ const audioPlayer = new LuxuryAudioEngine();
 const GoldenStardust = memo(function GoldenStardust() {
   const reducedMotion = useReducedMotion();
   const particles = useMemo(() => {
-    return Array.from({ length: 18 }).map((_, i) => ({
+    return Array.from({ length: 36 }).map((_, i) => ({
       id: i,
-      left: `${2 + ((i * 13) % 18) * (96 / 18)}%`,
+      left: `${2 + ((i * 13) % 36) * (96 / 36)}%`,
       delay: `${-((i * 7.3) % (14 + (i % 5) * 3))}s`,
       duration: `${14 + (i % 5) * 3}s`,
       size: 10 + (i % 4) * 4,
@@ -750,7 +750,7 @@ const Guestbook = memo(function Guestbook() {
   return (
     <section id="wishes" className="wedding-decorated-section py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
         <WeddingDecoration kind="letter" side="right" />
-      <Reveal className="text-center max-w-2xl mx-auto mb-16">
+      <div className="text-center max-w-2xl mx-auto mb-16">
         <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
           GUESTBOOK
         </span>
@@ -765,11 +765,11 @@ const Guestbook = memo(function Guestbook() {
         <p className="text-[#79515C] text-base leading-relaxed font-light">
           Mỗi lời chúc phúc từ quý khách là món quà vô giá, tiếp thêm yêu thương cho hành trình trăm năm của đôi bạn trẻ.
         </p>
-      </Reveal>
+      </div>
 
 
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 sm:gap-8 items-start">
-      <Reveal className="glass-luxury-light rounded-3xl p-6 sm:p-8 gold-hairline shadow-2xl">
+      <div className="glass-luxury-light rounded-3xl p-6 sm:p-8 gold-hairline shadow-2xl">
 
         {wishErrorMessage && (
           <motion.div
@@ -891,8 +891,8 @@ const Guestbook = memo(function Guestbook() {
             </button>
           </div>
         </form>
-      </Reveal>
-      <Reveal as="aside" delay={0.12} className="guestbook-stream" aria-label="Lời chúc từ khách mời">
+      </div>
+      <aside className="guestbook-stream" aria-label="Lời chúc từ khách mời">
         <div className="flex items-center gap-3 mb-5">
           <Heart size={18} className="text-[#8B0000]" />
           <h3 className="font-serif text-2xl text-[#8B0000]">Những lời yêu thương</h3>
@@ -921,7 +921,7 @@ const Guestbook = memo(function Guestbook() {
             <p className="text-sm leading-6">Lời chúc được duyệt sẽ xuất hiện tại đây.</p>
           </div>
         )}
-      </Reveal>
+      </aside>
       </div>
     </section>
   );
@@ -1245,19 +1245,19 @@ export default function App() {
       </section>
 
       <div className="bg-[#8B0000] text-white px-5 py-7 sm:py-9">
-        <Reveal className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 md:gap-12">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 md:gap-12">
           <div className="text-center md:text-left md:max-w-sm">
             <span className="hero-eyebrow">Đếm từng khoảnh khắc</span>
             <p className="font-serif italic text-lg sm:text-xl text-white/80 mt-2">{WEDDING_CONFIG.romanticQuote}</p>
           </div>
           <div className="w-full max-w-md"><LuxuryCountdown /></div>
-        </Reveal>
+        </div>
       </div>
 
 
       <section id="couple" className="wedding-decorated-section py-20 sm:py-32 md:py-36 px-4 sm:px-8 max-w-6xl mx-auto">
         <WeddingDecoration kind="rings" side="right" />
-        <Reveal className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
             THE COUPLE · VỀ CHÚNG MÌNH
           </span>
@@ -1272,7 +1272,7 @@ export default function App() {
           <p className="text-[#79515C] text-sm sm:text-base md:text-lg leading-relaxed font-light">
             Hai nửa mảnh ghép hoàn hảo, tìm thấy sự đồng điệu trong tâm hồn và cùng nhau vẽ nên câu chuyện hạnh phúc dài lâu.
           </p>
-        </Reveal>
+        </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-stretch">
 
@@ -1370,7 +1370,7 @@ export default function App() {
       <section id="story" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4] relative">
         <WeddingDecoration kind="letter" side="left" />
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
-          <Reveal className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
+          <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
               CHAPTERS OF LOVE
             </span>
@@ -1385,7 +1385,7 @@ export default function App() {
             <p className="text-[#79515C] text-base leading-relaxed font-light">
               Những chương hồi kỷ niệm được dệt nên từ những thấu hiểu, sẻ chia và tình yêu chân thành qua năm tháng.
             </p>
-          </Reveal>
+          </div>
 
 
           <div className="relative">
@@ -1444,7 +1444,7 @@ export default function App() {
 
       <section id="event" className="wedding-decorated-section py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
         <WeddingDecoration kind="glasses" side="right" />
-        <Reveal className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
+        <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
             WEDDING ITINERARY
           </span>
@@ -1459,7 +1459,7 @@ export default function App() {
           <p className="text-[#79515C] text-base leading-relaxed font-light">
             Trân trọng gửi đến quý khách thời gian và địa điểm tổ chức các nghi thức trọng đại.
           </p>
-        </Reveal>
+        </div>
 
         <Reveal className="reception-feature mb-8">
           <div className="reception-feature-heading">
@@ -1537,7 +1537,7 @@ export default function App() {
       <section id="gallery" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4]">
         <WeddingDecoration kind="bouquet" side="left" />
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <Reveal className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
+          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
               EXQUISITE GALLERY
             </span>
@@ -1569,7 +1569,7 @@ export default function App() {
                 </button>
               ))}
             </div>
-          </Reveal>
+          </div>
 
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
@@ -1580,9 +1580,9 @@ export default function App() {
                   layout="position"
                   exit={{ opacity: 0, scale: 0.98 }}
                   whileHover={{ y: -6 }}
-                  initial={{ opacity: 1, scale: 0.985 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ amount: 0.2, once: true }}
+                  viewport={{ amount: 0.2 }}
                   transition={{ duration: 0.3, layout: { type: 'spring', stiffness: 300, damping: 32 } }}
                   // Tạm tắt mở ảnh phóng to.
                   // onClick={() => setActiveLightboxIndex(index)}
@@ -1636,7 +1636,7 @@ export default function App() {
       <section id="gift" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4]">
         <WeddingDecoration kind="bouquet" side="right" />
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <Reveal className="text-center max-w-2xl mx-auto mb-16">
+          <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
               WEDDING GIFT
             </span>
@@ -1651,11 +1651,15 @@ export default function App() {
             <p className="text-[#603E47] text-base leading-relaxed font-normal">
               Sự hiện diện của quý khách là món quà quý giá nhất. Tuy nhiên, nếu quý khách ở xa hoặc mong muốn gửi gắm lời chúc mừng, xin vui lòng tham khảo thông tin mừng cưới dưới đây:
             </p>
-          </Reveal>
+          </div>
 
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-md md:max-w-none mx-auto">
-                <Reveal
+                <motion.div
+                  key="groom-account"
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   className="glass-luxury-dark text-white rounded-3xl p-8 sm:p-10 gold-hairline shadow-2xl text-center relative overflow-hidden pt-14 sm:pt-14"
                 >
                   <div className="absolute top-4 right-6 text-[10px] font-bold tracking-widest text-[#FFDCE3] uppercase">
@@ -1695,9 +1699,12 @@ export default function App() {
                     {copiedType === 'groom' ? <Check size={16} /> : <Copy size={16} />}
                     {copiedType === 'groom' ? 'Đã sao chép số tài khoản!' : 'Sao chép số tài khoản'}
                   </button>
-                </Reveal>
-                <Reveal
-                  delay={0.12}
+                </motion.div>
+                <motion.div
+                  key="bride-account"
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  exit={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
                   className="glass-luxury-dark text-white rounded-3xl p-8 sm:p-10 gold-hairline shadow-2xl text-center relative overflow-hidden pt-14 sm:pt-14"
                 >
                   <div className="absolute top-4 right-6 text-[10px] font-bold tracking-widest text-[#FFDCE3] uppercase">
@@ -1737,7 +1744,7 @@ export default function App() {
                     {copiedType === 'bride' ? <Check size={16} /> : <Copy size={16} />}
                     {copiedType === 'bride' ? 'Đã sao chép số tài khoản!' : 'Sao chép số tài khoản'}
                   </button>
-                </Reveal>
+                </motion.div>
           </div>
         </div>
       </section>
@@ -1771,14 +1778,12 @@ export default function App() {
 
 
       <footer className="wedding-footer">
-        <Reveal>
-          <div className="wedding-footer-ornament" aria-hidden="true">
-            <span /><Heart size={16} strokeWidth={1.5} /><span />
-          </div>
-          <p className="wedding-footer-eyebrow">TỪ HAI CHÚNG MÌNH</p>
-          <h2 className="wedding-footer-title">Cảm ơn vì đã ở đây</h2>
-          <p className="wedding-footer-note">Từng lời chúc và tình cảm của bạn, chúng mình luôn trân quý.</p>
-        </Reveal>
+        <div className="wedding-footer-ornament" aria-hidden="true">
+          <span /><Heart size={16} strokeWidth={1.5} /><span />
+        </div>
+        <p className="wedding-footer-eyebrow">TỪ HAI CHÚNG MÌNH</p>
+        <h2 className="wedding-footer-title">Cảm ơn vì đã ở đây</h2>
+        <p className="wedding-footer-note">Từng lời chúc và tình cảm của bạn, chúng mình luôn trân quý.</p>
       </footer>
 
 
