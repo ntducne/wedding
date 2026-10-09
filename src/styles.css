@@ -15,6 +15,12 @@ body::-webkit-scrollbar {
   width: 0;
   height: 0;
 }
+.rsvp-modal-backdrop[data-entering="true"],
+.rsvp-modal-backdrop[data-exiting="true"],
+.rsvp-modal-container[data-entering="true"],
+.rsvp-modal-container[data-exiting="true"] {
+  animation-duration: 220ms;
+}
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
@@ -300,7 +306,10 @@ h1, h2, h3, h4, h5, h6, p, a, button {
   color: #fff;
   background: rgb(30 12 12 / 20%);
   animation: hero-scroll-nudge 1.8s ease-in-out infinite;
+  opacity: 1;
+  transition: opacity 280ms ease, visibility 280ms ease;
 }
+.hero-scroll-hint.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 .hero-scroll-hint:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @keyframes hero-scroll-nudge {
   0%, 100% { translate: 0 0; }

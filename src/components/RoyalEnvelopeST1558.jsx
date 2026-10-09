@@ -886,6 +886,13 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
         onClick={onClose}
         className="fixed inset-0 z-50 bg-black/15 backdrop-blur-[2px] flex items-center justify-center p-2 sm:p-4 overflow-y-auto"
       >
+        <button
+          onClick={(event) => { event.stopPropagation(); onClose(); }}
+          aria-label="Đóng"
+          className="absolute top-4 right-4 sm:top-6 sm:right-6 text-white bg-black/40 hover:bg-black/60 p-2 rounded-full backdrop-blur-sm transition-colors z-[60] cursor-pointer"
+        >
+          <X size={20} />
+        </button>
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -897,15 +904,6 @@ export default function RoyalEnvelopeST1558({ isOpen, onClose, onOpenRsvp, onExi
           aria-label="Thiệp cưới"
           className="relative w-full max-w-5xl p-2 sm:p-4 my-2 text-center max-h-[96svh] flex flex-col"
         >
-
-          <button
-            onClick={onClose}
-            aria-label="Đóng"
-            className="fixed top-4 right-4 sm:top-6 sm:right-6 text-white bg-black/40 hover:bg-black/60 p-2 rounded-full backdrop-blur-sm transition-colors z-50 cursor-pointer"
-          >
-            <X size={20} />
-          </button>
-
 
           <div className="hidden flex-wrap items-center justify-between gap-2 border-b border-[#8B0000] pb-2.5 mb-3 shrink-0 text-left px-1">
             <div className="flex items-center gap-2">

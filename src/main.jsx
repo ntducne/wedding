@@ -26,7 +26,7 @@ import {
   Loader2,
   AlertCircle
 } from 'lucide-react';
-import { Input, Label, ListBox, Select, TextArea, TextField } from '@heroui/react';
+import { Input, Label, ListBox, Modal, Select, TextArea, TextField } from '@heroui/react';
 import { MorphIcon } from 'morphicons/react';
 import { Heart as HeartShape, Gem as GemShape, Crown as CrownShape, Sparkles as SparklesShape } from 'lucide';
 import 'animate.css/animate.min.css';
@@ -511,31 +511,28 @@ function RoyalRSVPModal({ isOpen, onClose }) {
 
 
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={handleReset}
-          className="fixed inset-0 z-50 bg-black/10 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
-        >
+    <Modal isOpen={isOpen} onOpenChange={(open) => { if (!open) handleReset(); }}>
+      <Modal.Backdrop
+        isDismissable
+        className="rsvp-modal-backdrop bg-black/10 backdrop-blur-[2px]"
+      >
           {isSuccess && showFireworks && <RSVPFireworks />}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 25 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 25 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            onClick={(e) => e.stopPropagation()}
-            className="relative z-20 w-full max-w-xl bg-[#FFFFFF] rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl gold-hairline my-6 overflow-hidden max-h-[92vh] overflow-y-auto"
+          <Modal.Container
+            placement="center"
+            scroll="outside"
+            className="rsvp-modal-container !p-2 sm:!p-4"
           >
-            <button
+          <Modal.Dialog
+            aria-label="Xác nhận tham dự"
+            data-lenis-prevent
+            className="w-full max-w-xl bg-[#FFFFFF] rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl gold-hairline max-h-[calc(100dvh-1rem)] sm:max-h-[92vh] overflow-y-auto overscroll-contain [touch-action:pan-y] [-webkit-overflow-scrolling:touch]"
+          >
+            <Modal.CloseTrigger
               aria-label="Đóng"
-              onClick={handleReset}
               className="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#3D1821]/60 hover:text-[#3D1821] p-2 rounded-full hover:bg-black/5 transition-colors"
             >
               <X size={20} />
-            </button>
+            </Modal.CloseTrigger>
 
             {isSuccess ? (
               <div className="relative py-5 sm:py-8 text-center">
@@ -684,10 +681,10 @@ function RoyalRSVPModal({ isOpen, onClose }) {
                 </form>
               </div>
             )}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </Modal.Dialog>
+          </Modal.Container>
+      </Modal.Backdrop>
+    </Modal>
   );
 }
 
@@ -963,6 +960,7 @@ export default function App() {
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
   const [copiedType, setCopiedType] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isScrollHintVisible, setIsScrollHintVisible] = useState(true);
   const [activeSection, setActiveSection] = useState(null);
   const storyProgressRef = useRef(null);
 
@@ -1049,6 +1047,10 @@ export default function App() {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
+
+  useEffect(() => scrollYProgress.on('change', (progress) => {
+    setIsScrollHintVisible((visible) => visible ? progress < 0.035 : progress < 0.008);
+  }), [scrollYProgress]);
 
   const reducedMotion = useReducedMotion();
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 32, mass: 0.4 });
@@ -1273,8 +1275,9 @@ export default function App() {
           type="button"
           onClick={() => scrollTo('#countdown')}
           aria-label="Cuộn xuống xem thêm"
-          className="hero-scroll-hint"
-          style={{ opacity: heroOpacity, pointerEvents: 'auto' }}
+          className={`hero-scroll-hint${isScrollHintVisible ? '' : ' is-hidden'}`}
+          aria-hidden={!isScrollHintVisible}
+          tabIndex={isScrollHintVisible ? 0 : -1}
         >
           <ChevronDown size={17} strokeWidth={1.8} />
         </button>
