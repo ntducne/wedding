@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  ArrowRight,
   X,
   Send,
   Sparkles,
@@ -1268,7 +1269,7 @@ export default function App() {
             <span className="hero-eyebrow">Trân trọng kính mời</span>
             <p className="hero-invitation-title">Chung vui<br />cùng chúng mình</p>
             <button onClick={() => setIsEnvelopeOpen(true)} className="hero-primary-button">Mở thiệp mời <span aria-hidden="true">↗</span></button>
-            <button onClick={() => setIsRsvpOpen(true)} className="hero-rsvp-button">Xác nhận tham dự <span aria-hidden="true">→</span></button>
+            <button onClick={() => setIsRsvpOpen(true)} className="hero-rsvp-button">Xác nhận tham dự <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" /></button>
           </Reveal>
         </motion.div>
         <button
@@ -1790,7 +1791,7 @@ export default function App() {
             <span className="h-px w-8 sm:w-16 bg-white/30" />
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
-            <button onClick={() => setIsRsvpOpen(true)} className="farewell-primary">Xác nhận tham dự <span aria-hidden="true">↗</span></button>
+            <button onClick={() => setIsRsvpOpen(true)} className="farewell-primary">Xác nhận tham dự <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" /></button>
             <button onClick={() => setIsEnvelopeOpen(true)} className="farewell-secondary">Xem thiệp mời <span aria-hidden="true">↗</span></button>
           </div>
           <p className="farewell-signature">{COUPLE_CONFIG.groom.nickName} <span>&</span> {COUPLE_CONFIG.bride.nickName}</p>
