@@ -33,8 +33,13 @@ def prepare(key, source, width, height, focal=.5):
         # Never enlarge the original photo to manufacture extra pixels.
         if target[0] > image.width or target[1] > image.height:
             continue
-        resized = ImageOps.fit(image, target, method=Image.Resampling.LANCZOS,
-                               centering=(.5, focal))
+        if key == 'p-9xHaXykV':
+            # The backdrop grows with the gallery; keep the original photo's proportions.
+            resized = ImageOps.pad(image, target, method=Image.Resampling.LANCZOS,
+                                   color=(249, 241, 239), centering=(.5, .5))
+        else:
+            resized = ImageOps.fit(image, target, method=Image.Resampling.LANCZOS,
+                                   centering=(.5, focal))
         name = f'{key}-{density}x.webp'
         temporary = OUTPUT / f'{name}.tmp'
         resized.save(temporary, 'WEBP', quality=94, method=6)
@@ -55,7 +60,7 @@ for node in layout:
             float(node['style']['height'].removesuffix('px')),
             vertical_focal_points.get(node['id'], .5))
 
-prepare('envelope', 'IMG_9580.JPG', 351, 145, .5)
+prepare('envelope', 'IMG_9580.JPG', 210, 323, .5)
 (ROOT / 'src/components/cinelovePhotos.json').write_text(
     json.dumps(manifest, ensure_ascii=False, indent=2) + '\n')
 print(f'Prepared {len(manifest)} photo frames with responsive image sizes.')

@@ -9,10 +9,11 @@ import './CineloveFonts.css';
 import './CineloveV2.css';
 
 const CANVAS_WIDTH = 500;
-const CANVAS_HEIGHT = 8382;
 const RSVP_NODE = layout.find(node => node.kind === 'rsvp');
 const RSVP_TOP = parseFloat(RSVP_NODE.style.top);
 const RSVP_TEMPLATE_HEIGHT = parseFloat(RSVP_NODE.style.height);
+const CANVAS_HEIGHT = 8382 + RSVP_TOP - 6871.12;
+const GROOM_QR_TOP = parseFloat(layout.find(node => node.id === '6RGJcFAx2z').style.top) + 30.28;
 const textOverrides = {
   gGIGEA6OsO: () => COUPLE_CONFIG.bride.shortName,
   qwGJp4zhBD: () => COUPLE_CONFIG.groom.shortName,
@@ -88,12 +89,16 @@ function Envelope() {
       timer.current = window.setTimeout(() => setPhase('closed'), reducedMotion ? 0 : 750);
     }
   };
-  return <motion.button className={`cine-envelope cine-envelope-${phase}`} animate={{ y: flapOpen ? 50 : 0 }} transition={{ duration: reducedMotion ? 0 : .65, ease: [.22, .7, .25, 1] }} onClick={toggle} disabled={phase === 'opening' || phase === 'closing'} aria-label={flapOpen ? 'Đóng thiệp mời' : 'Chạm để mở thiệp'} aria-expanded={flapOpen}>
-    <motion.span className="cine-envelope-letter" initial={false} animate={{ y: open ? -318 : 0, scale: open ? 1 : .72, opacity: phase === 'closed' ? 0 : 1 }} transition={{ duration: reducedMotion ? 0 : .75, ease: [.22, .7, .25, 1] }}>
+  return <motion.button className={`cine-envelope cine-envelope-${phase}`} animate={{ y: flapOpen ? 120 : 0 }} transition={{ duration: reducedMotion ? 0 : .65, ease: [.22, .7, .25, 1] }} onClick={toggle} disabled={phase === 'opening' || phase === 'closing'} aria-label={flapOpen ? 'Đóng thiệp mời' : 'Chạm để mở thiệp'} aria-expanded={flapOpen}>
+    <motion.span className="cine-envelope-letter" initial={false} animate={{ y: open ? -418 : 0, scale: open ? 1 : .5, opacity: phase === 'closed' ? 0 : 1 }} transition={{ duration: reducedMotion ? 0 : .75, ease: [.22, .7, .25, 1] }}>
       <span className="cine-letter-kicker">TRÂN TRỌNG KÍNH MỜI</span>
-      <span className="cine-letter-names">{COUPLE_CONFIG.bride.shortName} & {COUPLE_CONFIG.groom.shortName}</span>
-      <span className="cine-letter-date">{WEDDING_CONFIG.dateCompact} · {EVENTS_CONFIG.reception.receptionTime}</span>
-      <img {...photos.envelope} alt="Thiệp mời của Hữu Tùng và Thu Hoài" />
+      <span className="cine-letter-body">
+        <img {...photos.envelope} alt="Thiệp mời của Hữu Tùng và Thu Hoài" />
+        <span className="cine-letter-details">
+          <span className="cine-letter-names"><span>{COUPLE_CONFIG.bride.shortName}</span><span className="cine-letter-ampersand">&</span><span>{COUPLE_CONFIG.groom.shortName}</span></span>
+          <span className="cine-letter-date">{WEDDING_CONFIG.dateCompact}<br />{EVENTS_CONFIG.reception.receptionTime}</span>
+        </span>
+      </span>
       <span className="cine-letter-footer">Trân trọng đón tiếp quý khách</span>
     </motion.span>
     <motion.span className="cine-envelope-flap" animate={{ rotateX: flapOpen ? 180 : 0, zIndex: flapOpen ? 1 : 4 }} transition={{ duration: reducedMotion ? 0 : .65, ease: [.4, 0, .2, 1], zIndex: { duration: 0, delay: reducedMotion ? 0 : .325 } }} /><span className="cine-envelope-pocket" />
@@ -119,7 +124,7 @@ function DesignNode({ node, formExtra }) {
   if (!EVENTS_CONFIG.reception.program[2] && ['SJRSSa34BV', 'WM1IYthsws', 'scGhyU0cqJ'].includes(id)) return null;
   if (EVENTS_CONFIG.reception.program.length < 2 && id === 'aYUE311Jkd') return null;
   const style = { ...node.style };
-  if (parseFloat(style.top) >= 7360) style.top = `${parseFloat(style.top) + formExtra}px`;
+  if (parseFloat(style.top) > RSVP_TOP) style.top = `${parseFloat(style.top) + formExtra}px`;
   const animation = { '--cine-duration': `${node.motion?.duration || 1.3}s`, '--cine-delay': `${node.motion?.delay || 0}s` };
   const effect = node.motion?.effect || 'slide-up';
   const nodeProps = { className: `cine-node cine-motion-${effect}`, style: { ...style, ...animation }, 'data-design-id': id };
@@ -188,7 +193,7 @@ export default function CineloveV2() {
       <div className="cine-sheet" style={{ transform: `scale(${scale})`, height: CANVAS_HEIGHT + formExtra }}>
         {layout.map(node => <DesignNode node={node} key={node.id} formExtra={formExtra} />)}
         <iframe className="cine-map" title="Bản đồ địa điểm tổ chức tiệc cưới" src={EVENTS_CONFIG.reception.googleMapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-        <div className="cine-node cine-motion-fade-in" style={{ top: 7889.61 + formExtra, left: 34.5, width: 95.6, height: 95.6, zIndex: 79 }}><img className="cine-reveal cine-photo" src={GIFT_CONFIG.groom.qrUrl} alt="Mã QR mừng cưới chú rể" loading="lazy" /></div>
+        <div className="cine-node cine-motion-fade-in" style={{ top: GROOM_QR_TOP + formExtra, left: 34.5, width: 95.6, height: 95.6, zIndex: 79 }}><img className="cine-reveal cine-photo" src={GIFT_CONFIG.groom.qrUrl} alt="Mã QR mừng cưới chú rể" loading="lazy" /></div>
         <span className="cine-envelope-shadow" aria-hidden="true" />
       </div>
       <div className="cine-node cine-rsvp-node cine-motion-slide-up" style={{ top: RSVP_TOP * scale }}>
