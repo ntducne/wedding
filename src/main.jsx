@@ -48,6 +48,7 @@ import {
 import WeddingMorphEmblem from './components/WeddingMorphEmblem';
 import WeddingDecoration from './components/WeddingDecoration';
 import {
+  IS_V2_INVITATION,
   COUPLE_CONFIG,
   WEDDING_CONFIG,
   EVENTS_CONFIG,
@@ -1201,6 +1202,6 @@ export default function App() {
 
 createRoot(document.getElementById('root')).render(
   <MotionConfig reducedMotion="user" transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
-    {window.location.pathname.replace(/\/+$/, '') === '/v2' ? <CineloveV2 /> : <App />}
+    {IS_V2_INVITATION ? <CineloveV2 /> : <App />}
   </MotionConfig>
 );

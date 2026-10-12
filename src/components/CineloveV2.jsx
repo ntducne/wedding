@@ -115,6 +115,9 @@ function RsvpForm({ onMeasure }) {
 
 function DesignNode({ node, formExtra }) {
   const { id, kind } = node;
+  if (!EVENTS_CONFIG.reception.program[1] && ['6D0znjfSq8', 'cYR1ro10__', 'pr66tJKC64'].includes(id)) return null;
+  if (!EVENTS_CONFIG.reception.program[2] && ['SJRSSa34BV', 'WM1IYthsws', 'scGhyU0cqJ'].includes(id)) return null;
+  if (EVENTS_CONFIG.reception.program.length < 2 && id === 'aYUE311Jkd') return null;
   const style = { ...node.style };
   if (parseFloat(style.top) >= 7360) style.top = `${parseFloat(style.top) + formExtra}px`;
   const animation = { '--cine-duration': `${node.motion?.duration || 1.3}s`, '--cine-delay': `${node.motion?.delay || 0}s` };

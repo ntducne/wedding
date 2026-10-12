@@ -1,8 +1,9 @@
 
 
 
-const isHaTinhInvitation = typeof window !== 'undefined' &&
-  window.location.pathname.replace(/\/+$/, '') === '/38';
+const invitationPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
+export const IS_V2_INVITATION = ['/v2', '/v2/38'].includes(invitationPath);
+const isHaTinhInvitation = ['/38', '/v2/38'].includes(invitationPath);
 
 const receptionVenue = isHaTinhInvitation ? {
   locationName: 'Sân bóng Xóm Ích Hậu',
