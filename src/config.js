@@ -9,6 +9,7 @@ const receptionVenue = isHaTinhInvitation ? {
   locationName: 'Sân bóng Xóm Ích Hậu',
   address: 'Xã Đông Kinh, Tỉnh Hà Tĩnh',
   googleMapsUrl: 'https://maps.app.goo.gl/XxmVhjtVRLp4iQAh9?g_st=ic',
+  mapCoordinates: '18.4386829,105.8358539',
 } : {
   locationName: 'Trung tâm Tiệc Cưới Hoàng Gia 2',
   address: 'Số 39, ngõ 74 Nguyễn Thị Định, Hà Nội',
@@ -180,6 +181,10 @@ export const EVENTS_CONFIG = {
     address: receptionVenue.address,
     get googleMapsUrl() {
       return receptionVenue.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${this.locationName}, ${this.address}`)}`;
+    },
+    get googleMapsEmbedUrl() {
+      const query = receptionVenue.mapCoordinates || `${this.locationName}, ${this.address}`;
+      return `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=15&output=embed`;
     },
     get googleCalendarUrl() {
       const title = encodeURIComponent(`Lễ Cưới ${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName}`);

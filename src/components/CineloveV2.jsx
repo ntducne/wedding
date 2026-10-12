@@ -182,13 +182,12 @@ export default function CineloveV2() {
     preference.addEventListener('change', handlePreference);
     return () => { observer.disconnect(); preference.removeEventListener('change', handlePreference); root.classList.remove('cine-motion-ready'); };
   }, []);
-  const mapQuery = encodeURIComponent(`${EVENTS_CONFIG.reception.locationName}, ${EVENTS_CONFIG.reception.address}`);
   return <main className="cinelove-page">
     <h1 className="sr-only">Thiệp cưới {COUPLE_CONFIG.groom.shortName} và {COUPLE_CONFIG.bride.shortName}</h1>
     <div className="cine-sheet-wrapper" ref={wrapper} style={{ height: (CANVAS_HEIGHT + formExtra) * scale }}>
       <div className="cine-sheet" style={{ transform: `scale(${scale})`, height: CANVAS_HEIGHT + formExtra }}>
         {layout.map(node => <DesignNode node={node} key={node.id} formExtra={formExtra} />)}
-        <iframe className="cine-map" title="Bản đồ địa điểm tổ chức tiệc cưới" src={`https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+        <iframe className="cine-map" title="Bản đồ địa điểm tổ chức tiệc cưới" src={EVENTS_CONFIG.reception.googleMapsEmbedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
         <div className="cine-node cine-motion-fade-in" style={{ top: 7889.61 + formExtra, left: 34.5, width: 95.6, height: 95.6, zIndex: 79 }}><img className="cine-reveal cine-photo" src={GIFT_CONFIG.groom.qrUrl} alt="Mã QR mừng cưới chú rể" loading="lazy" /></div>
         <span className="cine-envelope-shadow" aria-hidden="true" />
       </div>
