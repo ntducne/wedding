@@ -1,0 +1,72 @@
+@font-face {
+  font-family: 'BucThu';
+  src: url('/fonts/cinelove/bucthu-bucthu.woff2') format('woff2'),
+       url('/fonts/cinelove/bucthu-bucthu.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Belinda Avenue';
+  src: url('/fonts/cinelove/belinda-avenue-belinda-avenue.woff2') format('woff2'),
+       url('/fonts/cinelove/belinda-avenue-belinda-avenue.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Quicksand';
+  src: url('/fonts/cinelove/quicksand-quicksand.woff2') format('woff2'),
+       url('/fonts/cinelove/quicksand-quicksand.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'HoaTay1';
+  src: url('/fonts/cinelove/hoatay1-hoatay1.woff2') format('woff2'),
+       url('/fonts/cinelove/hoatay1-hoatay1.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Carlytte';
+  src: url('/fonts/cinelove/carlytte-carlytte.woff2') format('woff2'),
+       url('/fonts/cinelove/carlytte-carlytte.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Artisan';
+  src: url('/fonts/cinelove/the-artisan-the-artisan.woff2') format('woff2'),
+       url('/fonts/cinelove/the-artisan-the-artisan.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'PlayfairDisplay';
+  src: url('/fonts/cinelove/playfairdisplay-playfairdisplay.woff2') format('woff2'),
+       url('/fonts/cinelove/playfairdisplay-playfairdisplay.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'The Hamstter';
+  src: url('/fonts/cinelove/the-hamstter-the-hamstter.woff2') format('woff2'),
+       url('/fonts/cinelove/the-hamstter-the-hamstter.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Aquarelle';
+  src: url('/fonts/cinelove/aquarelle-aquarelle.woff2') format('woff2'),
+       url('/fonts/cinelove/aquarelle-aquarelle.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}

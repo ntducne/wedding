@@ -1,0 +1,3756 @@
+[
+  {
+    "id": "rP4afTQMIg",
+    "kind": "envelope",
+    "style": {
+      "position": "absolute",
+      "top": "294.661px",
+      "left": "33.2815px",
+      "width": "430.1px",
+      "height": "286.734px",
+      "zIndex": "77",
+      "transform": "rotate(0deg)"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.3
+    }
+  },
+  {
+    "id": "jEwFwxPy6x",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "12.3472px",
+      "left": "10px",
+      "width": "480px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "WEDDING INVITATION",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "fontFamily": "Arial",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "9px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "T_GUXbKvJQ",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "53.896px",
+      "left": "119.5px",
+      "width": "286px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "THIỆP MỜI CƯỚI",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "26px",
+      "fontWeight": "500",
+      "fontFamily": "Arial",
+      "textAlign": "left",
+      "lineHeight": "normal",
+      "letterSpacing": "2px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "gGIGEA6OsO",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "114.083px",
+      "left": "31px",
+      "width": "177px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Mai Anh ",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "39px",
+      "fontWeight": "500",
+      "fontFamily": "BucThu",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "qwGJp4zhBD",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "114.067px",
+      "left": "280.5px",
+      "width": "177px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Quốc Huy",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "39px",
+      "fontWeight": "500",
+      "fontFamily": "BucThu",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "kwkIyNdroq",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "118.468px",
+      "left": "200.5px",
+      "width": "97.4px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "&",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "38px",
+      "fontWeight": "500",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "jJi9lL6Inm",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "719.972px",
+      "left": "2px",
+      "width": "495px",
+      "height": "697.043px",
+      "zIndex": "0",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9703.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "T_vyO9UNYN",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "1049.65px",
+      "left": "31.9px",
+      "width": "448.4px",
+      "height": "346.536px",
+      "zIndex": "0",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#ffffff\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 0.55,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "VcnezT8FF4",
+    "kind": "countdown",
+    "style": {
+      "position": "absolute",
+      "top": "1025.93px",
+      "left": "108.5px",
+      "width": "310px",
+      "height": "65px",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.3
+    }
+  },
+  {
+    "id": "HKFOtc7D8d",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1135.3px",
+      "left": "38.3px",
+      "width": "442px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "INVITATION",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "26px",
+      "fontWeight": "500",
+      "fontFamily": "Arial",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "11px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "yzG9SiFPMT",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1192.35px",
+      "left": "74px",
+      "width": "365px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Gửi đến gia đình và bạn bè thân mến, \nCảm ơn bạn đã dành thời gian quý báu để cùng chúng mình chung vui trong ngày đặc biệt này. Chúng mình vô cùng biết ơn vì luôn có sự đồng hành và ủng hộ của bạn, và thật vinh hạnh khi được chia sẻ niềm hạnh phúc của chúng mình cùng bạn. \nTrân trọng kính mời bạn đến dự lễ cưới của chúng mình",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "15px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "1.62",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "_dZGp-v3vN",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "1362.5px",
+      "left": "16px",
+      "width": "74px",
+      "height": "200px",
+      "zIndex": "0",
+      "transform": "rotate(90deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"#8b2f30\" d=\"M36.2496 504.4224h951.5008v2.2528H36.2496zM36.2496 511.3856h951.5008v8.192H36.2496z\"></path></svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "tvLlRJXyQh",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1509px",
+      "left": "-5.2px",
+      "width": "116.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Lễ ",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "26px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "t5yH0GPYHd",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1551.85px",
+      "left": "-8px",
+      "width": "116.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Thành",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "26px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "kp-24SGAyV",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1598.04px",
+      "left": "-15.7px",
+      "width": "116.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Hôn",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "26px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "knZptCe5jX",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "1589.53px",
+      "left": "19.6369px",
+      "width": "66.933px",
+      "height": "199.8px",
+      "zIndex": "0",
+      "transform": "rotate(90deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"#8b2f30\" d=\"M36.2496 504.4224h951.5008v2.2528H36.2496zM36.2496 511.3856h951.5008v8.192H36.2496z\"></path></svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "uCv5Voh3eD",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1729.88px",
+      "left": "-5.15px",
+      "width": "201.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Nhà Trai",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "23px",
+      "fontWeight": "normal",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "fxn1f33Y3m",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1773.2px",
+      "left": "3.85px",
+      "width": "193.9px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Ông: Phạm Quang Hải",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "18px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "lEdDtKu3Tk",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1802.2px",
+      "left": "3.9px",
+      "width": "193.9px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Bà : Định Thị Mai ",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "18px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "Fh53RbqNJ3",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1729.85px",
+      "left": "296.05px",
+      "width": "201.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Nhà Gái",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "23px",
+      "fontWeight": "normal",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "PvD9attWk4",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1773.16px",
+      "left": "265.05px",
+      "width": "235px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Ông : Nguyễn Tiến Minh",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "18px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "UT8sz-i1-g",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1802.16px",
+      "left": "263.55px",
+      "width": "235px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Bà : Lê Thị Hải Yến",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "18px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "nH7HtbJpq4",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1490.98px",
+      "left": "100.8px",
+      "width": "248.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Phạm Quốc Huy",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "37px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "JBgwRLwkbL",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1607.4px",
+      "left": "231.5px",
+      "width": "248.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Nguyễn Mai Anh",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "37px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "papp_oyCWW",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1543.84px",
+      "left": "153.05px",
+      "width": "206.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "&",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "38px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "8B86R18A1v",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1834.95px",
+      "left": "3.9px",
+      "width": "193.9px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "TP. Hà Nội",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "18px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "tc9S5S9lDs",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1834.98px",
+      "left": "280.5px",
+      "width": "193.9px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "TP. Điện Biên",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "18px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "JFI-scVoG3",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1904.18px",
+      "left": "25.5px",
+      "width": "448px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "TIỆC MỪNG LỄ THÀNH HÔN",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "26px",
+      "fontWeight": "bold",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "VPUtL1W7Ce",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1949.35px",
+      "left": "25.5px",
+      "width": "448px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "VÀO LÚC 10:30 THỨ NĂM",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "21px",
+      "fontWeight": "bold",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "sMFaGlobqu",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1989.51px",
+      "left": "17.3px",
+      "width": "169.7px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "THÁNG 12 ",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "30px",
+      "fontWeight": "bold",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "8lonBDS1Z_",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1982.93px",
+      "left": "142.8px",
+      "width": "205px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "15",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "85px",
+      "fontWeight": "bold",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "CZJb7cjbFz",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2091.59px",
+      "left": "32.3px",
+      "width": "448px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "(Tức ngày 17 tháng 11 âm Bính Ngọ)",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "21px",
+      "fontWeight": "normal",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "dXcuNYw1ET",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2148.17px",
+      "left": "25.5px",
+      "width": "448px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "ĐỊA ĐIỂM TỔ CHỨC",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "26px",
+      "fontWeight": "normal",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "e3zKsoJ7VU",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2200.4px",
+      "left": "22.5px",
+      "width": "448px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "TRỐNG ĐỒNG PALACE",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "27px",
+      "fontWeight": "bold",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "CKmU0S7mgD",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2246.27px",
+      "left": "32.3px",
+      "width": "448px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "(18A Lý Văn Phức, P. Ô Chợ Dừa, Tp Hà Nội)",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "20px",
+      "fontWeight": "normal",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "U4dOo_ye0c",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "2288.05px",
+      "left": "42.5px",
+      "width": "415px",
+      "height": "255.656px",
+      "zIndex": "0",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#ffffff\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "EUTACplEPl",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "2608.51px",
+      "left": "256.3px",
+      "width": "242.3px",
+      "height": "866.678px",
+      "zIndex": "2",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#dfbaba\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "1NjyOJEzF8",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "2695.29px",
+      "left": "150.3px",
+      "width": "320.2px",
+      "height": "320.2px",
+      "zIndex": "6",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9704.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "Otl-x1ZRQq",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "2577.67px",
+      "left": "22.5122px",
+      "width": "70.1px",
+      "height": "56.0799px",
+      "zIndex": "4",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/c6d2e020-6354-4551-941d-2b4a6d05820b.png",
+    "round": false,
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "MXAvRYsSSI",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "2681.09px",
+      "left": "134.05px",
+      "width": "352.7px",
+      "height": "348.654px",
+      "zIndex": "5",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#dfbaba\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "4px solid rgb(131, 67, 67)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 0.15,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "yAyLslnFSW",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2608.51px",
+      "left": "24.4px",
+      "width": "463.8px",
+      "height": "auto",
+      "zIndex": "7",
+      "transform": "rotate(0deg)"
+    },
+    "text": "SWEET WEDDING",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "23px",
+      "fontWeight": "500",
+      "fontFamily": "Arial",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "16px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "9Vgg0FGheE",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2738.72px",
+      "left": "-1.6px",
+      "width": "258px",
+      "height": "auto",
+      "zIndex": "8",
+      "transform": "rotate(0deg)"
+    },
+    "text": "MARRY",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "13px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "mNWHJQG_w0",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2834.49px",
+      "left": "10px",
+      "width": "205px",
+      "height": "auto",
+      "zIndex": "9",
+      "transform": "rotate(0deg)"
+    },
+    "text": "ME?",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "49px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "8px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "-iH4xr2oh0",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2738.16px",
+      "left": "-5.2px",
+      "width": "258px",
+      "height": "auto",
+      "zIndex": "9",
+      "transform": "rotate(0deg)"
+    },
+    "text": "MARRY",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "13px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "DBdileGczB",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "2834.52px",
+      "left": "6.8px",
+      "width": "205px",
+      "height": "auto",
+      "zIndex": "10",
+      "transform": "rotate(0deg)"
+    },
+    "text": "ME?",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "49px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "8px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "-i1VCh3Ex4",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "2931.52px",
+      "left": "11px",
+      "width": "300px",
+      "height": "450.001px",
+      "zIndex": "11",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9758.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "3RSuu6twqF",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3207.69px",
+      "left": "317.25px",
+      "width": "155.5px",
+      "height": "auto",
+      "zIndex": "10",
+      "transform": "rotate(0deg)"
+    },
+    "text": "YES",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(131, 67, 67)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "13px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "ihmsfgVT_l",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3207.69px",
+      "left": "314.95px",
+      "width": "155.5px",
+      "height": "auto",
+      "zIndex": "11",
+      "transform": "rotate(0deg)"
+    },
+    "text": "YES",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "13px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "vZU8Nf2sVC",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3278.69px",
+      "left": "294.75px",
+      "width": "155.5px",
+      "height": "auto",
+      "zIndex": "12",
+      "transform": "rotate(0deg)"
+    },
+    "text": "I",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "13px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "PnL5s18wvr",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3278.69px",
+      "left": "292.5px",
+      "width": "155.5px",
+      "height": "auto",
+      "zIndex": "13",
+      "transform": "rotate(0deg)"
+    },
+    "text": "I",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "13px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "kETrJ2PD7r",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3278.69px",
+      "left": "377.5px",
+      "width": "101px",
+      "height": "auto",
+      "zIndex": "14",
+      "transform": "rotate(0deg)"
+    },
+    "text": "DO",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "2px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "lUOWEjCBHN",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3278.69px",
+      "left": "375.5px",
+      "width": "101px",
+      "height": "auto",
+      "zIndex": "15",
+      "transform": "rotate(0deg)"
+    },
+    "text": "DO",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "2px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "HlLbTT9Ww8",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3207.69px",
+      "left": "438.1px",
+      "width": "64.9px",
+      "height": "auto",
+      "zIndex": "12",
+      "transform": "rotate(0deg)"
+    },
+    "text": "!",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "13px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "qvUO2JM4jr",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3207.69px",
+      "left": "435.1px",
+      "width": "64.9px",
+      "height": "auto",
+      "zIndex": "13",
+      "transform": "rotate(0deg)"
+    },
+    "text": "!",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "13px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "eztPvUB2Go",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "3156.74px",
+      "left": "361.871px",
+      "width": "122.6px",
+      "height": "80.916px",
+      "zIndex": "16",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/a37a0a9f-3eb1-40d7-9998-d81feaad1570.png",
+    "round": false,
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "qnwLjq0A5W",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3423.14px",
+      "left": "-8px",
+      "width": "370.2px",
+      "height": "auto",
+      "zIndex": "17",
+      "transform": "rotate(0deg)"
+    },
+    "text": "About us",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Carlytte",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "Ajivx5NsVa",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "3891.41px",
+      "left": "20.9167px",
+      "width": "372.197px",
+      "height": "235.5px",
+      "zIndex": "27",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9761.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "8dGQgvj_tv",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "3484.73px",
+      "left": "192.285px",
+      "width": "292.2px",
+      "height": "385.704px",
+      "zIndex": "21",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9785.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "qdnXaR5Qnu",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "3509.67px",
+      "left": "42.1px",
+      "width": "168.3px",
+      "height": "320.023px",
+      "zIndex": "20",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#f8f1f1\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "2px solid rgb(139, 47, 48)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "Z5yYxBQgzB",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3569.53px",
+      "left": "-8.05px",
+      "width": "248.5px",
+      "height": "auto",
+      "zIndex": "22",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Nguyễn Mai Anh",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "24px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "xWGqZQdC7S",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3605.38px",
+      "left": "-8.05px",
+      "width": "248.5px",
+      "height": "auto",
+      "zIndex": "23",
+      "transform": "rotate(0deg)"
+    },
+    "text": "12/05/2000",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "24px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "Z_sqsL03TS",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3659.85px",
+      "left": "-7.95px",
+      "width": "248.5px",
+      "height": "auto",
+      "zIndex": "24",
+      "transform": "rotate(0deg)"
+    },
+    "text": "TP. Điện Biên",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "16px",
+      "fontWeight": "bold",
+      "fontFamily": "\"The Artisan\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "O4qFTubpPD",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "3960.38px",
+      "left": "349.092px",
+      "width": "172.1px",
+      "height": "auto",
+      "zIndex": "29",
+      "transform": "rotate(90deg)"
+    },
+    "text": "Bride",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(223, 186, 186)",
+      "fontSize": "30px",
+      "fontWeight": "bold",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "7px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "J2ytwW60lO",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "3914.51px",
+      "left": "10.4016px",
+      "width": "417.9px",
+      "height": "229.322px",
+      "zIndex": "26",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#f8f1f1\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "1px solid rgb(139, 47, 48)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "IV8x5F0yEr",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "3425.77px",
+      "left": "54.4927px",
+      "width": "61.7073px",
+      "height": "49.3659px",
+      "zIndex": "30",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/c6d2e020-6354-4551-941d-2b4a6d05820b.png",
+    "round": false,
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "pIGGOVGwNO",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "4286.56px",
+      "left": "37.985px",
+      "width": "306.096px",
+      "height": "404.047px",
+      "zIndex": "31",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9475.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "LUonCeEZkU",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "4328.83px",
+      "left": "319.85px",
+      "width": "168.3px",
+      "height": "320.023px",
+      "zIndex": "21",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#f8f1f1\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "2px solid rgb(139, 47, 48)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "PKNdPfREuu",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "4363.74px",
+      "left": "319.8px",
+      "width": "186px",
+      "height": "auto",
+      "zIndex": "23",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Phạm Quốc Huy",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "24px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "kEUw8at2wW",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "4408.68px",
+      "left": "350.35px",
+      "width": "124.9px",
+      "height": "auto",
+      "zIndex": "24",
+      "transform": "rotate(0deg)"
+    },
+    "text": "05/08/ 1995",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "24px",
+      "fontWeight": "bold",
+      "fontFamily": "HoaTay1",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "E545CI_VBk",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "4465.55px",
+      "left": "338.35px",
+      "width": "142.6px",
+      "height": "auto",
+      "zIndex": "25",
+      "transform": "rotate(0deg)"
+    },
+    "text": "TP. Hà Nội",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "16px",
+      "fontWeight": "bold",
+      "fontFamily": "\"The Artisan\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "tcVnxPPobN",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "4759.73px",
+      "left": "111.1px",
+      "width": "367px",
+      "height": "233.684px",
+      "zIndex": "32",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9779.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "HJ9V01zWc3",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "4782.71px",
+      "left": "73.7031px",
+      "width": "370.4px",
+      "height": "227.785px",
+      "zIndex": "27",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#f8f1f1\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "1px solid rgb(139, 47, 48)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "3TmdZATszZ",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "4815.14px",
+      "left": "-34.4415px",
+      "width": "172.1px",
+      "height": "auto",
+      "zIndex": "30",
+      "transform": "rotate(270deg)"
+    },
+    "text": "Groom",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(223, 186, 186)",
+      "fontSize": "30px",
+      "fontWeight": "bold",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "7px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "t5Fpx8Gyk6",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "4190.51px",
+      "left": "37.9927px",
+      "width": "61.7073px",
+      "height": "49.3659px",
+      "zIndex": "31",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/c6d2e020-6354-4551-941d-2b4a6d05820b.png",
+    "round": false,
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "mcEtLlYWeJ",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "4191.37px",
+      "left": "14.9px",
+      "width": "250.1px",
+      "height": "auto",
+      "zIndex": "18",
+      "transform": "rotate(0deg)"
+    },
+    "text": "About us",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "48px",
+      "fontWeight": "500",
+      "fontFamily": "Carlytte",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-right",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "niEXlWBSJN",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "5053.21px",
+      "left": "142.75px",
+      "width": "299.5px",
+      "height": "auto",
+      "zIndex": "33",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Save the date",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "35px",
+      "fontWeight": "500",
+      "fontFamily": "PlayfairDisplay",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "CsM3wdp9hl",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "5143.88px",
+      "left": "57.3px",
+      "width": "442.8px",
+      "height": "670.184px",
+      "zIndex": "34",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9773.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "X6v9NTbDCZ",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "5112.01px",
+      "left": "37.703px",
+      "width": "461px",
+      "height": "235.882px",
+      "zIndex": "28",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#f8f1f1\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "1px solid rgb(139, 47, 48)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "Cfkmv4gXU7",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "5068px",
+      "left": "126.5px",
+      "width": "55px",
+      "height": "44px",
+      "zIndex": "35",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/c6d2e020-6354-4551-941d-2b4a6d05820b.png",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "3N4ZEtjvS6",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "5040.23px",
+      "left": "436.05px",
+      "width": "43px",
+      "height": "140.493px",
+      "zIndex": "36",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#e49696\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "dgk-5_grgZ",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "5096.7px",
+      "left": "377.867px",
+      "width": "165px",
+      "height": "auto",
+      "zIndex": "37",
+      "transform": "rotate(90deg)"
+    },
+    "text": "2025 / Dec",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "22px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "WJTzNfnAT1",
+    "kind": "calendar",
+    "style": {
+      "position": "absolute",
+      "top": "5509.18px",
+      "left": "176.85px",
+      "width": "311.1px",
+      "height": "278.484px",
+      "zIndex": "40",
+      "transform": "rotate(0deg)"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.3
+    }
+  },
+  {
+    "id": "xsFkCh-QN4",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "5510.65px",
+      "left": "171.1px",
+      "width": "315.6px",
+      "height": "279.086px",
+      "zIndex": "39",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#f8f1f1\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "1px solid rgb(228, 150, 150)",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 0.37,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "aYUE311Jkd",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "5869.68px",
+      "left": "118.787px",
+      "width": "227.618px",
+      "height": "192.792px",
+      "zIndex": "41",
+      "transform": "rotate(90deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" class=\"icon\" viewBox=\"0 0 1024 1024\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"#999999\" d=\"M36.2496 504.4224h951.5008v2.2528H36.2496zM36.2496 511.3856h951.5008v8.192H36.2496z\"></path></svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "ft6eqnvLg8",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "5882.71px",
+      "left": "220.4px",
+      "width": "22.5px",
+      "height": "22.5px",
+      "zIndex": "42",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_13374_\" fill=\"#e49696\" d=\"M70.7,71.3c-10.6,7.5-19.6,17.9-20.7,22.2c-1.3-4.3-9.4-14.5-20.8-22\n\tC17.5,63.8-0.1,56.6,0,37.4c0.2-35,37-42,50-11.9C62.3-3.4,99.8,2.1,100,37.2C100.1,56.4,82.3,63.1,70.7,71.3L70.7,71.3z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "vn8LzVP4iL",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "5873.5px",
+      "left": "161px",
+      "width": "41px",
+      "height": "41px",
+      "zIndex": "43",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/q7j7fdbewu8o975g6btq9g.png",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "4Q3-6-pwwI",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "5882.77px",
+      "left": "251.2px",
+      "width": "177.1px",
+      "height": "auto",
+      "zIndex": "44",
+      "transform": "rotate(0deg)"
+    },
+    "text": "08:00   : Lễ Rước Dâu",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "6D0znjfSq8",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "5947.4px",
+      "left": "219.3px",
+      "width": "22.5px",
+      "height": "22.5px",
+      "zIndex": "43",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_13374_\" fill=\"#e49696\" d=\"M70.7,71.3c-10.6,7.5-19.6,17.9-20.7,22.2c-1.3-4.3-9.4-14.5-20.8-22\n\tC17.5,63.8-0.1,56.6,0,37.4c0.2-35,37-42,50-11.9C62.3-3.4,99.8,2.1,100,37.2C100.1,56.4,82.3,63.1,70.7,71.3L70.7,71.3z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "cYR1ro10__",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "5940.69px",
+      "left": "171.1px",
+      "width": "31.8px",
+      "height": "31.8px",
+      "zIndex": "45",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/w4x2kkenv6f8ij6j6n44g3.png",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "pr66tJKC64",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "5947.37px",
+      "left": "248.35px",
+      "width": "219.2px",
+      "height": "auto",
+      "zIndex": "45",
+      "transform": "rotate(0deg)"
+    },
+    "text": "09:30  : Chụp hình lưu niệm",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "SJRSSa34BV",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "6026.19px",
+      "left": "221.15px",
+      "width": "22.5px",
+      "height": "22.5px",
+      "zIndex": "44",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_13374_\" fill=\"#e49696\" d=\"M70.7,71.3c-10.6,7.5-19.6,17.9-20.7,22.2c-1.3-4.3-9.4-14.5-20.8-22\n\tC17.5,63.8-0.1,56.6,0,37.4c0.2-35,37-42,50-11.9C62.3-3.4,99.8,2.1,100,37.2C100.1,56.4,82.3,63.1,70.7,71.3L70.7,71.3z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "scGhyU0cqJ",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "6026.17px",
+      "left": "205.35px",
+      "width": "219.2px",
+      "height": "auto",
+      "zIndex": "46",
+      "transform": "rotate(0deg)"
+    },
+    "text": "10:30  : Khai tiệc",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "16px",
+      "fontWeight": "500",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "WM1IYthsws",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "6018.35px",
+      "left": "171.1px",
+      "width": "38.3px",
+      "height": "38.3px",
+      "zIndex": "47",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/p9r9hqnxqhoep7qg3x6ytf.png",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "wf0ZFQz_pJ",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "6388.01px",
+      "left": "79.55px",
+      "width": "340.9px",
+      "height": "210px",
+      "zIndex": "52",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9535.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "p-9xHaXykV",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "6100.95px",
+      "left": "-0.133px",
+      "width": "498.7px",
+      "height": "911.052px",
+      "zIndex": "49",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9759.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "51Xf5jYfzj",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "6131.96px",
+      "left": "37.5px",
+      "width": "417.8px",
+      "height": "685.267px",
+      "zIndex": "50",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#ffffff\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 0.43,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "suNBAEdY_U",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "6103.26px",
+      "left": "14.9px",
+      "width": "482.6px",
+      "height": "auto",
+      "zIndex": "51",
+      "transform": "rotate(0deg)"
+    },
+    "text": "INVITATION",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "19px",
+      "fontWeight": "500",
+      "fontFamily": "Arial",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "36px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "THVokgiiTm",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "6616.01px",
+      "left": "79.55px",
+      "width": "340.9px",
+      "height": "210px",
+      "zIndex": "53",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9786.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "uaNarYt8ei",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "6160.01px",
+      "left": "79.55px",
+      "width": "340.9px",
+      "height": "210px",
+      "zIndex": "54",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9726.JPG",
+    "round": false,
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.3,
+      "delay": 0.2
+    }
+  },
+  {
+    "id": "SyDWduuu3Z",
+    "kind": "rsvp",
+    "style": {
+      "width": "300px",
+      "height": "365.72px",
+      "position": "absolute",
+      "top": "6871.12px",
+      "left": "104.5px",
+      "transform": "rotate(0deg)",
+      "zIndex": "55",
+      "-FormFontSize": "14"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "uiLSuZJDYq",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "6305.25px",
+      "left": "-108.496px",
+      "width": "332px",
+      "height": "auto",
+      "zIndex": "56",
+      "transform": "rotate(90deg)"
+    },
+    "text": "I love you forever",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "44px",
+      "fontWeight": "500",
+      "fontFamily": "Carlytte",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "6px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "L3AaCrZvGc",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "6545.68px",
+      "left": "280.604px",
+      "width": "332px",
+      "height": "auto",
+      "zIndex": "57",
+      "transform": "rotate(90deg)"
+    },
+    "text": "Nice to meet you",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "44px",
+      "fontWeight": "500",
+      "fontFamily": "Carlytte",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "6px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "EsRWJCC0XR",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "7520.94px",
+      "left": "91.1px",
+      "width": "315.6px",
+      "height": "auto",
+      "zIndex": "59",
+      "transform": "rotate(0deg)"
+    },
+    "text": "GỬI QUÀ MỪNG",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(228, 150, 150)",
+      "fontSize": "26px",
+      "fontWeight": "500",
+      "fontFamily": "Arial",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "bWTuaRnoUo",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "7368.44px",
+      "left": "29.55px",
+      "width": "449px",
+      "height": "auto",
+      "zIndex": "61",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Mình rất muốn được chụp chung với bạn những tấm hình kỷ niệm vì vậy hãy đến sớm hơn một chút bạn yêu nhé! Đám cưới của chúng mình sẽ trọn vẹn hơn khi có thêm lời chúc phúc và sự hiện diện của các bạn",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "15px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "1.65",
+      "letterSpacing": "1px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "poJwImDDnk",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "7616.8px",
+      "left": "24.4px",
+      "width": "150px",
+      "height": "150px",
+      "zIndex": "62",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path fill=\"#dfbaba\" d=\"M50,4H48v-4.1H50V4z M70.8,4.4l-0.2-0.1l-0.3-0.1l-0.3-0.1L69.8,4l-0.3-0.1l-0.3-0.1L69,3.6l-0.3-0.1\n\tl-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1L67.2,3L67,2.9l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1\n\tL64.3,2L64,1.9l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1L62,1.4l-0.3-0.1l-0.3-0.1L61,1.1l-0.3-0.1L60.4,1l-0.3-0.1\n\tl-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3,0L58,0.6l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0\n\tl-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0L52,0l-0.3,0l-0.3,0H51h-0.3l-0.3,0H50V4h0.3h0.3h0.3l0.3,0h0.3\n\tl0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0\n\tl0.3,0l0.3,0.1l0.3,0l0.3,0.1L59,4.9L59.3,5L59.6,5l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1L61,5.3l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1\n\tl0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1L63.4,6l0.3,0.1L64,6.2l0.3,0.1l0.3,0.1l0.3,0.1L65,6.6l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1L66.4,7\n\tl0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.2,0.1l0.3,0.1l0.3,0.1L68.7,8L69,8.1l0.2,0.1L70.8,4.4z M69.1,8.2L71,9l1.7-3.8\n\tl-1.9-0.8L69.1,8.2z M81.7,11.2l-1.6-1.3l-2.6,3.2l1.6,1.3L81.7,11.2z M84.9,14.1L84.8,14l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2\n\tl-0.2-0.2l-0.2-0.2l-0.2-0.2L83,12.3l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.1l-2.6,3.2l0.2,0.1l0.2,0.2l0.2,0.2\n\tl0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2L82,17L84.9,14.1z M82,17l1.5,1.4l2.9-3\n\tl-1.5-1.4L82,17z M92.9,24.1l-1.1-1.7l-3.5,2.1l1.1,1.8L92.9,24.1z M99.8,44.2l0-0.3l0-0.3l0-0.3l0-0.3l0-0.3l-0.1-0.3l0-0.3l0-0.3\n\tl-0.1-0.3l-0.1-0.3l0-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L99,39.6l-0.1-0.3L98.9,39l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3\n\tl-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L98.1,36L98,35.7l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3\n\tl-0.1-0.3L97,32.8l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L96,30.2L95.9,30l-0.1-0.3l-0.1-0.3\n\tl-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L95,28l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L94,26.1l-0.1-0.3l-0.1-0.3\n\tl-0.1-0.3l-0.2-0.3l-0.1-0.3l-0.1-0.3L93,24.3l-0.1-0.2l-3.5,2.1l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2\n\tl0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.3l0.1,0.2l0.1,0.2l0.1,0.3l0.1,0.2l0.1,0.3l0.1,0.2\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.2l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0,0.3l0.1,0.3l0.1,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3L99.8,44.2z\n\t M95.7,44.7l0.2,2l4.1-0.5l-0.2-2.1L95.7,44.7z M99.6,57l0.3-2l-4.1-0.6l-0.3,2L99.6,57z M98.8,61.2l0.1-0.2l0.1-0.3l0.1-0.3\n\tl0.1-0.3l0.1-0.3l0.1-0.3l0.1-0.3l0-0.3l0.1-0.3l0.1-0.3l0-0.3l0-0.3l0.1-0.3l0-0.3l-4.1-0.6l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3\n\tl-0.1,0.3l-0.1,0.3l0,0.3l-0.1,0.3L95,59.5l-0.1,0.3l-0.1,0.3l0,0.2L98.8,61.2z M94.8,60.3l-0.5,2l4,0.9l0.5-2L94.8,60.3z\n\t M94.4,73.3l0.9-1.8l-3.6-1.9l-0.9,1.8L94.4,73.3z M80.7,89.6l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.3l0.2-0.2l0.2-0.2l0.2-0.3l0.2-0.2l0.1-0.3l0.2-0.3l0.2-0.2l0.2-0.3l0.1-0.3l0.1-0.3l0.2-0.3l0.1-0.3l0.1-0.3\n\tl0.1-0.3l0.1-0.3l0.1-0.3l0-0.1l-3.6-1.9l0,0l-0.1,0.2l-0.1,0.2l-0.1,0.2l-0.1,0.2L90,72.6l-0.1,0.2l-0.1,0.2l-0.1,0.2l-0.1,0.2\n\tl-0.1,0.2l-0.1,0.2L89,74.3l-0.1,0.2l-0.1,0.2L88.6,75l-0.1,0.2l-0.1,0.2l-0.2,0.2L88,75.9l-0.1,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2\n\tl-0.2,0.2L87,77.3l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L86,78.6l-0.2,0.2L85.7,79l-0.2,0.2l-0.2,0.2l-0.2,0.2L85,79.9\n\tl-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L84,80.9l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2\n\tl-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L80.9,84l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2\n\tl-0.2,0.2l-0.2,0.2l-0.2,0.2L78.6,86l-0.2,0.2l-0.2,0.2L80.7,89.6z M78.2,86.3l-1.6,1.3l2.5,3.2l1.6-1.3L78.2,86.3z M69.7,96.1\n\tl1.9-0.8l-1.6-3.8L68,92.3L69.7,96.1z M65.7,97.6l0.1,0l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1\n\tl0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.1-0.1L68,92.3l-0.1,0l-0.2,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1L66.4,93l-0.3,0.1l-0.3,0.1\n\tl-0.3,0.1l-0.3,0.1L65,93.4l-0.3,0.1l-0.3,0.1l-0.1,0L65.7,97.6z M64.4,93.7l-2,0.6l1.3,3.9l2-0.6L64.4,93.7z M53.1,100l2.1-0.1\n\tl-0.3-4.1l-2.1,0.1L53.1,100z M50,100.1L50,100.1l0.3,0h0.3H51l0.3,0h0.3l0.3,0l0.3,0l0.3,0l0.3,0l0.1,0l-0.3-4.1h-0.1l-0.3,0\n\tl-0.3,0l-0.3,0l-0.3,0h-0.3l-0.3,0h-0.3h-0.3H50l0,0V100.1z M32.1,96.7l0.2,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1\n\tl0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1\n\tl0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0l0.3,0.1l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0\n\tl0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0h0.3l0.3,0h0.3h0.3l0.3,0V96h-0.3h-0.3\n\th-0.3l-0.3,0h-0.3l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0\n\tl-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3-0.1l-0.3,0l-0.3-0.1l-0.3,0l-0.3-0.1L40.8,95L40.5,95l-0.3-0.1l-0.3-0.1l-0.3-0.1\n\tl-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1L38,94.4l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1L36.7,94l-0.3-0.1l-0.3-0.1l-0.3-0.1\n\tl-0.3-0.1l-0.3-0.1L35,93.4l-0.3-0.1l-0.3-0.1l-0.3-0.1L34,93.1L33.7,93l-0.2-0.1L32.1,96.7z M33.5,92.9l-1.9-0.7L30.1,96l1.9,0.7\n\tL33.5,92.9z M20.8,90.6l1.7,1.2l2.4-3.3l-1.7-1.2L20.8,90.6z M17.4,88L17.4,88l0.3,0.3l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2\n\tl0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.1l2.4-3.3L23,87.2L22.8,87l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2\n\tl-0.2-0.2L21.5,86l-0.2-0.2L21,85.6l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.1-0.1L17.4,88z M20.1,84.9l-1.6-1.3l-2.7,3.1l1.6,1.3\n\tL20.1,84.9z M8.9,78.4l1.2,1.7l3.4-2.3l-1.2-1.7L8.9,78.4z M0.8,58.8L0.8,58.8l0.1,0.4l0.1,0.3l0.1,0.3L1,60.1l0.1,0.3l0.1,0.3\n\tL1.2,61l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L2,64l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L3,67.2l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L4,69.8L4.2,70\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L5.1,72l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L6,73.9l0.1,0.3l0.1,0.3\n\tl0.1,0.3l0.1,0.3l0.2,0.3l0.1,0.3l0.2,0.3L7.2,76l0.2,0.3l0.1,0.3l0.2,0.2L7.9,77L8,77.2l0.2,0.2l0.2,0.3L8.5,78l0.2,0.2l0.1,0.2\n\tl3.4-2.3l-0.1-0.2L12,75.7l-0.2-0.2l-0.1-0.2L11.5,75l-0.1-0.2l-0.1-0.2L11,74.3l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2\n\tl-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2L9,70.7l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.3\n\tl-0.1-0.2l-0.1-0.2l-0.1-0.3L8,68.7l-0.1-0.3l-0.1-0.3l-0.1-0.2l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.2l-0.1-0.3l-0.1-0.3L7,66.1\n\tl-0.1-0.3l-0.1-0.3l-0.1-0.3L6.6,65l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L6,63.1l-0.1-0.3l-0.1-0.3l-0.1-0.3\n\tL5.7,62l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L5,59.3L5,59l0-0.3l-0.1-0.3l-0.1-0.3\n\tl0-0.1L0.8,58.8z M4.8,58.1l-0.3-2l-4,0.7l0.4,2L4.8,58.1z M0.2,46L0,48l4.1,0.3l0.1-2.1L0.2,46z M0.7,41.7L0.7,41.7l-0.1,0.3\n\tl-0.1,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.2l4.1,0.3l0-0.1l0-0.3l0-0.3l0-0.3l0-0.3l0-0.3\n\tl0-0.3l0-0.3l0-0.3l0-0.3l0-0.3l0-0.3l0.1-0.3l0-0.3v0L0.7,41.7z M4.7,42.4l0.3-2l-4-0.7l-0.3,2L4.7,42.4z M4.4,29.5l-0.8,1.9\n\tL7.3,33l0.8-1.9L4.4,29.5z M17,12.4l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L16,13.3l-0.2,0.2l-0.2,0.2L15.3,14l-0.2,0.2l-0.2,0.2\n\tl-0.2,0.2l-0.2,0.2L14.2,15L14,15.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L13,16.3l-0.2,0.2l-0.2,0.2L12.4,17l-0.2,0.2L12,17.5\n\tl-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L11,18.6l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L9.9,20l-0.2,0.2l-0.2,0.2l-0.2,0.2\n\tL9.2,21l-0.2,0.2l-0.2,0.2l-0.2,0.2L8.5,22l-0.2,0.2l-0.2,0.2L8,22.8L7.9,23l-0.2,0.3l-0.2,0.2l-0.1,0.3L7.2,24l-0.2,0.2l-0.2,0.3\n\tl-0.1,0.3l-0.2,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3L6,26.1l-0.1,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3L5.1,28l-0.1,0.3\n\tl-0.1,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3l0,0.1l3.8,1.7l0,0l0.1-0.3l0.1-0.2l0.1-0.2l0.1-0.3l0.1-0.2l0.1-0.2L9,29.3l0.1-0.2l0.1-0.2\n\tl0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2\n\tl0.1-0.2l0.2-0.2l0.1-0.2l0.2-0.2l0.2-0.2l0.1-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2L17,12.4z M19.8,15.4l1.5-1.4L18.6,11L17,12.4L19.8,15.4z M27.7,5.2l-1.8,0.9l1.8,3.7l1.8-0.9L27.7,5.2z M31.6,3.4\n\tl-0.2,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1L30.3,4L30,4.1l-0.3,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1L28.1,5l-0.3,0.1\n\tl-0.1,0.1l1.8,3.7l0.1-0.1l0.3-0.1l0.2-0.1l0.2-0.1l0.2-0.1l0.3-0.1l0.2-0.1L31.4,8l0.2-0.1l0.3-0.1l0.3-0.1l0.2-0.1l0.3-0.1\n\tl0.3-0.1l0.2-0.1L31.6,3.4z M33.1,7.3L35,6.5l-1.5-3.8l-1.9,0.8L33.1,7.3z M44,0.3l-2,0.2l0.5,4.1l2-0.2L44,0.3z M50-0.1L50-0.1\n\th-0.3l-0.3,0h-0.3h-0.3l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0\n\tl0.5,4.1l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0h0.3l0.3,0h0.3h0.3H50l0,0V-0.1z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "BuirAho-zo",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "7619.06px",
+      "left": "26.8925px",
+      "width": "145.5px",
+      "height": "145.5px",
+      "zIndex": "63",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9777_SnapseedCopy.jpg",
+    "round": true,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "dT_KqdvFkj",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "7621.93px",
+      "left": "201px",
+      "width": "278px",
+      "height": "150px",
+      "zIndex": "64",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#e0e0e0\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "30px",
+      "padding": "0px",
+      "boxShadow": "rgba(0, 0, 0, 0.5) 0px 0px 10px 0px"
+    },
+    "opacity": 0.48,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "hYiOVkWJ-6",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "7642.11px",
+      "left": "220.35px",
+      "width": "130.9px",
+      "height": "auto",
+      "zIndex": "65",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Cô dâu",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "19px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "iPjImtIlr4",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "7678.5px",
+      "left": "205.55px",
+      "width": "156.7px",
+      "height": "auto",
+      "zIndex": "66",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Nguyễn Mai Anh",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "19px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "t0Ya66JrSt",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "7711.87px",
+      "left": "183px",
+      "width": "201.8px",
+      "height": "auto",
+      "zIndex": "67",
+      "transform": "rotate(0deg)"
+    },
+    "text": "MB Bank : 012345678",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "yWe4uNa8eC",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "7635.45px",
+      "left": "358.5px",
+      "width": "102.3px",
+      "height": "102.3px",
+      "zIndex": "68",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_13105_\" fill=\"#ffffff\" d=\"M85.8,100H14.2C6.4,100,0,93.6,0,85.8V14.2C0,6.4,6.4,0,14.2,0h71.7\n\tC93.6,0,100,6.4,100,14.2v71.7C100,93.6,93.6,100,85.8,100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "6RGJcFAx2z",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "7859.33px",
+      "left": "320.036px",
+      "width": "145.4px",
+      "height": "145.76px",
+      "zIndex": "64",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/IMG_9698.JPG",
+    "round": true,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "F3DYroHViD",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "7857.21px",
+      "left": "318.1px",
+      "width": "150px",
+      "height": "150px",
+      "zIndex": "63",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path fill=\"#dfbaba\" d=\"M50,4H48v-4.1H50V4z M70.8,4.4l-0.2-0.1l-0.3-0.1l-0.3-0.1L69.8,4l-0.3-0.1l-0.3-0.1L69,3.6l-0.3-0.1\n\tl-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1L67.2,3L67,2.9l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1\n\tL64.3,2L64,1.9l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1L62,1.4l-0.3-0.1l-0.3-0.1L61,1.1l-0.3-0.1L60.4,1l-0.3-0.1\n\tl-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3,0L58,0.6l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0\n\tl-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0L52,0l-0.3,0l-0.3,0H51h-0.3l-0.3,0H50V4h0.3h0.3h0.3l0.3,0h0.3\n\tl0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0\n\tl0.3,0l0.3,0.1l0.3,0l0.3,0.1L59,4.9L59.3,5L59.6,5l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1L61,5.3l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1\n\tl0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1L63.4,6l0.3,0.1L64,6.2l0.3,0.1l0.3,0.1l0.3,0.1L65,6.6l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1L66.4,7\n\tl0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.2,0.1l0.3,0.1l0.3,0.1L68.7,8L69,8.1l0.2,0.1L70.8,4.4z M69.1,8.2L71,9l1.7-3.8\n\tl-1.9-0.8L69.1,8.2z M81.7,11.2l-1.6-1.3l-2.6,3.2l1.6,1.3L81.7,11.2z M84.9,14.1L84.8,14l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2\n\tl-0.2-0.2l-0.2-0.2l-0.2-0.2L83,12.3l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.1l-2.6,3.2l0.2,0.1l0.2,0.2l0.2,0.2\n\tl0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2L82,17L84.9,14.1z M82,17l1.5,1.4l2.9-3\n\tl-1.5-1.4L82,17z M92.9,24.1l-1.1-1.7l-3.5,2.1l1.1,1.8L92.9,24.1z M99.8,44.2l0-0.3l0-0.3l0-0.3l0-0.3l0-0.3l-0.1-0.3l0-0.3l0-0.3\n\tl-0.1-0.3l-0.1-0.3l0-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L99,39.6l-0.1-0.3L98.9,39l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3\n\tl-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L98.1,36L98,35.7l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3\n\tl-0.1-0.3L97,32.8l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L96,30.2L95.9,30l-0.1-0.3l-0.1-0.3\n\tl-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L95,28l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L94,26.1l-0.1-0.3l-0.1-0.3\n\tl-0.1-0.3l-0.2-0.3l-0.1-0.3l-0.1-0.3L93,24.3l-0.1-0.2l-3.5,2.1l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2\n\tl0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.2l0.1,0.3l0.1,0.2l0.1,0.2l0.1,0.3l0.1,0.2l0.1,0.3l0.1,0.2\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.2l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0,0.3l0.1,0.3l0.1,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3L99.8,44.2z\n\t M95.7,44.7l0.2,2l4.1-0.5l-0.2-2.1L95.7,44.7z M99.6,57l0.3-2l-4.1-0.6l-0.3,2L99.6,57z M98.8,61.2l0.1-0.2l0.1-0.3l0.1-0.3\n\tl0.1-0.3l0.1-0.3l0.1-0.3l0.1-0.3l0-0.3l0.1-0.3l0.1-0.3l0-0.3l0-0.3l0.1-0.3l0-0.3l-4.1-0.6l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3\n\tl-0.1,0.3l-0.1,0.3l0,0.3l-0.1,0.3L95,59.5l-0.1,0.3l-0.1,0.3l0,0.2L98.8,61.2z M94.8,60.3l-0.5,2l4,0.9l0.5-2L94.8,60.3z\n\t M94.4,73.3l0.9-1.8l-3.6-1.9l-0.9,1.8L94.4,73.3z M80.7,89.6l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.3l0.2-0.2l0.2-0.2l0.2-0.3l0.2-0.2l0.1-0.3l0.2-0.3l0.2-0.2l0.2-0.3l0.1-0.3l0.1-0.3l0.2-0.3l0.1-0.3l0.1-0.3\n\tl0.1-0.3l0.1-0.3l0.1-0.3l0-0.1l-3.6-1.9l0,0l-0.1,0.2l-0.1,0.2l-0.1,0.2l-0.1,0.2L90,72.6l-0.1,0.2l-0.1,0.2l-0.1,0.2l-0.1,0.2\n\tl-0.1,0.2l-0.1,0.2L89,74.3l-0.1,0.2l-0.1,0.2L88.6,75l-0.1,0.2l-0.1,0.2l-0.2,0.2L88,75.9l-0.1,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2\n\tl-0.2,0.2L87,77.3l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L86,78.6l-0.2,0.2L85.7,79l-0.2,0.2l-0.2,0.2l-0.2,0.2L85,79.9\n\tl-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L84,80.9l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2\n\tl-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L80.9,84l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2\n\tl-0.2,0.2l-0.2,0.2l-0.2,0.2L78.6,86l-0.2,0.2l-0.2,0.2L80.7,89.6z M78.2,86.3l-1.6,1.3l2.5,3.2l1.6-1.3L78.2,86.3z M69.7,96.1\n\tl1.9-0.8l-1.6-3.8L68,92.3L69.7,96.1z M65.7,97.6l0.1,0l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1\n\tl0.3-0.1l0.3-0.1l0.3-0.1l0.3-0.1l0.1-0.1L68,92.3l-0.1,0l-0.2,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1L66.4,93l-0.3,0.1l-0.3,0.1\n\tl-0.3,0.1l-0.3,0.1L65,93.4l-0.3,0.1l-0.3,0.1l-0.1,0L65.7,97.6z M64.4,93.7l-2,0.6l1.3,3.9l2-0.6L64.4,93.7z M53.1,100l2.1-0.1\n\tl-0.3-4.1l-2.1,0.1L53.1,100z M50,100.1L50,100.1l0.3,0h0.3H51l0.3,0h0.3l0.3,0l0.3,0l0.3,0l0.3,0l0.1,0l-0.3-4.1h-0.1l-0.3,0\n\tl-0.3,0l-0.3,0l-0.3,0h-0.3l-0.3,0h-0.3h-0.3H50l0,0V100.1z M32.1,96.7l0.2,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1\n\tl0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1\n\tl0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0.1l0.3,0l0.3,0.1l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0\n\tl0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0h0.3l0.3,0h0.3h0.3l0.3,0V96h-0.3h-0.3\n\th-0.3l-0.3,0h-0.3l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0\n\tl-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3-0.1l-0.3,0l-0.3-0.1l-0.3,0l-0.3-0.1L40.8,95L40.5,95l-0.3-0.1l-0.3-0.1l-0.3-0.1\n\tl-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1L38,94.4l-0.3-0.1l-0.3-0.1l-0.3-0.1l-0.3-0.1L36.7,94l-0.3-0.1l-0.3-0.1l-0.3-0.1\n\tl-0.3-0.1l-0.3-0.1L35,93.4l-0.3-0.1l-0.3-0.1l-0.3-0.1L34,93.1L33.7,93l-0.2-0.1L32.1,96.7z M33.5,92.9l-1.9-0.7L30.1,96l1.9,0.7\n\tL33.5,92.9z M20.8,90.6l1.7,1.2l2.4-3.3l-1.7-1.2L20.8,90.6z M17.4,88L17.4,88l0.3,0.3l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2\n\tl0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.2l0.2,0.1l2.4-3.3L23,87.2L22.8,87l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2\n\tl-0.2-0.2L21.5,86l-0.2-0.2L21,85.6l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.2-0.2l-0.1-0.1L17.4,88z M20.1,84.9l-1.6-1.3l-2.7,3.1l1.6,1.3\n\tL20.1,84.9z M8.9,78.4l1.2,1.7l3.4-2.3l-1.2-1.7L8.9,78.4z M0.8,58.8L0.8,58.8l0.1,0.4l0.1,0.3l0.1,0.3L1,60.1l0.1,0.3l0.1,0.3\n\tL1.2,61l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L2,64l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L3,67.2l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L4,69.8L4.2,70\n\tl0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L5.1,72l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3l0.1,0.3L6,73.9l0.1,0.3l0.1,0.3\n\tl0.1,0.3l0.1,0.3l0.2,0.3l0.1,0.3l0.2,0.3L7.2,76l0.2,0.3l0.1,0.3l0.2,0.2L7.9,77L8,77.2l0.2,0.2l0.2,0.3L8.5,78l0.2,0.2l0.1,0.2\n\tl3.4-2.3l-0.1-0.2L12,75.7l-0.2-0.2l-0.1-0.2L11.5,75l-0.1-0.2l-0.1-0.2L11,74.3l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2\n\tl-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.2L9,70.7l-0.1-0.2l-0.1-0.2l-0.1-0.2l-0.1-0.3\n\tl-0.1-0.2l-0.1-0.2l-0.1-0.3L8,68.7l-0.1-0.3l-0.1-0.3l-0.1-0.2l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.2l-0.1-0.3l-0.1-0.3L7,66.1\n\tl-0.1-0.3l-0.1-0.3l-0.1-0.3L6.6,65l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L6,63.1l-0.1-0.3l-0.1-0.3l-0.1-0.3\n\tL5.7,62l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3l-0.1-0.3L5,59.3L5,59l0-0.3l-0.1-0.3l-0.1-0.3\n\tl0-0.1L0.8,58.8z M4.8,58.1l-0.3-2l-4,0.7l0.4,2L4.8,58.1z M0.2,46L0,48l4.1,0.3l0.1-2.1L0.2,46z M0.7,41.7L0.7,41.7l-0.1,0.3\n\tl-0.1,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.3l0,0.2l4.1,0.3l0-0.1l0-0.3l0-0.3l0-0.3l0-0.3l0-0.3\n\tl0-0.3l0-0.3l0-0.3l0-0.3l0-0.3l0-0.3l0.1-0.3l0-0.3v0L0.7,41.7z M4.7,42.4l0.3-2l-4-0.7l-0.3,2L4.7,42.4z M4.4,29.5l-0.8,1.9\n\tL7.3,33l0.8-1.9L4.4,29.5z M17,12.4l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L16,13.3l-0.2,0.2l-0.2,0.2L15.3,14l-0.2,0.2l-0.2,0.2\n\tl-0.2,0.2l-0.2,0.2L14.2,15L14,15.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L13,16.3l-0.2,0.2l-0.2,0.2L12.4,17l-0.2,0.2L12,17.5\n\tl-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L11,18.6l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2l-0.2,0.2L9.9,20l-0.2,0.2l-0.2,0.2l-0.2,0.2\n\tL9.2,21l-0.2,0.2l-0.2,0.2l-0.2,0.2L8.5,22l-0.2,0.2l-0.2,0.2L8,22.8L7.9,23l-0.2,0.3l-0.2,0.2l-0.1,0.3L7.2,24l-0.2,0.2l-0.2,0.3\n\tl-0.1,0.3l-0.2,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3L6,26.1l-0.1,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3L5.1,28l-0.1,0.3\n\tl-0.1,0.3l-0.1,0.3l-0.1,0.3l-0.1,0.3l0,0.1l3.8,1.7l0,0l0.1-0.3l0.1-0.2l0.1-0.2l0.1-0.3l0.1-0.2l0.1-0.2L9,29.3l0.1-0.2l0.1-0.2\n\tl0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2l0.1-0.2\n\tl0.1-0.2l0.2-0.2l0.1-0.2l0.2-0.2l0.2-0.2l0.1-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2l0.2-0.2\n\tl0.2-0.2l0.2-0.2L17,12.4z M19.8,15.4l1.5-1.4L18.6,11L17,12.4L19.8,15.4z M27.7,5.2l-1.8,0.9l1.8,3.7l1.8-0.9L27.7,5.2z M31.6,3.4\n\tl-0.2,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1L30.3,4L30,4.1l-0.3,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1l-0.3,0.1L28.1,5l-0.3,0.1\n\tl-0.1,0.1l1.8,3.7l0.1-0.1l0.3-0.1l0.2-0.1l0.2-0.1l0.2-0.1l0.3-0.1l0.2-0.1L31.4,8l0.2-0.1l0.3-0.1l0.3-0.1l0.2-0.1l0.3-0.1\n\tl0.3-0.1l0.2-0.1L31.6,3.4z M33.1,7.3L35,6.5l-1.5-3.8l-1.9,0.8L33.1,7.3z M44,0.3l-2,0.2l0.5,4.1l2-0.2L44,0.3z M50-0.1L50-0.1\n\th-0.3l-0.3,0h-0.3h-0.3l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0l-0.3,0\n\tl0.5,4.1l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0l0.3,0h0.3l0.3,0h0.3h0.3H50l0,0V-0.1z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "orOPfQQNM2",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "7862.37px",
+      "left": "21.6px",
+      "width": "278px",
+      "height": "150px",
+      "zIndex": "65",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_12991_\" fill=\"#e0e0e0\" d=\"M100,100H0V0h100V100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "30px",
+      "padding": "0px",
+      "boxShadow": "rgba(0, 0, 0, 0.5) 0px 0px 10px 0px"
+    },
+    "opacity": 0.48,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "cgHAfHvqvH",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "7882.9px",
+      "left": "153px",
+      "width": "130.9px",
+      "height": "auto",
+      "zIndex": "66",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Chú rể",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "19px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "vbVsmkFNC_",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "7916.19px",
+      "left": "131.3px",
+      "width": "178.2px",
+      "height": "auto",
+      "zIndex": "67",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Phạm Quốc Huy",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "19px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "D5MLJCGR1T",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "7950.5px",
+      "left": "118px",
+      "width": "201.8px",
+      "height": "auto",
+      "zIndex": "68",
+      "transform": "rotate(0deg)"
+    },
+    "text": "MB Bank : 012345678",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(0, 0, 0)",
+      "fontSize": "14px",
+      "fontWeight": "500",
+      "fontFamily": "Quicksand",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "zLOlfhyqjD",
+    "kind": "shape",
+    "style": {
+      "position": "absolute",
+      "top": "7882.9px",
+      "left": "33.9px",
+      "width": "102.3px",
+      "height": "102.3px",
+      "zIndex": "69",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "svg": "<svg preserveAspectRatio=\"none\" width=\"100%\" height=\"100%\" version=\"1.2\" baseProfile=\"tiny\" id=\"图层_1\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" x=\"0px\" y=\"0px\" viewBox=\"0 0 100 100\" xml:space=\"preserve\">\n<path id=\"XMLID_13105_\" fill=\"#ffffff\" d=\"M85.8,100H14.2C6.4,100,0,93.6,0,85.8V14.2C0,6.4,6.4,0,14.2,0h71.7\n\tC93.6,0,100,6.4,100,14.2v71.7C100,93.6,93.6,100,85.8,100z\"></path>\n</svg>",
+    "shapeStyle": {
+      "width": "100%",
+      "height": "100%",
+      "overflow": "hidden",
+      "border": "0px solid",
+      "borderRadius": "0px",
+      "padding": "0px",
+      "boxShadow": "none"
+    },
+    "opacity": 1.0,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "GfJ9YIErr3",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "8077.38px",
+      "left": "176.45px",
+      "width": "172.2px",
+      "height": "172.2px",
+      "zIndex": "72",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/694f2494535443aa96ab2f8cbf4d06bf.gif",
+    "round": false,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "pZ80uzN0qd",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "8210.4px",
+      "left": "43.85px",
+      "width": "404.9px",
+      "height": "auto",
+      "zIndex": "71",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Thank you",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "100px",
+      "fontWeight": "500",
+      "fontFamily": "\"The Hamstter\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "h3Pzqu3N04",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "189.274px",
+      "left": "219.7px",
+      "width": "53.3px",
+      "height": "52.031px",
+      "zIndex": "73",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/cinelove/1egmxjgt9lqs1ro04evek.png",
+    "round": false,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "TcR5JELvVK",
+    "kind": "photo",
+    "style": {
+      "position": "absolute",
+      "top": "7642.11px",
+      "left": "359.5px",
+      "width": "95.6px",
+      "height": "95.6px",
+      "zIndex": "78",
+      "transform": "rotate(0deg) scale(1, 1)"
+    },
+    "src": "/assets/bride-qr.png",
+    "round": false,
+    "motion": {
+      "effect": "fade-in",
+      "duration": 1.6,
+      "delay": 0.0
+    }
+  },
+  {
+    "id": "Q0QXN8NnYV",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "630.44px",
+      "left": "110.6px",
+      "width": "282.5px",
+      "height": "auto",
+      "zIndex": "80",
+      "transform": "rotate(0deg)"
+    },
+    "text": "Chạm để mở thiệp",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(139, 47, 48)",
+      "fontSize": "25px",
+      "fontWeight": "500",
+      "fontFamily": "Aquarelle",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "none",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-up",
+      "duration": 1.6,
+      "delay": 0.4
+    }
+  },
+  {
+    "id": "vaCj1ozsWu",
+    "kind": "text",
+    "style": {
+      "position": "absolute",
+      "top": "1989.55px",
+      "left": "305.95px",
+      "width": "180.5px",
+      "height": "auto",
+      "zIndex": "0",
+      "transform": "rotate(0deg)"
+    },
+    "text": "NĂM 2026",
+    "textStyle": {
+      "height": "auto",
+      "width": "100%",
+      "color": "rgb(59, 50, 50)",
+      "fontSize": "30px",
+      "fontWeight": "bold",
+      "fontFamily": "\"Belinda Avenue\"",
+      "textAlign": "center",
+      "lineHeight": "normal",
+      "letterSpacing": "0px",
+      "textTransform": "uppercase",
+      "textDecoration": "none",
+      "fontStyle": "normal",
+      "overflow": "hidden",
+      "wordBreak": "break-word"
+    },
+    "motion": {
+      "effect": "slide-left",
+      "duration": 1.3,
+      "delay": 0.0
+    }
+  }
+]
