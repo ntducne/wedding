@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import CineloveWishFooter from './CineloveWishFooter';
 import GiftSheet from './CineloveGiftSheet';
+import RoyalRSVPModal from './RoyalRSVPModal';
 import { COUPLE_CONFIG, EVENTS_CONFIG, MUSIC_CONFIG, RSVP_CONFIG, WEDDING_CONFIG } from '../config';
 import layout from './cineloveLayout.json';
 import photos from './cinelovePhotos.json';
@@ -8,7 +9,17 @@ import './CineloveFonts.css';
 import './CineloveV2.css';
 
 const CANVAS_WIDTH = 393;
-const CANVAS_HEIGHT = 6244;
+// The template has no venue text, so the layout below the map illustration is pushed down to make room for it.
+const ADDRESS_TOP = 2818;
+const ADDRESS_SHIFT = 92;
+// The RSVP card grew taller than the template's, so the album section is pushed down as well.
+const ALBUM_TOP = 3190;
+const RSVP_SHIFT = 64;
+const CANVAS_HEIGHT = 6244 + ADDRESS_SHIFT + RSVP_SHIFT;
+const LAYOUT = layout.map(node => {
+  const shift = (node.top >= 2830 ? ADDRESS_SHIFT : 0) + (node.top >= ALBUM_TOP ? RSVP_SHIFT : 0);
+  return shift ? { ...node, top: node.top + shift } : node;
+});
 const NBSP = ' ';
 const DIRECTION_NODES = new Set(['UyfejciK6J', 'LuYUjaINTD', 'vty6CgcLAi', '4Jcr-VWSLo']);
 const { groom, bride } = COUPLE_CONFIG;
@@ -31,6 +42,26 @@ const textOverrides = {
   'SnoQpUQTP-': () => WEDDING_CONFIG.lunarDate && `(${escapeHtml(WEDDING_CONFIG.lunarDate)})`,
 };
 
+// Template typefaces are swapped for Cormorant Garamond (display) and Lora (body); size scales offset the font metrics.
+const SERIF = "'Cormorant Garamond', 'Times New Roman', serif";
+const BODY = "Lora, Georgia, serif";
+const FONT_MAP = {
+  'Katty Diona': { family: SERIF, weight: 700, scale: 0.8 },
+  'Anisa Signature': { family: SERIF, weight: 600, style: 'italic', scale: 0.74 },
+  'The Hamstter': { family: SERIF, weight: 600, style: 'italic', scale: 0.74 },
+  Carlytte: { family: SERIF, weight: 500, style: 'italic', scale: 0.95 },
+  PlayfairDisplay: { family: SERIF, weight: 600, scale: 1 },
+  'Soul Note Display': { family: SERIF, weight: 600, scale: 1 },
+  Montserrat: { family: BODY, weight: 400, scale: 0.98 },
+  Quicksand: { family: BODY, weight: 500, scale: 0.98 },
+  Arial: { family: SERIF, weight: 700, scale: 1 },
+};
+function themeText(style) {
+  const font = FONT_MAP[String(style.fontFamily).replace(/["']/g, '')];
+  if (!font) return style;
+  return { ...style, fontFamily: font.family, fontWeight: font.weight, fontStyle: font.style || 'normal', fontVariantNumeric: 'lining-nums', whiteSpace: font.family === SERIF ? 'nowrap' : 'normal', overflow: 'visible', fontSize: `${(parseFloat(style.fontSize) * font.scale).toFixed(2)}px` };
+}
+
 function Countdown() {
   const [remaining, setRemaining] = useState([0, 0, 0, 0]);
   useEffect(() => {
@@ -46,53 +77,13 @@ function Countdown() {
 }
 
 function RsvpCard() {
-  const [name, setName] = useState('');
-  const [attending, setAttending] = useState('yes');
-  const [status, setStatus] = useState('idle');
-  const [error, setError] = useState('');
-  const submit = async event => {
-    event.preventDefault();
-    if (!name.trim()) { setError('Vui lòng nhập họ và tên.'); return; }
-    setStatus('sending');
-    setError('');
-    try {
-      const response = await fetch(RSVP_CONFIG.apiUrl, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim(), phone: '', attending, side: 'both', guests: '1', message: '' }),
-      });
-      if (!response.ok) {
-        const data = await response.json().catch(() => null);
-        throw new Error(data?.message || `Máy chủ phản hồi mã lỗi HTTP ${response.status}. Vui lòng thử lại!`);
-      }
-      setStatus('done');
-    } catch (failure) {
-      setError(failure.message || 'Không thể kết nối đến máy chủ. Vui lòng thử lại!');
-      setStatus('idle');
-    }
-  };
-  if (status === 'done') {
-    return <div className="cl2-rsvp cl2-rsvp-done" role="status">
-      <h3>Cảm ơn bạn!</h3>
-      <div>{attending === 'yes' ? 'Chúng mình rất mong được đón bạn trong ngày vui.' : 'Rất tiếc bạn không thể đến. Cảm ơn bạn đã báo cho chúng mình.'}</div>
-      <button type="button" onClick={() => { setStatus('idle'); setName(''); setAttending('yes'); }}>Gửi lại</button>
-    </div>;
-  }
+  const [open, setOpen] = useState(false);
   return <div className="cl2-rsvp">
     <h3>Xác nhận tham dự</h3>
-    <form onSubmit={submit} noValidate>
-      <div>
-        <label htmlFor="cl2-rsvp-name">Họ và tên</label>
-        <input id="cl2-rsvp-name" type="text" name="rsvp-name" placeholder="Nhập tên của bạn" value={name} onChange={event => setName(event.target.value)} autoComplete="name" />
-      </div>
-      <fieldset>
-        <legend>Bạn sẽ tham dự chứ?</legend>
-        <label><input type="radio" name="rsvp-attendance" value="yes" checked={attending === 'yes'} onChange={() => setAttending('yes')} /><span>Có, tôi sẽ tham dự</span></label>
-        <label><input type="radio" name="rsvp-attendance" value="no" checked={attending === 'no'} onChange={() => setAttending('no')} /><span>Tôi bận, rất tiếc không thể tham dự</span></label>
-      </fieldset>
-      {error && <p className="cl2-rsvp-error" role="alert">{error}</p>}
-      <button type="submit" disabled={status === 'sending'}>{status === 'sending' ? 'Đang gửi...' : 'Gửi xác nhận'}</button>
-    </form>
+    <p>{RSVP_CONFIG.note}</p>
+    <p>Chúng mình rất mong được đón bạn, vì sự hiện diện của bạn là niềm vui lớn nhất của chúng mình.</p>
+    <button type="button" onClick={() => setOpen(true)}>Xác nhận tham dự</button>
+    <RoyalRSVPModal isOpen={open} onClose={() => setOpen(false)} />
   </div>;
 }
 
@@ -102,7 +93,7 @@ function CanvasNode({ node, onGift }) {
   if (kind === 'text') {
     const html = id in textOverrides ? textOverrides[id]() : node.html;
     if (!html) return null;
-    content = <div className="cl2-text" style={node.style} dangerouslySetInnerHTML={{ __html: html }} />;
+    content = <div className="cl2-text" style={themeText(node.style)} dangerouslySetInnerHTML={{ __html: html }} />;
   } else if (kind === 'photo') {
     const portrait = id === '0GtG_Ca-Pj' ? groom : id === '-y9Dccetwj' ? bride : null;
     content = <img className="cl2-photo" {...photos[id]} alt={portrait ? `${portrait.fullName}` : `Ảnh cưới của ${groom.shortName} và ${bride.shortName}`} decoding="async" loading={node.top > 1500 ? 'lazy' : 'eager'} />;
@@ -124,11 +115,23 @@ function CanvasNode({ node, onGift }) {
   const boxStyle = {};
   if (node.shadow) boxStyle.boxShadow = node.shadow;
   if (node.animation) boxStyle.animation = `${node.animation[0]} ${node.animation[1]} ${node.animation[3]} ${node.animation[2]}`;
+  if (isLink && kind === 'shape') Object.assign(boxStyle, { borderRadius: 8, overflow: 'hidden' });
   if (node.mask) { boxStyle.WebkitMaskImage = boxStyle.maskImage = `url(${node.mask})`; }
   return <Tag {...linkProps} className={`cl2-node${isLink ? ' is-link' : ''}`} data-design-id={id} data-effect={motion.effect !== 'none' ? motion.effect : undefined}
     style={{ top: node.top, left: node.left, width: node.width, height: node.height, zIndex: node.z, '--cl2-duration': `${motion.duration}s`, '--cl2-delay': `${motion.delay}s` }}>
     <div className={`cl2-box${node.mask ? ' cl2-masked' : ''}`} style={boxStyle}>{content}</div>
   </Tag>;
+}
+
+function AddressBlock() {
+  const { locationName, address } = EVENTS_CONFIG.reception;
+  return <div className="cl2-node" data-effect="fade-in" style={{ top: ADDRESS_TOP, left: 24, width: 345, zIndex: 8, '--cl2-duration': '1.6s', '--cl2-delay': '0s' }}>
+    <div className="cl2-address">
+      <div className="cl2-address-label">Địa điểm tổ chức tiệc cưới</div>
+      <div className="cl2-address-name">{locationName}</div>
+      <div className="cl2-address-line">{address}</div>
+    </div>
+  </div>;
 }
 
 function Opening({ onOpen, onDone, reducedMotion }) {
@@ -152,7 +155,7 @@ function Opening({ onOpen, onDone, reducedMotion }) {
           <div className="cl2-front cl2-flap" />
           <div className="cl2-front cl2-pocket" />
           <div className="cl2-wax-seal" />
-          <div className="cl2-letter"><img {...photos.letter} sizes="212px" alt="" /></div>
+          <div className="cl2-letter"><img {...photos.letter} alt="" /></div>
           <div className="cl2-hearts"><div className="cl2-heart a1" /><div className="cl2-heart a2" /><div className="cl2-heart a3" /></div>
         </div>
       </button>
@@ -208,7 +211,8 @@ export default function CineloveV2() {
     {stage !== 'ready' && <Opening reducedMotion={reducedMotion} onOpen={music.start} onDone={() => setStage('ready')} />}
     <div className="cl2-column" ref={column} style={{ height: CANVAS_HEIGHT * scale }}>
       <div className="cl2-canvas" style={{ height: CANVAS_HEIGHT, transform: `scale(${scale})` }}>
-        {layout.map(node => <CanvasNode key={node.id} node={node} onGift={() => setGiftOpen(true)} />)}
+        {LAYOUT.map(node => <CanvasNode key={node.id} node={node} onGift={() => setGiftOpen(true)} />)}
+        <AddressBlock />
       </div>
     </div>
     {stage === 'ready' && <div className="cl2-ui">

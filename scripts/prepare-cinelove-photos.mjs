@@ -10,48 +10,50 @@ const OUTPUT = resolve(ROOT, 'public/assets/cl2/photos');
 const layout = JSON.parse(readFileSync(resolve(ROOT, 'src/components/cineloveLayout.json'), 'utf8'));
 mkdirSync(OUTPUT, { recursive: true });
 
-// frame id -> [source file, horizontal focal point, vertical focal point]
+// frame id -> [source file, horizontal focal point, vertical focal point, optional zoom (default 1)]
 const assignments = {
-  C9Z1NCcZHb: ['HTH_5156.jpg', .5, .3],
-  '0GtG_Ca-Pj': ['HTH_5351.jpg', .5, .3],
-  '-y9Dccetwj': ['HTH_5184.jpg', .5, .3],
-  gPzk6g5_na: ['HTH_5304.jpg', .5, .35],
-  YoBblXFKFh: ['HTH_5942.jpg', .5, .55],
-  Nip_rQrgsl: ['HTH_5656.jpg', .5, .5],
-  A1kTdodiRX: ['HTH_6018.jpg', .5, .35],
-  'w3jxxG-QI0': ['HTH_5515.jpg', .5, .55],
-  SnRHDUuIyj: ['HTH_6170.jpg', .5, .6],
-  g7vV8j9gdg: ['HTH_6263.jpg', .5, .55],
-  '4RO1R8leeC': ['HTH_6012.jpg', .5, .4],
-  '0-dft8so2q': ['HTH_5274.jpg', .5, .4],
-  Uc46wZLxI0: ['HTH_6109.jpg', .5, .45],
-  '8k4LP8WAjH': ['HTH_5685.jpg', .5, .55],
-  'L4of-QfW1b': ['HTH_6158.jpg', .5, .6],
-  mLVMZt39K7: ['HTH_5869.jpg', .5, .5],
-  h3n_dVG5L2: ['HTH_6217.jpg', .5, .5],
-  u0xrDQn9ED: ['HTH_5979.jpg', .5, .5],
-  g505d5Or92: ['HTH_5401.jpg', .5, .4],
-  Rz9Mu2Uvwp: ['HTH_5859.jpg', .5, .6],
-  '8QngzwaXJU': ['MD_03430_1.jpg', .5, .45],
-  '7MJoVOnL5h': ['MD_03458_1.jpg', .5, .45],
-  zNGYANeLo8: ['HTH_5238.jpg', .5, .4],
-  PmCq1w5oI7: ['HTH_5131.jpg', .5, .4],
-  'iEhgfsy-EC': ['HTH_6234.jpg', .5, .6],
-  baQNo2RW9s: ['HTH_5408.jpg', .5, .4],
-  LuIHRNMnP2: ['HTH_5901.jpg', .5, .45],
-  letter: ['HTH_5304.jpg', .5, .25],
+  C9Z1NCcZHb: ['images/IMG_3883.JPEG', .5, .3],
+  '0GtG_Ca-Pj': ['photos/HTH_5351.jpg', .5, .3],
+  '-y9Dccetwj': ['photos/HTH_5184.jpg', .5, .3],
+  gPzk6g5_na: ['images/IMG_3869.JPEG', .5, .35],
+  YoBblXFKFh: ['images/IMG_3868.JPEG', .5, .5],
+  Nip_rQrgsl: ['images/IMG_3867.JPEG', .5, .45],
+  A1kTdodiRX: ['images/IMG_3859.JPEG', .5, .35],
+  'w3jxxG-QI0': ['images/IMG_3881.JPEG', .5, .5],
+  SnRHDUuIyj: ['images/IMG_3861.JPEG', .5, .6],
+  g7vV8j9gdg: ['images/IMG_3713.JPG', .5, .5],
+  '4RO1R8leeC': ['images/IMG_3884.JPEG', .5, .4],
+  '0-dft8so2q': ['images/IMG_3858.JPEG', .5, .4],
+  Uc46wZLxI0: ['images/IMG_3885.JPEG', .5, .45],
+  '8k4LP8WAjH': ['images/IMG_3865.JPEG', .5, .55],
+  'L4of-QfW1b': ['images/IMG_3129.JPG', .5, .5],
+  mLVMZt39K7: ['images/IMG_3134.JPG', .5, .5],
+  h3n_dVG5L2: ['images/IMG_3885.JPEG', .5, .65],
+  u0xrDQn9ED: ['images/IMG_3889.JPEG', .5, .5],
+  g505d5Or92: ['images/IMG_3863.JPEG', .5, .35],
+  Rz9Mu2Uvwp: ['images/IMG_3710.JPG', .5, .55],
+  '8QngzwaXJU': ['images/IMG_3711.JPG', .5, .5],
+  '7MJoVOnL5h': ['images/IMG_3714.JPG', .5, .5],
+  zNGYANeLo8: ['images/IMG_3135.JPG', .5, .5],
+  PmCq1w5oI7: ['images/IMG_3866.JPEG', .5, .55],
+  'iEhgfsy-EC': ['images/IMG_3871.JPEG', .45, .55],
+  baQNo2RW9s: ['images/IMG_3882.JPEG', .5, .5],
+  LuIHRNMnP2: ['images/IMG_3105.JPG', .5, .5],
+  letter: ['images/IMG_3863.JPEG', .5, .5],
 };
 
 const manifest = {};
 // The opening envelope letter is not part of the canvas layout.
-const frames = [...layout.filter(item => item.kind === 'photo'), { id: 'letter', width: 212.22, height: 141.48 }];
+const frames = [...layout.filter(item => item.kind === 'photo'), { id: 'letter', width: 212.22, height: 318.33 }];
 for (const node of frames) {
-  const [file, focalX, focalY] = assignments[node.id];
-  const { data, info } = await sharp(resolve(ROOT, 'public/assets/photos', file)).rotate().toBuffer({ resolveWithObject: true });
+  const [file, focalX, focalY, zoom = 1] = assignments[node.id];
+  const { data, info } = await sharp(resolve(ROOT, 'public/assets', file)).rotate().toBuffer({ resolveWithObject: true });
   const aspect = node.width / node.height;
   let cropWidth = info.width;
   let cropHeight = Math.round(cropWidth / aspect);
   if (cropHeight > info.height) { cropHeight = info.height; cropWidth = Math.round(cropHeight * aspect); }
+  cropWidth = Math.round(cropWidth / zoom);
+  cropHeight = Math.round(cropHeight / zoom);
   const left = Math.min(info.width - cropWidth, Math.max(0, Math.round(info.width * focalX - cropWidth / 2)));
   const top = Math.min(info.height - cropHeight, Math.max(0, Math.round(info.height * focalY - cropHeight / 2)));
   const crop = await sharp(data).extract({ left, top, width: cropWidth, height: cropHeight }).toBuffer();
@@ -59,7 +61,7 @@ for (const node of frames) {
   for (const scale of [1, 2, 3]) {
     const width = Math.round(node.width * scale);
     if (width > cropWidth && scale > 1) break;
-    const output = await sharp(crop).resize(width, Math.round(width / aspect), { kernel: 'lanczos3' }).webp({ quality: 80 }).toBuffer();
+    const output = await sharp(crop).resize(width, Math.round(width / aspect), { kernel: 'lanczos3' }).webp({ quality: 86 }).toBuffer();
     const name = `${node.id}-${scale}x.webp`;
     writeFileSync(resolve(OUTPUT, name), output);
     variants.push({ name, width, version: createHash('sha1').update(output).digest('hex').slice(0, 8) });
@@ -68,7 +70,8 @@ for (const node of frames) {
   manifest[node.id] = {
     src: url(variants[0]),
     srcSet: variants.map(variant => `${url(variant)} ${variant.width}w`).join(', '),
-    sizes: `(max-width: 500px) ${(node.width / 393 * 100).toFixed(3)}vw, ${Math.round(node.width)}px`,
+    // The canvas is scaled to the page column (see .cl2-column), so size the frame from that width.
+    sizes: `calc(${(node.width / 393).toFixed(4)} * min(100vw, max(393px, 55vh)))`,
   };
 }
 writeFileSync(resolve(ROOT, 'src/components/cinelovePhotos.json'), `${JSON.stringify(manifest, null, 2)}\n`);
