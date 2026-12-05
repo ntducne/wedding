@@ -12,34 +12,34 @@ mkdirSync(OUTPUT, { recursive: true });
 
 // frame id -> [source file, horizontal focal point, vertical focal point]
 const assignments = {
-  C9Z1NCcZHb: ['IMG_9698.JPG', .5, .3],
-  '0GtG_Ca-Pj': ['groom.jpg', .5, .3],
-  '-y9Dccetwj': ['bride.jpg', .5, .3],
-  gPzk6g5_na: ['IMG_9703.JPG', .5, .3],
-  YoBblXFKFh: ['IMG_9535.JPG', .5, .4],
-  Nip_rQrgsl: ['IMG_9726.JPG', .5, .45],
-  A1kTdodiRX: ['IMG_9759.JPG', .5, .4],
-  'w3jxxG-QI0': ['IMG_9580.JPG', .5, .55],
-  SnRHDUuIyj: ['IMG_9785.JPG', .5, .35],
-  g7vV8j9gdg: ['IMG_9786.JPG', .5, .5],
-  '4RO1R8leeC': ['IMG_9773.JPG', .5, .4],
-  '0-dft8so2q': ['IMG_9704.JPG', .5, .35],
-  Uc46wZLxI0: ['IMG_9779.JPG', .5, .35],
-  '8k4LP8WAjH': ['IMG_9475.JPG', .5, .6],
-  'L4of-QfW1b': ['IMG_9758.JPG', .5, .4],
-  mLVMZt39K7: ['IMG_9761.JPG', .55, .5],
-  h3n_dVG5L2: ['IMG_9777_SnapseedCopy.jpg', .5, .4],
-  u0xrDQn9ED: ['gallery-1.jpg', .55, .5],
-  g505d5Or92: ['IMG_9779.JPG', .5, .6],
-  Rz9Mu2Uvwp: ['IMG_9535.JPG', .5, .6],
-  '8QngzwaXJU': ['IMG_9475.JPG', .5, .35],
-  '7MJoVOnL5h': ['IMG_9773.JPG', .5, .55],
-  zNGYANeLo8: ['IMG_9759.JPG', .5, .6],
-  PmCq1w5oI7: ['IMG_9785.JPG', .5, .6],
-  'iEhgfsy-EC': ['IMG_9786.JPG', .5, .3],
-  baQNo2RW9s: ['IMG_9580.JPG', .5, .3],
-  LuIHRNMnP2: ['IMG_9726.JPG', .5, .4],
-  letter: ['IMG_9703.JPG', .5, .3],
+  C9Z1NCcZHb: ['HTH_5156.jpg', .5, .3],
+  '0GtG_Ca-Pj': ['HTH_5351.jpg', .5, .3],
+  '-y9Dccetwj': ['HTH_5184.jpg', .5, .3],
+  gPzk6g5_na: ['HTH_5304.jpg', .5, .35],
+  YoBblXFKFh: ['HTH_5942.jpg', .5, .55],
+  Nip_rQrgsl: ['HTH_5656.jpg', .5, .5],
+  A1kTdodiRX: ['HTH_6018.jpg', .5, .35],
+  'w3jxxG-QI0': ['HTH_5515.jpg', .5, .55],
+  SnRHDUuIyj: ['HTH_6170.jpg', .5, .6],
+  g7vV8j9gdg: ['HTH_6263.jpg', .5, .55],
+  '4RO1R8leeC': ['HTH_6012.jpg', .5, .4],
+  '0-dft8so2q': ['HTH_5274.jpg', .5, .4],
+  Uc46wZLxI0: ['HTH_6109.jpg', .5, .45],
+  '8k4LP8WAjH': ['HTH_5685.jpg', .5, .55],
+  'L4of-QfW1b': ['HTH_6158.jpg', .5, .6],
+  mLVMZt39K7: ['HTH_5869.jpg', .5, .5],
+  h3n_dVG5L2: ['HTH_6217.jpg', .5, .5],
+  u0xrDQn9ED: ['HTH_5979.jpg', .5, .5],
+  g505d5Or92: ['HTH_5401.jpg', .5, .4],
+  Rz9Mu2Uvwp: ['HTH_5859.jpg', .5, .6],
+  '8QngzwaXJU': ['MD_03430_1.jpg', .5, .45],
+  '7MJoVOnL5h': ['MD_03458_1.jpg', .5, .45],
+  zNGYANeLo8: ['HTH_5238.jpg', .5, .4],
+  PmCq1w5oI7: ['HTH_5131.jpg', .5, .4],
+  'iEhgfsy-EC': ['HTH_6234.jpg', .5, .6],
+  baQNo2RW9s: ['HTH_5408.jpg', .5, .4],
+  LuIHRNMnP2: ['HTH_5901.jpg', .5, .45],
+  letter: ['HTH_5304.jpg', .5, .25],
 };
 
 const manifest = {};
@@ -47,7 +47,7 @@ const manifest = {};
 const frames = [...layout.filter(item => item.kind === 'photo'), { id: 'letter', width: 212.22, height: 141.48 }];
 for (const node of frames) {
   const [file, focalX, focalY] = assignments[node.id];
-  const { data, info } = await sharp(resolve(ROOT, 'public/assets', file)).rotate().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(resolve(ROOT, 'public/assets/photos', file)).rotate().toBuffer({ resolveWithObject: true });
   const aspect = node.width / node.height;
   let cropWidth = info.width;
   let cropHeight = Math.round(cropWidth / aspect);
