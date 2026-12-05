@@ -70,3 +70,35 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: 'Katty Diona';
+  src: url('/fonts/cinelove/katty-diona-katty-diona.woff2') format('woff2'),
+       url('/fonts/cinelove/katty-diona-katty-diona.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anisa Signature';
+  src: url('/fonts/cinelove/anisa-signature-anisa-signature.woff2') format('woff2'),
+       url('/fonts/cinelove/anisa-signature-anisa-signature.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Soul Note Display';
+  src: url('/fonts/cinelove/soul-note-display-soul-note-display.woff2') format('woff2'),
+       url('/fonts/cinelove/soul-note-display-soul-note-display.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Montserrat';
+  src: url('/fonts/cinelove/montserrat-montserrat.woff2') format('woff2'),
+       url('/fonts/cinelove/montserrat-montserrat.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
