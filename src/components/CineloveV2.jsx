@@ -15,9 +15,12 @@ const ADDRESS_SHIFT = 92;
 // The RSVP card grew taller than the template's, so the album section is pushed down as well.
 const ALBUM_TOP = 3190;
 const RSVP_SHIFT = 64;
-const CANVAS_HEIGHT = 6244 + ADDRESS_SHIFT + RSVP_SHIFT;
+// Gap between the countdown and the RSVP card, matching the space above the countdown.
+const RSVP_GAP_FROM = 2900;
+const RSVP_GAP = 30;
+const CANVAS_HEIGHT = 4302 + ADDRESS_SHIFT + RSVP_SHIFT + RSVP_GAP;
 const LAYOUT = layout.map(node => {
-  const shift = (node.top >= 2830 ? ADDRESS_SHIFT : 0) + (node.top >= ALBUM_TOP ? RSVP_SHIFT : 0);
+  const shift = (node.top >= 2830 ? ADDRESS_SHIFT : 0) + (node.top >= ALBUM_TOP ? RSVP_SHIFT : 0) + (node.top >= RSVP_GAP_FROM ? RSVP_GAP : 0);
   return shift ? { ...node, top: node.top + shift } : node;
 });
 const NBSP = ' ';

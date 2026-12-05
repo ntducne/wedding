@@ -12,7 +12,7 @@ mkdirSync(OUTPUT, { recursive: true });
 
 // frame id -> [source file, horizontal focal point, vertical focal point, optional zoom (default 1)]
 const assignments = {
-  C9Z1NCcZHb: ['images/IMG_3883.JPEG', .5, .3],
+  C9Z1NCcZHb: ['photos/HTH_6217.jpg', .5, .5],
   '0GtG_Ca-Pj': ['photos/HTH_5351.jpg', .5, .3],
   '-y9Dccetwj': ['photos/HTH_5184.jpg', .5, .3],
   gPzk6g5_na: ['images/IMG_3869.JPEG', .5, .35],
@@ -22,22 +22,6 @@ const assignments = {
   'w3jxxG-QI0': ['images/IMG_3881.JPEG', .5, .5],
   SnRHDUuIyj: ['images/IMG_3861.JPEG', .5, .6],
   g7vV8j9gdg: ['images/IMG_3713.JPG', .5, .5],
-  '4RO1R8leeC': ['images/IMG_3884.JPEG', .5, .4],
-  '0-dft8so2q': ['images/IMG_3858.JPEG', .5, .4],
-  Uc46wZLxI0: ['images/IMG_3885.JPEG', .5, .45],
-  '8k4LP8WAjH': ['images/IMG_3865.JPEG', .5, .55],
-  'L4of-QfW1b': ['images/IMG_3129.JPG', .5, .5],
-  mLVMZt39K7: ['images/IMG_3134.JPG', .5, .5],
-  h3n_dVG5L2: ['images/IMG_3885.JPEG', .5, .65],
-  u0xrDQn9ED: ['images/IMG_3889.JPEG', .5, .5],
-  g505d5Or92: ['images/IMG_3863.JPEG', .5, .35],
-  Rz9Mu2Uvwp: ['images/IMG_3710.JPG', .5, .55],
-  '8QngzwaXJU': ['images/IMG_3711.JPG', .5, .5],
-  '7MJoVOnL5h': ['images/IMG_3714.JPG', .5, .5],
-  zNGYANeLo8: ['images/IMG_3135.JPG', .5, .5],
-  PmCq1w5oI7: ['images/IMG_3866.JPEG', .5, .55],
-  'iEhgfsy-EC': ['images/IMG_3871.JPEG', .45, .55],
-  baQNo2RW9s: ['images/IMG_3882.JPEG', .5, .5],
   LuIHRNMnP2: ['images/IMG_3105.JPG', .5, .5],
   letter: ['images/IMG_3863.JPEG', .5, .5],
 };

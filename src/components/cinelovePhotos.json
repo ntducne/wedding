@@ -1,7 +1,7 @@
 {
   "C9Z1NCcZHb": {
-    "src": "/assets/cl2/photos/C9Z1NCcZHb-1x.webp?v=d7e5f5b3",
-    "srcSet": "/assets/cl2/photos/C9Z1NCcZHb-1x.webp?v=d7e5f5b3 393w, /assets/cl2/photos/C9Z1NCcZHb-2x.webp?v=c75383cb 786w, /assets/cl2/photos/C9Z1NCcZHb-3x.webp?v=aa9e8090 1179w",
+    "src": "/assets/cl2/photos/C9Z1NCcZHb-1x.webp?v=b16a9ffa",
+    "srcSet": "/assets/cl2/photos/C9Z1NCcZHb-1x.webp?v=b16a9ffa 393w, /assets/cl2/photos/C9Z1NCcZHb-2x.webp?v=8fa99818 786w, /assets/cl2/photos/C9Z1NCcZHb-3x.webp?v=249d2cfe 1179w",
     "sizes": "calc(1.0000 * min(100vw, max(393px, 55vh)))"
   },
   "0GtG_Ca-Pj": {
@@ -44,46 +44,6 @@
     "srcSet": "/assets/cl2/photos/SnRHDUuIyj-1x.webp?v=548cedf4 116w, /assets/cl2/photos/SnRHDUuIyj-2x.webp?v=01565b3d 233w, /assets/cl2/photos/SnRHDUuIyj-3x.webp?v=100e16dc 349w",
     "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
   },
-  "4RO1R8leeC": {
-    "src": "/assets/cl2/photos/4RO1R8leeC-1x.webp?v=cc99bb75",
-    "srcSet": "/assets/cl2/photos/4RO1R8leeC-1x.webp?v=cc99bb75 365w, /assets/cl2/photos/4RO1R8leeC-2x.webp?v=ea61e014 731w, /assets/cl2/photos/4RO1R8leeC-3x.webp?v=2d13631a 1096w",
-    "sizes": "calc(0.9300 * min(100vw, max(393px, 55vh)))"
-  },
-  "0-dft8so2q": {
-    "src": "/assets/cl2/photos/0-dft8so2q-1x.webp?v=22b30d0f",
-    "srcSet": "/assets/cl2/photos/0-dft8so2q-1x.webp?v=22b30d0f 175w, /assets/cl2/photos/0-dft8so2q-2x.webp?v=fb3be087 350w, /assets/cl2/photos/0-dft8so2q-3x.webp?v=f82d48e3 524w",
-    "sizes": "calc(0.4448 * min(100vw, max(393px, 55vh)))"
-  },
-  "Uc46wZLxI0": {
-    "src": "/assets/cl2/photos/Uc46wZLxI0-1x.webp?v=c3ceb119",
-    "srcSet": "/assets/cl2/photos/Uc46wZLxI0-1x.webp?v=c3ceb119 175w, /assets/cl2/photos/Uc46wZLxI0-2x.webp?v=a2c65dee 350w, /assets/cl2/photos/Uc46wZLxI0-3x.webp?v=d5b8fbb1 524w",
-    "sizes": "calc(0.4448 * min(100vw, max(393px, 55vh)))"
-  },
-  "8k4LP8WAjH": {
-    "src": "/assets/cl2/photos/8k4LP8WAjH-1x.webp?v=57e98212",
-    "srcSet": "/assets/cl2/photos/8k4LP8WAjH-1x.webp?v=57e98212 116w, /assets/cl2/photos/8k4LP8WAjH-2x.webp?v=919d4107 233w, /assets/cl2/photos/8k4LP8WAjH-3x.webp?v=2ddb3cea 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "mLVMZt39K7": {
-    "src": "/assets/cl2/photos/mLVMZt39K7-1x.webp?v=715164c7",
-    "srcSet": "/assets/cl2/photos/mLVMZt39K7-1x.webp?v=715164c7 116w, /assets/cl2/photos/mLVMZt39K7-2x.webp?v=2cf160f9 233w, /assets/cl2/photos/mLVMZt39K7-3x.webp?v=d17fb02c 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "L4of-QfW1b": {
-    "src": "/assets/cl2/photos/L4of-QfW1b-1x.webp?v=5ebbc4ab",
-    "srcSet": "/assets/cl2/photos/L4of-QfW1b-1x.webp?v=5ebbc4ab 116w, /assets/cl2/photos/L4of-QfW1b-2x.webp?v=a25aaa50 233w, /assets/cl2/photos/L4of-QfW1b-3x.webp?v=ebcaccab 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "h3n_dVG5L2": {
-    "src": "/assets/cl2/photos/h3n_dVG5L2-1x.webp?v=c3ceb119",
-    "srcSet": "/assets/cl2/photos/h3n_dVG5L2-1x.webp?v=c3ceb119 175w, /assets/cl2/photos/h3n_dVG5L2-2x.webp?v=a2c65dee 350w, /assets/cl2/photos/h3n_dVG5L2-3x.webp?v=d5b8fbb1 524w",
-    "sizes": "calc(0.4448 * min(100vw, max(393px, 55vh)))"
-  },
-  "u0xrDQn9ED": {
-    "src": "/assets/cl2/photos/u0xrDQn9ED-1x.webp?v=d72d8b53",
-    "srcSet": "/assets/cl2/photos/u0xrDQn9ED-1x.webp?v=d72d8b53 175w, /assets/cl2/photos/u0xrDQn9ED-2x.webp?v=f51a65bd 350w, /assets/cl2/photos/u0xrDQn9ED-3x.webp?v=e7ed41ee 524w",
-    "sizes": "calc(0.4448 * min(100vw, max(393px, 55vh)))"
-  },
   "A1kTdodiRX": {
     "src": "/assets/cl2/photos/A1kTdodiRX-1x.webp?v=ae5dc9fa",
     "srcSet": "/assets/cl2/photos/A1kTdodiRX-1x.webp?v=ae5dc9fa 175w, /assets/cl2/photos/A1kTdodiRX-2x.webp?v=5af01c88 350w, /assets/cl2/photos/A1kTdodiRX-3x.webp?v=51a02888 524w",
@@ -92,46 +52,6 @@
   "g7vV8j9gdg": {
     "src": "/assets/cl2/photos/g7vV8j9gdg-1x.webp?v=656dd1a6",
     "srcSet": "/assets/cl2/photos/g7vV8j9gdg-1x.webp?v=656dd1a6 116w, /assets/cl2/photos/g7vV8j9gdg-2x.webp?v=7ba7263f 233w, /assets/cl2/photos/g7vV8j9gdg-3x.webp?v=9b4fc44d 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "g505d5Or92": {
-    "src": "/assets/cl2/photos/g505d5Or92-1x.webp?v=d6fb3332",
-    "srcSet": "/assets/cl2/photos/g505d5Or92-1x.webp?v=d6fb3332 116w, /assets/cl2/photos/g505d5Or92-2x.webp?v=6162fa12 233w, /assets/cl2/photos/g505d5Or92-3x.webp?v=b8bb6b49 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "8QngzwaXJU": {
-    "src": "/assets/cl2/photos/8QngzwaXJU-1x.webp?v=83d9e14a",
-    "srcSet": "/assets/cl2/photos/8QngzwaXJU-1x.webp?v=83d9e14a 116w, /assets/cl2/photos/8QngzwaXJU-2x.webp?v=0abdebb3 233w, /assets/cl2/photos/8QngzwaXJU-3x.webp?v=a0e49f7f 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "Rz9Mu2Uvwp": {
-    "src": "/assets/cl2/photos/Rz9Mu2Uvwp-1x.webp?v=76e43c33",
-    "srcSet": "/assets/cl2/photos/Rz9Mu2Uvwp-1x.webp?v=76e43c33 116w, /assets/cl2/photos/Rz9Mu2Uvwp-2x.webp?v=7ae0bb8e 233w, /assets/cl2/photos/Rz9Mu2Uvwp-3x.webp?v=6fc5882d 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "7MJoVOnL5h": {
-    "src": "/assets/cl2/photos/7MJoVOnL5h-1x.webp?v=64f157b6",
-    "srcSet": "/assets/cl2/photos/7MJoVOnL5h-1x.webp?v=64f157b6 175w, /assets/cl2/photos/7MJoVOnL5h-2x.webp?v=58c35031 350w, /assets/cl2/photos/7MJoVOnL5h-3x.webp?v=24629284 524w",
-    "sizes": "calc(0.4448 * min(100vw, max(393px, 55vh)))"
-  },
-  "zNGYANeLo8": {
-    "src": "/assets/cl2/photos/zNGYANeLo8-1x.webp?v=e1009dbb",
-    "srcSet": "/assets/cl2/photos/zNGYANeLo8-1x.webp?v=e1009dbb 175w, /assets/cl2/photos/zNGYANeLo8-2x.webp?v=9eda342c 350w, /assets/cl2/photos/zNGYANeLo8-3x.webp?v=3e54a7fc 524w",
-    "sizes": "calc(0.4448 * min(100vw, max(393px, 55vh)))"
-  },
-  "PmCq1w5oI7": {
-    "src": "/assets/cl2/photos/PmCq1w5oI7-1x.webp?v=edec700b",
-    "srcSet": "/assets/cl2/photos/PmCq1w5oI7-1x.webp?v=edec700b 116w, /assets/cl2/photos/PmCq1w5oI7-2x.webp?v=1e2770b1 233w, /assets/cl2/photos/PmCq1w5oI7-3x.webp?v=53e8daec 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "baQNo2RW9s": {
-    "src": "/assets/cl2/photos/baQNo2RW9s-1x.webp?v=4c081f00",
-    "srcSet": "/assets/cl2/photos/baQNo2RW9s-1x.webp?v=4c081f00 116w, /assets/cl2/photos/baQNo2RW9s-2x.webp?v=96fb6d0b 233w, /assets/cl2/photos/baQNo2RW9s-3x.webp?v=d6f38ea1 349w",
-    "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
-  },
-  "iEhgfsy-EC": {
-    "src": "/assets/cl2/photos/iEhgfsy-EC-1x.webp?v=5b7a7144",
-    "srcSet": "/assets/cl2/photos/iEhgfsy-EC-1x.webp?v=5b7a7144 116w, /assets/cl2/photos/iEhgfsy-EC-2x.webp?v=35f3ff3e 233w, /assets/cl2/photos/iEhgfsy-EC-3x.webp?v=ff26295c 349w",
     "sizes": "calc(0.2960 * min(100vw, max(393px, 55vh)))"
   },
   "letter": {

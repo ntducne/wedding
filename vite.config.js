@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 import rsvpHandler from './api/wedding.js';
 import react from '@vitejs/plugin-react';
@@ -8,8 +9,17 @@ export default defineConfig(({ mode }) => {
   for (const key of ['GOOGLE_SCRIPT_URL', 'RSVP_TOKEN']) {
     if (env[key]) process.env[key] = env[key];
   }
+  // Absolute origin for Open Graph links. Vercel exposes the production domain at build time.
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  const siteUrl = (env.SITE_URL || (vercelHost ? `https://${vercelHost}` : '')).replace(/\/$/, '');
   return {
+    build: {
+      rollupOptions: { input: { main: resolve(process.cwd(), 'index.html'), haTinh: resolve(process.cwd(), 'ha-tinh.html') } },
+    },
     plugins: [react(), tailwindcss(), {
+      name: 'site-url',
+      transformIndexHtml: html => html.replaceAll('%SITE_URL%', siteUrl),
+    }, {
       name: 'local-rsvp-api',
       configureServer(server) {
         server.middlewares.use('/api/wedding', async (req, res) => {
