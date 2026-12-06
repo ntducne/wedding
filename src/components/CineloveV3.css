@@ -1,12 +1,12 @@
 .cl3-page .cl2-canvas { background: #fff; }
 .cl3-hero-text { color: #fff; text-align: center; text-shadow: 0 1px 6px #0009; pointer-events: none; }
-.cl3-hero-text span { font: 600 12px/1.5 Arial, sans-serif; letter-spacing: .18em; }
-.cl3-hero-text strong { display: block; font: 400 58px/1.5 'Arcittya Begatri', cursive; white-space: nowrap; }
-.cl3-hero-text p { width: 250px; margin: 0 auto; font: 400 9.5px/1.6 Arial, sans-serif; letter-spacing: .12em; }
-.cl3-name { color: #720909; font: 700 21px/2.4 Chillatos, cursive; text-align: center; white-space: nowrap; }
-.cl3-amp { color: #720909; font: 700 37px/2.4 'Arcittya Begatri', cursive; text-align: center; }
-.cl3-date { font: 500 25px/1.6 'Qalogre Regular', serif; text-align: center; }
-.cl3-calendar { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; width: 100%; height: 100%; color: #333; font: 11px Arial, sans-serif; text-align: center; }
+.cl3-hero-text span { font: 600 12px/1.5 Lora, serif; letter-spacing: .18em; }
+.cl3-hero-text strong { display: block; font: 400 52px/1.5 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; white-space: nowrap; }
+.cl3-hero-text p { width: 250px; margin: 0 auto; font: 400 9.5px/1.6 Lora, serif; letter-spacing: .12em; }
+.cl3-name { color: #720909; font: 700 21px/2.4 'Cormorant Garamond', serif; font-style: italic; text-align: center; white-space: nowrap; }
+.cl3-amp { color: #720909; font: 700 37px/2.4 'Cormorant Garamond', serif; font-style: italic; font-weight: 600; text-align: center; }
+.cl3-date { font: 500 25px/1.6 'Cormorant Garamond', serif; text-align: center; }
+.cl3-calendar { display: grid; grid-template-columns: repeat(7, 1fr); grid-auto-rows: 1fr; width: 100%; height: 100%; color: #333; font: 11px Lora, serif; text-align: center; }
 .cl3-calendar span { display: grid; place-items: center; }
 .cl3-calendar b { font-weight: 400; }
 .cl3-calendar .is-day { background: url('/assets/cl3/calendar-heart.png') center / 36px no-repeat; color: #fff; animation: cl3-beat 1.4s ease-in-out infinite; }
@@ -15,17 +15,17 @@
 @keyframes cl3-spin { to { transform: rotate(360deg); } }
 .cl3-map { width: 100%; height: 100%; border: 0; }
 .cl3-timeline { display: flex; flex-direction: column; align-items: center; gap: 13px; color: #000; }
-.cl3-timeline-time { width: 71px; height: 19px; border-radius: 35px; background: #faf7f4; box-shadow: 0 0 10px #00000080; font: 700 13.4px/19px 'BrikeyMoura Regular', serif; text-align: center; }
+.cl3-timeline-time { width: 71px; height: 19px; border-radius: 35px; background: #faf7f4; box-shadow: 0 0 10px #00000080; font: 700 13.4px/19px Lora, serif; text-align: center; }
 .cl3-timeline-icon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #faf7f4; box-shadow: 0 0 10px #00000080; }
 .cl3-timeline-icon img { width: 29px; height: 29px; object-fit: contain; }
-.cl3-timeline-label { font: 700 11px/1.4 'BrikeyMoura Regular', serif; text-align: center; }
-.cl3-rsvp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; color: #333; font: 11px Arial, sans-serif; text-align: center; }
+.cl3-timeline-label { font: 700 11px/1.4 Lora, serif; text-align: center; }
+.cl3-rsvp { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; color: #333; font: 11px Lora, serif; text-align: center; }
 .cl3-rsvp span { font-size: 8.5px; letter-spacing: .12em; opacity: .7; }
 .cl3-rsvp h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
 .cl3-rsvp p { margin: 0; line-height: 1.5; opacity: .8; }
-.cl3-rsvp button, .cl3-phone { padding: 6px 13px; border: 1px solid #ad3c5e; border-radius: 8px; background: #ad3c5e; color: #fff; font: 11px/1.5 Arial, sans-serif; text-decoration: none; cursor: pointer; }
+.cl3-rsvp button, .cl3-phone { padding: 6px 13px; border: 1px solid #ad3c5e; border-radius: 8px; background: #ad3c5e; color: #fff; font: 11px/1.5 Lora, serif; text-decoration: none; cursor: pointer; }
 .cl3-phone { display: grid; place-items: center; width: 100%; height: 100%; border: 0; border-radius: 18px; background: #926b0f; }
-.cl3-shoot { position: absolute; bottom: 13px; right: 108px; z-index: 2; height: 38px; padding: 0 12px; border: 0; border-radius: 19px; background: #8c8c8ca6; color: #fff; font: 13px Quicksand, Arial, sans-serif; cursor: pointer; }
+.cl3-shoot { position: absolute; bottom: 13px; right: 108px; z-index: 2; height: 38px; padding: 0 12px; border: 0; border-radius: 19px; background: #8c8c8ca6; color: #fff; font: 13px Quicksand, Lora, serif; cursor: pointer; }
 .cl3-shoot ~ .cl2-toolbar .cl2-compose { width: 130px; }
 .cl3-heart { position: absolute; bottom: 70px; color: #ef5870; pointer-events: none; animation: cl3-rise 2.6s ease-out both; }
 @keyframes cl3-rise { 0% { opacity: 0; transform: translateY(0) scale(.5); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60vh) scale(1.2) rotate(15deg); } }

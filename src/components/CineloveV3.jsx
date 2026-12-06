@@ -3,22 +3,37 @@ import CineloveWishFooter from './CineloveWishFooter';
 import GiftSheet from './CineloveGiftSheet';
 import RoyalRSVPModal from './RoyalRSVPModal';
 import { useMusic } from './CineloveV2';
-import { COUPLE_CONFIG, EVENTS_CONFIG, RSVP_CONFIG, STORY_CONFIG, TIMELINE_CONFIG, WEDDING_CONFIG } from '../config';
-import layout from './cineloveV3Layout.json';
+import { COUPLE_CONFIG, EVENTS_CONFIG, RSVP_CONFIG, TIMELINE_CONFIG, WEDDING_CONFIG } from '../config';
+import rawLayout from './cineloveV3Layout.json';
 import photos from './cineloveV3Photos.json';
 import './CineloveV3Fonts.css';
 import './CineloveV2.css';
 import './CineloveV3.css';
 
 const CANVAS_WIDTH = 393;
-const CANVAS_HEIGHT = 4273;
+// The story section now shows the day's schedule (3 slots instead of 4) and the template's lower timeline is gone,
+// so two vertical ranges are cut out and everything below moves up.
+const CUTS = [[1130, 1235], [2610, 3030], [2990, 3030]];
+const REMOVED = new Set(['iT95qJqlri', 'q6aa4ykLVJ', 'W7KExb4HeL', 'p6CH8Xfzi5', 'yuWhgjS_JU', 'PxOrniyLQn', 'eee9-uayT2',
+  // Photobooth: only the two photo strips stay; the camera and its caption go.
+  'qwJGqfhWQe', 'Jk-FVZJX_h']);
+const STRIPS = new Set(['uz6sNPVP5q', 'Y-4jxqvfab', 'aeEVKfyjFI', '_DjwjTKdhB', 'N8EpN9cxIa', '7fc0CzUvVu', 's4Gk7BdF-x', 'f7dKx58tRT', 's62iPICr54']);
+const shiftFor = top => CUTS.reduce((sum, [from, to]) => sum + (top >= to ? to - from : 0), 0);
+const CANVAS_HEIGHT = 4273 - CUTS.reduce((sum, [from, to]) => sum + to - from, 0);
+const layout = rawLayout.filter(node => !REMOVED.has(node.id)).map(node => {
+  const next = { ...node, top: node.top - shiftFor(node.top) };
+  if (STRIPS.has(node.id)) next.left = node.left - 50; // centre the strips now the camera is gone
+  if (node.height) {
+    CUTS.forEach(([from, to]) => { if (node.top < from && node.top + node.height > to) next.height -= to - from; });
+  }
+  // The vertical story line stops after the third slot.
+  if (node.id === 'lMySjDHjGf') Object.assign(next, { top: 943, left: 13.5, width: 367 });
+  return next;
+});
 const { groom, bride } = COUPLE_CONFIG;
 const [day, month, year] = WEDDING_CONFIG.dateCompact.split('.');
 const escapeHtml = value => value.replace(/[&<>]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[char]));
-const { locationName, address, receptionTime, googleMapsEmbedUrl } = EVENTS_CONFIG.reception;
-// The template's story columns are narrow, so long chapter titles and texts get shorter versions.
-const SHORT_TITLES = { 'Ánh Nhìn Đầu Tiên': 'Gặp Gỡ', 'Những Ngày Cận Kề Tết Nguyên Đán': 'Ngỏ Lời', 'Ngày Chung Đôi': 'Chung Đôi' };
-const SHORT_TEXTS = { 'Những Ngày Cận Kề Tết Nguyên Đán': 'Rủ nhau đi ăn mừng sinh nhật trước khi về quê ăn Tết, anh ngỏ lời và hai đứa yêu nhau lúc nào không hay.' };
+const { locationName, address, receptionTime } = EVENTS_CONFIG.reception;
 
 const textOverrides = {
   'bpvu3s3-r_': 'Cô dâu',
@@ -30,19 +45,40 @@ const textOverrides = {
   gXzOzY34Qw: escapeHtml(address),
   s62iPICr54: WEDDING_CONFIG.dateCompact,
 };
-const storyIds = [
-  ['Pc9hSKfc_z', 'tXyoCgZ0HG', 'J8lr5DouoI'],
-  ['tUCs-aYlPV', 'UUGTTcN-cW', 'WSYV_EoGa5'],
-  ['Dx4tN_pUil', 'acR5JiY7uG', 'JW7si-dOmM'],
-  ['q6aa4ykLVJ', 'p6CH8Xfzi5', 'yuWhgjS_JU'],
-];
-storyIds.forEach(([date, title, content], index) => {
-  const item = STORY_CONFIG[index];
-  textOverrides[date] = item.date;
-  textOverrides[title] = escapeHtml(SHORT_TITLES[item.title] || item.title);
-  textOverrides[content] = escapeHtml(SHORT_TEXTS[item.title] || item.content);
+const timelineText = {
+  'Lễ đính hôn': 'Hai gia đình sum họp, trao nhau lời hẹn trước sự chứng kiến của người thân.',
+  'Check-in': 'Đón khách, chụp ảnh lưu niệm và nhận những lời chúc đầu tiên.',
+  'Ăn tiệc': 'Cùng nhau nâng ly, thưởng thức bữa tiệc và chung vui trong ngày trọng đại.',
+  'Đón khách': 'Chào đón người thân, bạn bè và chụp ảnh lưu niệm cùng cô dâu chú rể.',
+  'Làm lễ': 'Khoảnh khắc thiêng liêng khi hai chúng mình chính thức về chung một nhà.',
+};
+[['Pc9hSKfc_z', 'tXyoCgZ0HG', 'J8lr5DouoI'], ['tUCs-aYlPV', 'UUGTTcN-cW', 'WSYV_EoGa5'], ['Dx4tN_pUil', 'acR5JiY7uG', 'JW7si-dOmM']].forEach(([time, title, content], index) => {
+  const item = TIMELINE_CONFIG[index];
+  textOverrides[time] = item.time;
+  textOverrides[title] = escapeHtml(item.title);
+  textOverrides[content] = escapeHtml(timelineText[item.title] || '');
 });
-const textStyles = { gXzOzY34Qw: { fontSize: '13px', lineHeight: 1.6, fontFamily: "'BrikeyMoura Regular', serif", color: '#000' }, UbpXwCe5ex: { textTransform: 'uppercase' } };
+textOverrides['OSM7Y-J93G'] = 'Timeline Tiệc';
+textOverrides['41Ae2Q0Izx'] = 'Hẹn gặp bạn';
+textOverrides.GbGnxSYlIA = 'Rất mong được đón bạn tại tiệc cưới';
+const textStyles = { gXzOzY34Qw: { fontSize: '13px', lineHeight: 1.6, fontFamily: 'Lora, Georgia, serif', color: '#000' }, UbpXwCe5ex: { textTransform: 'uppercase' } };
+
+// Template typefaces are swapped for Cormorant Garamond (display) and Lora (body); size scales offset the font metrics.
+const SERIF = "'Cormorant Garamond', 'Times New Roman', serif";
+const BODY = "Lora, Georgia, serif";
+const FONT_MAP = {
+  Chillatos: { family: SERIF, weight: 600, style: 'italic', scale: 1.2 },
+  EdwardianScriptRegular: { family: SERIF, weight: 600, style: 'italic', scale: 0.75 },
+  'Qalogre Regular': { family: SERIF, weight: 600, scale: 0.95 },
+  'BrikeyMoura Regular': { family: BODY, weight: 400, scale: 0.9 },
+  'BrikeyMoura Italic': { family: SERIF, weight: 500, style: 'italic', scale: 1 },
+  'scarlet-bradley.regular': { family: SERIF, weight: 600, scale: 1 },
+};
+function themeText(style) {
+  const font = FONT_MAP[String(style.fontFamily).replace(/["']/g, '')];
+  if (!font) return style;
+  return { ...style, fontFamily: font.family, fontWeight: font.weight, fontStyle: font.style || 'normal', fontVariantNumeric: 'lining-nums', fontSize: `${(parseFloat(style.fontSize) * font.scale).toFixed(2)}px` };
+}
 
 const place = (top, left, width, z, effect = 'fade-in', delay = 0, height) => ({
   className: 'cl2-node',
@@ -76,7 +112,7 @@ function CanvasNode({ node, onGift }) {
   if (kind === 'text') {
     const html = id in textOverrides ? textOverrides[id] : node.html;
     if (!html) return null;
-    content = <div className="cl2-text" style={{ ...node.style, ...textStyles[id] }} dangerouslySetInnerHTML={{ __html: html }} />;
+    content = <div className="cl2-text" style={{ ...themeText(node.style), ...textStyles[id] }} dangerouslySetInnerHTML={{ __html: html }} />;
   } else if (kind === 'photo') {
     content = <img className="cl2-photo" src={photos[id]} alt={`Ảnh cưới của ${groom.shortName} và ${bride.shortName}`} decoding="async" loading={node.top > 1200 ? 'lazy' : 'eager'} style={{ borderRadius: css.borderRadius }} />;
   } else if (kind === 'decor') {
@@ -105,8 +141,6 @@ function CanvasNode({ node, onGift }) {
 
 // Parts the template groups together or that carry the couple's own schedule.
 function Extras() {
-  const centers = TIMELINE_CONFIG.map((_, index) => 70 + index * (252 / Math.max(1, TIMELINE_CONFIG.length - 1)));
-  const icons = ['carriage', 'arch', 'champagne'];
   return <>
     <div {...place(30, 20, 353, 110, 'fade-in', .3)}>
       <div className="cl3-hero-text">
@@ -119,16 +153,6 @@ function Extras() {
     <div {...place(516, 163, 66, 108)}><div className="cl3-amp">&amp;</div></div>
     <div {...place(534, 210, 183, 108, 'slide-left')}><div className="cl3-name">{groom.shortName}</div></div>
     <div {...place(605, 16, 362, 108, 'fade-in', .2)}><div className="cl3-date">{WEDDING_CONFIG.dateCompact}</div></div>
-    <div {...place(2630, 46, 300, 60, 'fade-in', 0, 172)}>
-      <iframe className="cl3-map" style={{ width: 300, height: 172 }} src={googleMapsEmbedUrl} title={`Bản đồ ${locationName}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-    </div>
-    {TIMELINE_CONFIG.map((item, index) => <div key={item.title} {...place(2901, centers[index] - 55, 110, 40, 'slide-right', index * .2)}>
-      <div className="cl3-timeline">
-        <div className="cl3-timeline-time">{item.time}</div>
-        <div className="cl3-timeline-icon"><img src={`/assets/cl3/tl-${icons[index % icons.length]}.png`} alt="" loading="lazy" /></div>
-        <div className="cl3-timeline-label">{item.title}</div>
-      </div>
-    </div>)}
   </>;
 }
 
