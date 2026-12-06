@@ -2,15 +2,19 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import CineloveWishFooter from './CineloveWishFooter';
 import GiftSheet from './CineloveGiftSheet';
 import RoyalRSVPModal from './RoyalRSVPModal';
-import { COUPLE_CONFIG, EVENTS_CONFIG, MUSIC_CONFIG, RSVP_CONFIG, WEDDING_CONFIG } from '../config';
+import { COUPLE_CONFIG, EVENTS_CONFIG, MUSIC_CONFIG, RSVP_CONFIG, TIMELINE_CONFIG, WEDDING_CONFIG } from '../config';
 import layout from './cineloveLayout.json';
 import photos from './cinelovePhotos.json';
 import './CineloveFonts.css';
 import './CineloveV2.css';
 
 const CANVAS_WIDTH = 393;
+// The party timeline sits between the L.O.V.E photo and "We got married"; everything from there down moves below it.
+const TIMELINE_TOP = 1722;
+const TIMELINE_ROW = 135;
+const TIMELINE_SHIFT = 90 + TIMELINE_CONFIG.length * TIMELINE_ROW;
 // The template has no venue text, so the layout below the map illustration is pushed down to make room for it.
-const ADDRESS_TOP = 2818;
+const ADDRESS_TOP = 2818 + TIMELINE_SHIFT;
 const ADDRESS_SHIFT = 92;
 // The RSVP card grew taller than the template's, so the album section is pushed down as well.
 const ALBUM_TOP = 3190;
@@ -18,9 +22,9 @@ const RSVP_SHIFT = 64;
 // Gap between the countdown and the RSVP card, matching the space above the countdown.
 const RSVP_GAP_FROM = 2900;
 const RSVP_GAP = 30;
-const CANVAS_HEIGHT = 4302 + ADDRESS_SHIFT + RSVP_SHIFT + RSVP_GAP;
+const CANVAS_HEIGHT = 4302 + ADDRESS_SHIFT + RSVP_SHIFT + RSVP_GAP + TIMELINE_SHIFT;
 const LAYOUT = layout.map(node => {
-  const shift = (node.top >= 2830 ? ADDRESS_SHIFT : 0) + (node.top >= ALBUM_TOP ? RSVP_SHIFT : 0) + (node.top >= RSVP_GAP_FROM ? RSVP_GAP : 0);
+  const shift = (node.top >= 1700 ? TIMELINE_SHIFT : 0) + (node.top >= 2830 ? ADDRESS_SHIFT : 0) + (node.top >= ALBUM_TOP ? RSVP_SHIFT : 0) + (node.top >= RSVP_GAP_FROM ? RSVP_GAP : 0);
   return shift ? { ...node, top: node.top + shift } : node;
 });
 const NBSP = ' ';
@@ -137,6 +141,31 @@ function AddressBlock() {
   </div>;
 }
 
+function Timeline() {
+  const place = (top, left, width, z, effect = 'fade-in', delay = 0) => ({ 'data-effect': effect, style: { top, left, width, zIndex: z, '--cl2-duration': '1.5s', '--cl2-delay': `${delay}s` } });
+  return <>
+    <div className="cl2-node" {...place(TIMELINE_TOP, 8, 377, 20)}>
+      <div className="cl2-timeline-heading">Timeline Tiệc</div>
+      <div className="cl2-timeline-ornament" aria-hidden="true"><img src="/assets/cl2/story-heart.png" alt="" /></div>
+    </div>
+    <div className="cl2-node" {...place(TIMELINE_TOP + 74, 195.5, 1, 18)}><div className="cl2-timeline-line" style={{ height: TIMELINE_CONFIG.length * TIMELINE_ROW - 10 }} /></div>
+    {TIMELINE_CONFIG.map((item, index) => {
+      const top = TIMELINE_TOP + 82 + index * TIMELINE_ROW;
+      const textLeft = index % 2 === 0;
+      return <React.Fragment key={item.title}>
+        <div className="cl2-node" {...place(top + 42, 190.5, 11, 21)}><div className="cl2-timeline-marker" aria-hidden="true">♥</div></div>
+        <div className="cl2-node" {...place(top + 20, textLeft ? 8 : 210, 175, 19, textLeft ? 'slide-right' : 'slide-left', 0.2)}>
+          <div className={`cl2-timeline-text${textLeft ? ' is-left' : ''}`}>
+            <div className="cl2-timeline-time">{item.time}</div>
+            <div className="cl2-timeline-title">{item.title}</div>
+          </div>
+        </div>
+        <div className="cl2-node" {...place(top, textLeft ? 235 : 56, 100, 19, textLeft ? 'slide-left' : 'slide-right')}><img className="cl2-timeline-art" src={`/assets/cl2/story-${item.art}.png`} alt="" loading="lazy" /></div>
+      </React.Fragment>;
+    })}
+  </>;
+}
+
 function Opening({ onOpen, onDone, reducedMotion }) {
   const [phase, setPhase] = useState('idle');
   const timers = useRef([]);
@@ -166,7 +195,7 @@ function Opening({ onOpen, onDone, reducedMotion }) {
   </div>;
 }
 
-function useMusic() {
+export function useMusic() {
   const audio = useRef(null);
   const [playing, setPlaying] = useState(false);
   useEffect(() => () => audio.current?.pause(), []);
@@ -215,6 +244,7 @@ export default function CineloveV2() {
     <div className="cl2-column" ref={column} style={{ height: CANVAS_HEIGHT * scale }}>
       <div className="cl2-canvas" style={{ height: CANVAS_HEIGHT, transform: `scale(${scale})` }}>
         {LAYOUT.map(node => <CanvasNode key={node.id} node={node} onGift={() => setGiftOpen(true)} />)}
+        <Timeline />
         <AddressBlock />
       </div>
     </div>

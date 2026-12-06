@@ -1,5 +1,9 @@
 {
   "rewrites": [
+    { "source": "/v3", "destination": "/index.html" },
+    { "source": "/v3/", "destination": "/index.html" },
+    { "source": "/v3/38", "destination": "/ha-tinh.html" },
+    { "source": "/v3/38/", "destination": "/ha-tinh.html" },
     {
       "source": "/38",
       "destination": "/ha-tinh.html"

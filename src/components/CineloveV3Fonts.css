@@ -1,0 +1,35 @@
+@font-face {
+  font-family: 'BrikeyMoura Regular';
+  src: url('/fonts/cinelove3/brikeymoura-regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Chillatos';
+  src: url('/fonts/cinelove3/chillatos.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'BrikeyMoura Italic';
+  src: url('/fonts/cinelove3/brikeymoura-italic.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EdwardianScriptRegular';
+  src: url('/fonts/cinelove3/edwardianscriptregular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Qalogre Regular';
+  src: url('/fonts/cinelove3/qalogre-regular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'scarlet-bradley.regular';
+  src: url('/fonts/cinelove3/scarlet-bradleyregular.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Arcittya Begatri';
+  src: url('/fonts/cinelove3/arcittya-begatri.woff2') format('woff2');
+  font-display: swap;
+}

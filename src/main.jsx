@@ -33,6 +33,7 @@ import 'animate.css/animate.min.css';
 import './styles.css';
 import Reveal from './Reveal';
 import CineloveV2 from './components/CineloveV2';
+import CineloveV3 from './components/CineloveV3';
 import RoyalRSVPModal from './components/RoyalRSVPModal';
 import Guestbook from './components/Guestbook';
 import RoyalEnvelopeST1558 from './components/RoyalEnvelopeST1558';
@@ -49,6 +50,7 @@ import WeddingMorphEmblem from './components/WeddingMorphEmblem';
 import WeddingDecoration from './components/WeddingDecoration';
 import {
   IS_V2_INVITATION,
+  IS_V3_INVITATION,
   COUPLE_CONFIG,
   WEDDING_CONFIG,
   EVENTS_CONFIG,
@@ -1202,6 +1204,6 @@ export default function App() {
 
 createRoot(document.getElementById('root')).render(
   <MotionConfig reducedMotion="user" transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
-    {IS_V2_INVITATION ? <CineloveV2 /> : <App />}
+    {IS_V3_INVITATION ? <CineloveV3 /> : IS_V2_INVITATION ? <CineloveV2 /> : <App />}
   </MotionConfig>
 );

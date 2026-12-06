@@ -3,7 +3,8 @@
 
 const invitationPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
 export const IS_V2_INVITATION = ['/v2', '/v2/38'].includes(invitationPath);
-const isHaTinhInvitation = ['/38', '/v2/38'].includes(invitationPath);
+export const IS_V3_INVITATION = ['/v3', '/v3/38'].includes(invitationPath);
+const isHaTinhInvitation = ['/38', '/v2/38', '/v3/38'].includes(invitationPath);
 
 const receptionVenue = isHaTinhInvitation ? {
   locationName: 'Sân bóng Xóm Ích Hậu',
@@ -132,7 +133,7 @@ export const ST1558_SAMPLE_CONFIG = {
 
 export const WEDDING_CONFIG = {
 
-  targetDate: new Date(isHaTinhInvitation ? '2026-12-19T08:00:00+07:00' : '2026-12-27T00:00:00+07:00'),
+  targetDate: new Date(isHaTinhInvitation ? '2026-12-19T11:00:00+07:00' : '2026-12-27T00:00:00+07:00'),
 
 
   day: isHaTinhInvitation ? '19' : '27',
@@ -168,13 +169,15 @@ export const EVENTS_CONFIG = {
     subtitle: 'TIỆC MỪNG CHÍNH THỨC',
     title: 'Lễ Thành Hôn & Tiệc Cưới',
     description: 'Đón tiếp quý quan khách, đối tác & bạn bè thân thiết',
-    receptionTime: isHaTinhInvitation ? '08:00' : '17:30',
+    receptionTime: isHaTinhInvitation ? '11:00' : '17:30',
     program: isHaTinhInvitation ? [
-      '08:00 — Đón khách & bắt đầu tiệc cưới',
+      '09:00 — Lễ đính hôn',
+      '10:30 — Check-in',
+      '11:00 — Ăn tiệc',
     ] : [
-      '16:30 — Đón khách & Welcome Drinks',
-      '17:30 — Nghi thức làm lễ & Khui rượu chúc mừng',
-      '18:00 — Khai tiệc, hòa tấu âm nhạc & trò chơi',
+      '17:00 — Đón khách',
+      '17:30 — Làm lễ',
+      '17:30 — Ăn tiệc',
     ],
     locationName: receptionVenue.locationName,
     venueDetails: receptionVenue.address,
@@ -195,6 +198,18 @@ export const EVENTS_CONFIG = {
     },
   },
 };
+
+
+// Party timeline of the V2 invitation. `art` picks the illustration /assets/cl2/story-<art>.png.
+export const TIMELINE_CONFIG = isHaTinhInvitation ? [
+  { time: '09:00', title: 'Lễ đính hôn', art: 4 },
+  { time: '10:30', title: 'Check-in', art: 1 },
+  { time: '11:00', title: 'Ăn tiệc', art: 3 },
+] : [
+  { time: '17:00', title: 'Đón khách', art: 1 },
+  { time: '17:30', title: 'Làm lễ', art: 3 },
+  { time: '17:30', title: 'Ăn tiệc', art: 2 },
+];
 
 
 export const STORY_CONFIG = [
