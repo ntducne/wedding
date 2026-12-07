@@ -11,7 +11,7 @@ export function Sheet({ label, onClose, className = '', children }) {
     return () => { document.removeEventListener('keydown', onKey); previous?.focus?.(); };
   }, [onClose]);
   return <div className="cl2-sheet-layer" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <div className={`cl2-sheet ${className}`} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={sheet}>
+    <div className={`cl2-sheet ${className}`} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={sheet} data-lenis-prevent>
       <button type="button" className="cl2-sheet-close" onClick={onClose} aria-label="Đóng">×</button>
       {children}
     </div>
@@ -48,8 +48,8 @@ function Account({ title, account }) {
   </>;
 }
 
-export default function GiftSheet({ onClose }) {
-  return <Sheet label="QR Chuyển Khoản" onClose={onClose}>
+export default function GiftSheet({ onClose, className }) {
+  return <Sheet label="QR Chuyển Khoản" onClose={onClose} className={className}>
     <h2>QR Chuyển Khoản</h2>
     <span className="cl2-sheet-arc" aria-hidden="true" />
     <h3>Gửi Quà Mừng</h3>

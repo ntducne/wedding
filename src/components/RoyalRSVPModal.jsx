@@ -102,7 +102,6 @@ function RSVPFireworks() {
 
 const EMPTY_RSVP_FORM = {
   name: '',
-  phone: '',
   attending: 'yes',
   side: RSVP_CONFIG.defaultSide,
   guests: '1',
@@ -147,7 +146,6 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
     try {
       const payload = {
         name: formData.name,
-        phone: formData.phone,
         attending: formData.attending,
         side: formData.side,
         guests: formData.guests,
@@ -209,7 +207,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 220, damping: 18 }}
-                  className="relative w-28 h-28 bg-[#8B0000] text-[#FFF8EE] rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_12px_30px_rgba(139,0,0,0.2)] border-[6px] border-[#FFF0D9]"
+                  className="relative w-28 h-28 bg-invitation-accent text-invitation-on-accent rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_12px_30px_rgba(139,0,0,0.2)] border-[6px] border-invitation-accent"
                 >
                   {submittedAttendance === 'yes' ? <WeddingDressIcon /> : <Mail size={48} strokeWidth={1.3} />}
                 </motion.div>
@@ -220,7 +218,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                   {submittedAttendance === 'yes' ? 'Trân Trọng Cảm Ơn Quý Khách!' : 'Cảm Ơn Quý Khách Đã Hồi Âm!'}
                 </h3>
                 <div className="flex items-center justify-center gap-3 mb-5" aria-hidden="true">
-                  <span className="w-12 h-px bg-[#D7AA64]" /><Heart size={13} className="text-[#8B0000]" fill="currentColor" /><span className="w-12 h-px bg-[#D7AA64]" />
+                  <span className="w-12 h-px bg-invitation-accent" /><Heart size={13} className="text-[#8B0000]" fill="currentColor" /><span className="w-12 h-px bg-invitation-accent" />
                 </div>
                 <p className="text-[#79515C] text-sm leading-relaxed max-w-md mx-auto mb-7 font-light">
                   {submittedAttendance === 'yes'
@@ -229,7 +227,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                 </p>
                 <button
                   onClick={handleReset}
-                  className="px-8 py-3.5 bg-[#8B0000] hover:bg-[#3D1821] text-white rounded-full text-xs font-semibold tracking-widest uppercase transition-colors shadow-md"
+                  className="px-8 py-3.5 bg-invitation-accent hover:bg-invitation-accent text-invitation-on-accent border border-invitation-edge rounded-full text-xs font-semibold tracking-widest uppercase transition-colors shadow-md"
                 >
                   Đóng thông báo
                 </button>
@@ -253,9 +251,9 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                   <motion.div
                     initial={{ opacity: 0, y: -8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-[#8B0000]/10 border border-[#8B0000] text-left flex items-start gap-3 shadow-sm"
+                    className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-invitation-accent/10 border border-invitation-accent text-left flex items-start gap-3 shadow-sm"
                   >
-                    <div className="p-1.5 rounded-full bg-[#8B0000]/15 text-[#8B0000] shrink-0 mt-0.5">
+                    <div className="p-1.5 rounded-full bg-invitation-accent/15 text-[#8B0000] shrink-0 mt-0.5">
                       <AlertCircle size={18} />
                     </div>
                     <div className="flex-1">
@@ -269,7 +267,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                     <button
                       type="button"
                       onClick={() => setErrorMessage('')}
-                      className="text-[#8B0000]/60 hover:text-[#8B0000] p-1 rounded-full hover:bg-black/5 transition-colors"
+                      className="text-[#8B0000]/60 hover:text-[#8B0000] p-1 rounded-full hover:bg-invitation-shade/5 transition-colors"
                       title="Đóng thông báo lỗi"
                     >
                       <X size={16} />
@@ -284,22 +282,14 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                       placeholder="Ví dụ: Nguyễn Văn An" className="wedding-control" />
                   </TextField>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <TextField value={formData.phone} onChange={(value) => setFormData({ ...formData, phone: value })} className="wedding-field min-w-0">
-                      <Label className="wedding-label">Số điện thoại</Label>
-                      <Input type="tel"
-                        placeholder="0912 345 678" className="wedding-control" />
-                    </TextField>
-
-                    <Select value={formData.side}
-                      onChange={(value) => setFormData({ ...formData, side: value })} className="wedding-field w-full min-w-0" aria-label="Quý khách là khách của ai?">
-                      <Label className="wedding-label">Quý khách là khách của ai?</Label>
-                      <Select.Trigger className="wedding-control"><Select.Value /><Select.Indicator /></Select.Trigger>
-                      <Select.Popover className="wedding-select-popover"><ListBox><ListBox.Item id="both" textValue="Bạn chung của cả hai">Bạn chung của cả hai</ListBox.Item>
-                        <ListBox.Item id="groom" textValue={`Nhà trai (Chú rể ${COUPLE_CONFIG.groom.shortName})`}>Nhà trai (Chú rể {COUPLE_CONFIG.groom.shortName})</ListBox.Item>
-                        <ListBox.Item id="bride" textValue={`Nhà gái (Cô dâu ${COUPLE_CONFIG.bride.shortName})`}>Nhà gái (Cô dâu {COUPLE_CONFIG.bride.shortName})</ListBox.Item></ListBox></Select.Popover>
-                    </Select>
-                  </div>
+                  <Select value={formData.side}
+                    onChange={(value) => setFormData({ ...formData, side: value })} className="wedding-field w-full min-w-0" aria-label="Quý khách là khách của ai?">
+                    <Label className="wedding-label">Quý khách là khách của ai?</Label>
+                    <Select.Trigger className="wedding-control"><Select.Value /><Select.Indicator /></Select.Trigger>
+                    <Select.Popover className="wedding-select-popover"><ListBox><ListBox.Item id="both" textValue="Bạn chung của cả hai">Bạn chung của cả hai</ListBox.Item>
+                      <ListBox.Item id="groom" textValue={`Nhà trai (Chú rể ${COUPLE_CONFIG.groom.shortName})`}>Nhà trai (Chú rể {COUPLE_CONFIG.groom.shortName})</ListBox.Item>
+                      <ListBox.Item id="bride" textValue={`Nhà gái (Cô dâu ${COUPLE_CONFIG.bride.shortName})`}>Nhà gái (Cô dâu {COUPLE_CONFIG.bride.shortName})</ListBox.Item></ListBox></Select.Popover>
+                  </Select>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Select value={formData.attending}
@@ -331,7 +321,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full mt-3 py-3.5 px-6 rounded-xl bg-[#8B0000] hover:bg-[#8B0000] hover:brightness-90 text-white font-semibold text-xs tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-75 cursor-pointer disabled:cursor-not-allowed"
+                    className="w-full mt-3 py-3.5 px-6 rounded-xl bg-invitation-accent hover:bg-invitation-accent hover:brightness-90 text-invitation-on-accent border border-invitation-edge font-semibold text-xs tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-75 cursor-pointer disabled:cursor-not-allowed"
                   >
                     {isLoading ? (
                       <>
@@ -355,7 +345,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
     <Modal isOpen={isOpen} onOpenChange={(open) => { if (!open) handleReset(); }}>
       <Modal.Backdrop
         isDismissable
-        className="rsvp-modal-backdrop bg-black/10 backdrop-blur-[2px]"
+        className="rsvp-modal-backdrop bg-invitation-shade/10 backdrop-blur-[2px]"
       >
           {isSuccess && showFireworks && <RSVPFireworks />}
           <Modal.Container
@@ -366,11 +356,11 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
           <Modal.Dialog
             aria-label="Xác nhận tham dự"
             data-lenis-prevent
-            className="w-full max-w-xl bg-[#FFFFFF] rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl gold-hairline max-h-[calc(100dvh-1rem)] sm:max-h-[92vh] overflow-y-auto overscroll-contain [touch-action:pan-y] [-webkit-overflow-scrolling:touch]"
+            className="w-full max-w-xl bg-invitation-paper rounded-3xl p-5 sm:p-8 md:p-10 shadow-2xl gold-hairline max-h-[calc(100dvh-1rem)] sm:max-h-[92vh] overflow-y-auto overscroll-contain [touch-action:pan-y] [-webkit-overflow-scrolling:touch]"
           >
             <Modal.CloseTrigger
               aria-label="Đóng"
-              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-[#3D1821]/60 hover:text-[#3D1821] p-2 rounded-full hover:bg-black/5 transition-colors"
+              className="absolute top-4 right-4 sm:top-5 sm:right-5 text-invitation-accent p-2 rounded-full bg-invitation-paper border border-invitation-accent/50 hover:bg-invitation-soft transition-colors"
             >
               <X size={20} />
             </Modal.CloseTrigger>

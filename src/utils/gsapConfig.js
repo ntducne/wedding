@@ -115,14 +115,16 @@ export function smoothScrollTo(target, options = {}) {
     });
   } else {
     // Fallback if Lenis is not active
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
     if (typeof target === 'string') {
       const el = document.querySelector(target);
       if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY + (options.offset ?? -40);
-        window.scrollTo({ top, behavior: 'smooth' });
+        const scrollMargin = Number.parseFloat(window.getComputedStyle(el).scrollMarginTop) || 0;
+        const top = el.getBoundingClientRect().top + window.scrollY - scrollMargin + (options.offset ?? -40);
+        window.scrollTo({ top, behavior });
       }
     } else if (typeof target === 'number') {
-      window.scrollTo({ top: target, behavior: 'smooth' });
+      window.scrollTo({ top: target, behavior });
     }
     if (options.onComplete) {
       setTimeout(options.onComplete, 800);

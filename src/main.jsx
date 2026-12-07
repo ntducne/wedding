@@ -1,15 +1,11 @@
-import React, { memo, useEffect, useMemo, useRef, useState } from 'react';
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { AnimatePresence, MotionConfig, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion, useInView, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import {
   Heart,
   Calendar,
-  Clock,
-  MapPin,
   Volume2,
   VolumeX,
-  Copy,
-  Check,
   ChevronLeft,
   ChevronRight,
   ChevronDown,
@@ -17,7 +13,6 @@ import {
   X,
   Send,
   Sparkles,
-  Navigation,
   Menu,
   Mail,
   Compass,
@@ -32,8 +27,11 @@ import { Heart as HeartShape, Gem as GemShape, Crown as CrownShape, Sparkles as 
 import 'animate.css/animate.min.css';
 import './styles.css';
 import Reveal from './Reveal';
+import { v2AlbumPhotos } from './components/cineloveAlbumPhotos';
 import CineloveV2 from './components/CineloveV2';
 import CineloveV3 from './components/CineloveV3';
+import GiftSheet from './components/CineloveGiftSheet';
+import { MainPartyTimeline, MainWeddingAddress, MainWeddingGift } from './components/MainWeddingDetails';
 import RoyalRSVPModal from './components/RoyalRSVPModal';
 import Guestbook from './components/Guestbook';
 import RoyalEnvelopeST1558 from './components/RoyalEnvelopeST1558';
@@ -55,14 +53,12 @@ import {
   WEDDING_CONFIG,
   EVENTS_CONFIG,
   STORY_CONFIG,
-  GALLERY_CONFIG,
   DRESS_CODE_CONFIG,
-  GIFT_CONFIG,
   MUSIC_CONFIG,
   NAV_CONFIG,
 } from './config';
 
-
+document.documentElement.toggleAttribute('data-main-invitation', !IS_V2_INVITATION && !IS_V3_INVITATION);
 document.title = `${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName} — Thiệp Cưới Hạnh Phúc · ${WEDDING_CONFIG.dateCompact}`;
 const metaDesc = document.querySelector('meta[name="description"]');
 if (metaDesc) {
@@ -132,7 +128,7 @@ const GoldenStardust = memo(function GoldenStardust() {
   if (reducedMotion) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden" aria-hidden="true">
       {particles.map((p) => (
         <div
           key={p.id}
@@ -205,9 +201,9 @@ function LuxuryCountdown() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1 * i }}
-          className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-white/10 backdrop-blur-md gold-hairline px-1 sm:px-2 py-3 sm:py-5 text-center shadow-xl group hover:border-[#8B0000] transition-colors"
+          className="relative overflow-hidden rounded-xl sm:rounded-2xl bg-invitation-paper/10 backdrop-blur-md gold-hairline px-1 sm:px-2 py-3 sm:py-5 text-center shadow-xl group hover:border-invitation-accent transition-colors"
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-white/15 via-transparent to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-invitation-paper/15 via-transparent to-transparent pointer-events-none" />
           <span className="font-serif text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-white drop-shadow-md block">
             {String(u.value).padStart(2, '0')}
           </span>
@@ -246,12 +242,12 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] flex items-center justify-center p-4"
+        className="fixed inset-0 z-50 bg-invitation-shade/40 backdrop-blur-[2px] flex items-center justify-center p-4"
       >
         <button
           onClick={onClose}
           aria-label="Đóng"
-          className="absolute top-6 right-6 z-50 text-white/80 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors"
+        className="absolute top-6 right-6 z-50 text-white bg-invitation-paper/10 hover:bg-invitation-paper/20 p-3 rounded-full border border-invitation-edge transition-colors"
         >
           <X size={24} />
         </button>
@@ -262,7 +258,7 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
             onPrev();
           }}
           aria-label="Ảnh trước"
-          className="absolute left-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white bg-white/10 hover:bg-white/25 p-3.5 rounded-full transition-colors hidden sm:block gold-hairline-subtle"
+          className="absolute left-6 top-1/2 -translate-y-1/2 text-white bg-invitation-paper/10 hover:bg-invitation-paper/25 p-3.5 rounded-full transition-colors hidden sm:block border border-invitation-edge"
         >
           <ChevronLeft size={28} />
         </button>
@@ -273,7 +269,7 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
             onNext();
           }}
           aria-label="Ảnh sau"
-          className="absolute right-6 top-1/2 -translate-y-1/2 text-white/80 hover:text-white bg-white/10 hover:bg-white/25 p-3.5 rounded-full transition-colors hidden sm:block gold-hairline-subtle"
+          className="absolute right-6 top-1/2 -translate-y-1/2 text-white bg-invitation-paper/10 hover:bg-invitation-paper/25 p-3.5 rounded-full transition-colors hidden sm:block border border-invitation-edge"
         >
           <ChevronRight size={28} />
         </button>
@@ -297,8 +293,7 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
           </div>
 
           <div className="mt-4 text-center text-white px-2">
-            <h4 className="font-serif text-xl sm:text-2xl font-light mt-1 text-[#FFFFFF]">{photo.title}</h4>
-            <p className="text-xs text-white/70 mt-1 font-light max-w-lg mx-auto">{photo.caption}</p>
+            <h4 className="font-serif text-xl sm:text-2xl font-light mt-1 text-[#FFFFFF]">Ảnh {currentIndex + 1} / {total}</h4>
 
 
             <div className="flex sm:hidden items-center justify-center gap-4 mt-4">
@@ -307,7 +302,7 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
                   e.stopPropagation();
                   onPrev();
                 }}
-                className="px-4 py-2 rounded-full bg-white/15 text-white text-xs flex items-center gap-1.5 border border-white/25 active:scale-95 transition-transform"
+                className="px-4 py-2 rounded-full bg-invitation-paper/15 text-white text-xs flex items-center gap-1.5 border border-invitation-edge active:scale-95 transition-transform"
               >
                 <ChevronLeft size={16} /> Ảnh trước
               </button>
@@ -316,7 +311,7 @@ function LuxuryLightbox({ photo, onClose, onPrev, onNext, currentIndex, total })
                   e.stopPropagation();
                   onNext();
                 }}
-                className="px-4 py-2 rounded-full bg-white/15 text-white text-xs flex items-center gap-1.5 border border-white/25 active:scale-95 transition-transform"
+                className="px-4 py-2 rounded-full bg-invitation-paper/15 text-white text-xs flex items-center gap-1.5 border border-invitation-edge active:scale-95 transition-transform"
               >
                 Ảnh sau <ChevronRight size={16} />
               </button>
@@ -339,8 +334,8 @@ export default function App() {
   }, [isEnvelopeOpen]);
   const [isAudioPlaying, setIsAudioPlaying] = useState(false);
   const [activeLightboxIndex, setActiveLightboxIndex] = useState(null);
-  const [copiedType, setCopiedType] = useState('');
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isGiftOpen, setIsGiftOpen] = useState(false);
+  const closeGift = useCallback(() => setIsGiftOpen(false), []);
   const [isScrollHintVisible, setIsScrollHintVisible] = useState(true);
   const [activeSection, setActiveSection] = useState(null);
   const storyProgressRef = useRef(null);
@@ -372,19 +367,26 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
-      const marker = Math.min(160, window.innerHeight * 0.25);
+    const sections = NAV_CONFIG.map(({ href }) => document.getElementById(href.slice(1))).filter(Boolean);
+    let frame = null;
+    let active = null;
+    const updateScrollState = () => {
+      frame = null;
+      const marker = Math.min(160, Math.max(120, window.innerHeight * 0.25));
       let currentSection = null;
-      for (const { href } of NAV_CONFIG) {
-        const section = document.getElementById(href.slice(1));
-        if (section && section.getBoundingClientRect().top <= marker) {
-          currentSection = href;
-        }
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > marker) break;
+        currentSection = `#${section.id}`;
       }
-      setActiveSection(currentSection);
+      if (currentSection !== active) {
+        active = currentSection;
+        setActiveSection(currentSection);
+      }
     };
-    handleScroll();
+    const handleScroll = () => {
+      if (frame === null) frame = window.requestAnimationFrame(updateScrollState);
+    };
+    updateScrollState();
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll);
 
@@ -395,12 +397,13 @@ export default function App() {
     }
 
     return () => {
+      if (frame !== null) window.cancelAnimationFrame(frame);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
   }, []);
 
-  const hasOverlay = isRsvpOpen || isEnvelopeOpen || isEnvelopePresent || activeLightboxIndex !== null;
+  const hasOverlay = isGiftOpen || isRsvpOpen || isEnvelopeOpen || isEnvelopePresent || activeLightboxIndex !== null;
   useEffect(() => {
     if (hasOverlay) {
       pauseScroll();
@@ -424,6 +427,7 @@ export default function App() {
   }, [hasOverlay]);
 
   const heroRef = useRef(null);
+  const isHeroInView = useInView(heroRef, { initial: true });
   const { scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -434,33 +438,8 @@ export default function App() {
   }), [scrollYProgress]);
 
   const reducedMotion = useReducedMotion();
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 180, damping: 32, mass: 0.4 });
-  const heroImageY = useTransform(smoothProgress, [0, 1], ['-4%', '12%']);
-  const heroOpacity = useTransform(smoothProgress, [0, 0.75], [1, 0]);
+  const heroImageY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
 
-
-  const galleryPhotos = GALLERY_CONFIG.photos;
-  const galleryLayout = galleryPhotos.map((photo) => ({ photo }));
-  const galleryImageDimensions = {
-    '/assets/IMG_9535.JPG': [3316, 5120],
-    '/assets/IMG_9703.JPG': [2539, 3528],
-    '/assets/IMG_9704.JPG': [3354, 5120],
-    '/assets/IMG_9726.JPG': [3328, 5120],
-    '/assets/IMG_9758.JPG': [3648, 5472],
-    '/assets/IMG_9759.JPG': [3648, 5610],
-    '/assets/IMG_9761.JPG': [4808, 3426],
-    '/assets/IMG_9773.JPG': [3648, 5472],
-    '/assets/IMG_9779.JPG': [3648, 5588],
-    '/assets/IMG_9786.JPG': [3648, 5566],
-  };
-
-  const filteredPhotos = galleryLayout.map((item) => item.photo);
-
-  const handleCopy = (text, type) => {
-    navigator.clipboard.writeText(text);
-    setCopiedType(type);
-    setTimeout(() => setCopiedType(''), 2500);
-  };
 
   const handleToggleAudio = async () => {
     try {
@@ -473,24 +452,21 @@ export default function App() {
   };
 
   const scrollTo = (id) => {
-    smoothScrollTo(id, { offset: -60, duration: 1.35 });
+    smoothScrollTo(id, { offset: 0, duration: 0.95 });
     setIsMenuOpen(false);
   };
 
   return (
-    <div className="relative min-h-screen bg-[#FFFFFF] text-[#3D1821]">
-
-      <GoldenStardust />
-
+    <div className="relative min-h-screen bg-invitation-paper text-[#3D1821]">
 
       <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-3">
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={handleToggleAudio}
-          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full shadow-2xl backdrop-blur-md gold-hairline transition-colors text-xs font-semibold tracking-wider whitespace-nowrap ${isAudioPlaying
-              ? 'bg-[#8B0000] text-white border-[#8B0000] shadow-[0_8px_30px_rgba(139,0,0,0.25)]'
-              : 'bg-white/95 text-[#3D1821]'
+          className={`flex items-center gap-2 px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-full shadow-2xl gold-hairline transition-colors text-xs font-semibold tracking-wider whitespace-nowrap ${isAudioPlaying
+              ? 'bg-invitation-accent text-invitation-on-accent border-invitation-accent shadow-[0_8px_30px_rgba(139,0,0,0.25)]'
+              : 'bg-invitation-paper/95 text-[#3D1821]'
             }`}
           title={isAudioPlaying ? 'Dừng phát nhạc' : `Phát nhạc lãng mạn (${MUSIC_CONFIG.title})`}
           aria-label={isAudioPlaying ? 'Tắt nhạc' : 'Bật nhạc'}
@@ -515,7 +491,7 @@ export default function App() {
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
           onClick={() => setIsRsvpOpen(true)}
-          className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-[#8B0000] hover:brightness-90 text-white text-xs font-semibold tracking-widest uppercase shadow-xl gold-hairline flex items-center gap-2 whitespace-nowrap"
+          className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-invitation-accent hover:brightness-90 text-invitation-on-accent text-xs font-semibold tracking-widest uppercase shadow-xl border border-invitation-edge flex items-center gap-2 whitespace-nowrap"
         >
           <Heart size={18} fill="currentColor" className="text-white shrink-0" />
           <span>Hồi Âm</span>
@@ -523,19 +499,16 @@ export default function App() {
       </div>
 
 
-      <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 sm:pt-5 pointer-events-none transition-colors duration-500">
+      <header className="fixed top-0 inset-x-0 z-40 px-3 sm:px-6 pt-3 sm:pt-5 pointer-events-none">
         <div
-          className={`pointer-events-auto max-w-6xl mx-auto rounded-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between transition-colors duration-500 shadow-2xl ${isScrolled
-              ? 'bg-[#8B0000]/90 backdrop-blur-2xl border border-[#8B0000] text-white shadow-[0_15px_35px_rgba(0,0,0,0.45)]'
-              : 'bg-[#5B1722]/85 backdrop-blur-xl border border-[#F6D9DE]/30 text-white shadow-[0_10px_30px_rgba(65,12,24,0.28)]'
-            }`}
+          className="pointer-events-auto max-w-6xl mx-auto rounded-full px-4 sm:px-6 py-2 sm:py-2.5 flex items-center justify-between bg-invitation-accent border border-invitation-accent text-invitation-on-accent shadow-lg"
         >
 
           <button
             onClick={() => scrollTo('#home')}
             className="flex items-center gap-2 text-left group shrink-0 whitespace-nowrap"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#F8E7BD] bg-[#FFF7E6] ring-2 ring-white/50 flex items-center justify-center p-0.5 shadow-[0_0_12px_rgba(248,231,189,0.55)] group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-invitation-accent bg-invitation-paper ring-2 ring-invitation-accent/50 flex items-center justify-center p-0.5 shadow-[0_0_12px_rgba(248,231,189,0.55)] group-hover:scale-105 transition-transform overflow-hidden shrink-0">
               <MorphingHeaderMark />
             </div>
             <span className="header-couple-name">
@@ -555,14 +528,14 @@ export default function App() {
                 className={`text-xs font-medium tracking-[0.14em] hover:text-white transition-colors relative py-1 group whitespace-nowrap shrink-0 ${activeSection === href ? 'text-white' : 'text-white/70'}`}
               >
                 {label}
-                <span className={`absolute bottom-0 left-0 h-[1.5px] bg-[#FFDCE3] transition-all duration-300 group-hover:w-full ${activeSection === href ? 'w-full' : 'w-0'}`} />
+                <span className={`absolute bottom-0 left-0 h-[1.5px] bg-invitation-soft transition-all duration-300 group-hover:w-full ${activeSection === href ? 'w-full' : 'w-0'}`} />
               </button>
             ))}
           </nav>
 
 
           <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
-            <span className="px-3 sm:px-4 py-2 rounded-full border border-white/25 text-white text-[10px] sm:text-xs font-semibold tracking-[0.08em]">
+            <span className="px-3 sm:px-4 py-2 rounded-full border border-invitation-edge text-invitation-on-accent text-[10px] sm:text-xs font-semibold tracking-[0.08em]">
               {WEDDING_CONFIG.dateCompact}
             </span>
             
@@ -572,7 +545,7 @@ export default function App() {
 
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="p-2 rounded-full hover:bg-white/10 text-white xl:hidden transition-colors shrink-0"
+              className="p-2 rounded-full hover:bg-invitation-paper/10 text-white xl:hidden transition-colors shrink-0"
               aria-label="Menu"
             >
               {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -587,7 +560,7 @@ export default function App() {
               initial={{ opacity: 0, y: -10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.98 }}
-              className="pointer-events-auto xl:hidden max-w-sm mx-auto mt-2 bg-[#8B0000]/95 backdrop-blur-2xl border border-[#8B0000] rounded-2xl p-5 shadow-2xl text-white"
+              className="pointer-events-auto xl:hidden max-w-sm mx-auto mt-2 bg-invitation-accent border border-invitation-accent rounded-2xl p-5 shadow-2xl text-invitation-on-accent"
             >
               <div className="flex flex-col gap-2.5">
                 {NAV_CONFIG.map(({ href, mobileLabel }) => (
@@ -595,7 +568,7 @@ export default function App() {
                     key={href}
                     onClick={() => scrollTo(href)}
                     aria-current={activeSection === href ? 'location' : undefined}
-                    className={`text-left text-xs font-medium tracking-widest uppercase hover:text-white py-2 px-3 rounded-lg border-b border-white/10 transition-colors ${activeSection === href ? 'text-white bg-white/15 border-[#FFDCE3]/60' : 'text-white/70'}`}
+                    className={`text-left text-xs font-medium tracking-widest uppercase text-invitation-on-accent hover:bg-invitation-paper/15 py-2 px-3 rounded-lg border border-invitation-edge/40 transition-colors ${activeSection === href ? 'bg-invitation-paper/15' : ''}`}
                   >
                     {mobileLabel}
                   </button>
@@ -610,16 +583,17 @@ export default function App() {
 
 
       <section ref={heroRef} id="home" className="hero-composition">
-        <motion.div style={{ y: reducedMotion ? '-4%' : heroImageY }} className="hero-photo">
+        {isHeroInView && <GoldenStardust />}
+        <motion.div style={{ y: reducedMotion ? 0 : heroImageY }} className="hero-photo">
           <img loading="eager" fetchPriority="high" decoding="async"
             src={WEDDING_CONFIG.heroImage}
             alt={`${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName}`}
-            className="h-full w-full object-cover object-[center_79%]" />
-          <div className="hero-editorial-gradient absolute inset-0" />
+            className="h-full w-full object-cover object-top" />
         </motion.div>
+        <div className="hero-editorial-gradient" aria-hidden="true" />
 
-        <motion.div style={{ opacity: reducedMotion ? 1 : heroOpacity }} className="hero-layout">
-          <h1 className="sr-only">Lễ thành hôn {COUPLE_CONFIG.groom.fullName} & {COUPLE_CONFIG.bride.fullName}</h1>
+        <div className="hero-layout">
+          <h1 className="sr-only">Lễ thành hôn {COUPLE_CONFIG.groom.fullName} &amp; {COUPLE_CONFIG.bride.fullName}</h1>
           <Reveal delay={0.1} className="hero-person hero-person-groom">
             <span className="hero-eyebrow">{COUPLE_CONFIG.groom.role}</span>
             <p className="hero-name">{COUPLE_CONFIG.groom.shortName}</p>
@@ -637,21 +611,22 @@ export default function App() {
             <div className="hero-date-number" aria-label={WEDDING_CONFIG.dateCompact}>
               {WEDDING_CONFIG.dateCompact.split('.')[0].split('–').map((day, index) => (
                 <React.Fragment key={day}>
-                  {index > 0 && <span className="hero-date-join" aria-hidden="true">&</span>}
+                  {index > 0 && <span className="hero-date-join" aria-hidden="true">&amp;</span>}
                   <span className="hero-date-day">{day}</span>
                 </React.Fragment>
               ))}
             </div>
             <p className="hero-date-month">THÁNG {WEDDING_CONFIG.dateCompact.split('.')[1]} <span aria-hidden="true">/</span> {WEDDING_CONFIG.dateCompact.split('.')[2]}</p>
             <p className="hero-full-name">{WEDDING_CONFIG.dayOfWeek}</p>
+            <time className="hero-date-compact" dateTime={WEDDING_CONFIG.dateCompact.split('.').reverse().join('-')}>{WEDDING_CONFIG.dateCompact}</time>
           </Reveal>
           <Reveal delay={0.4} className="hero-invitation">
             <span className="hero-eyebrow">Trân trọng kính mời</span>
             <p className="hero-invitation-title">Chung vui<br />cùng chúng mình</p>
-            <button onClick={() => setIsEnvelopeOpen(true)} className="hero-primary-button">Mở thiệp mời <span aria-hidden="true">↗</span></button>
-            <button onClick={() => setIsRsvpOpen(true)} className="hero-rsvp-button">Xác nhận tham dự <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" /></button>
+            <button type="button" onClick={() => setIsEnvelopeOpen(true)} className="hero-primary-button">Mở thiệp mời <span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={() => setIsRsvpOpen(true)} className="hero-rsvp-button">Xác nhận tham dự <ArrowRight size={14} strokeWidth={1.8} aria-hidden="true" /></button>
           </Reveal>
-        </motion.div>
+        </div>
         <button
           type="button"
           onClick={() => scrollTo('#countdown')}
@@ -664,7 +639,7 @@ export default function App() {
         </button>
       </section>
 
-      <div id="countdown" className="bg-[#8B0000] text-white px-5 py-7 sm:py-9">
+      <div id="countdown" className="bg-invitation-accent text-invitation-on-accent px-5 py-7 sm:py-9">
         <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 md:gap-12">
           <div className="text-center md:text-left md:max-w-sm">
             <span className="hero-eyebrow">Đếm từng khoảnh khắc</span>
@@ -676,7 +651,7 @@ export default function App() {
 
 
       <section id="couple" className="wedding-decorated-section py-20 sm:py-32 md:py-36 px-4 sm:px-8 max-w-6xl mx-auto">
-        <WeddingDecoration kind="rings" side="right" />
+        <WeddingDecoration kind="couple" side="right" />
         <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
             THE COUPLE · VỀ CHÚNG MÌNH
@@ -685,9 +660,9 @@ export default function App() {
             Cô Dâu <span className="font-script text-4xl sm:text-5xl md:text-6xl text-[#8B0000]">&</span> Chú Rể
           </h2>
           <div className="flex items-center justify-center gap-4 my-4 sm:my-5 text-[#8B0000]">
-            <div className="h-[1px] w-12 sm:w-14 bg-[#8B0000]/50" />
+            <div className="h-[1px] w-12 sm:w-14 bg-invitation-accent/50" />
             <Crown size={16} />
-            <div className="h-[1px] w-12 sm:w-14 bg-[#8B0000]/50" />
+            <div className="h-[1px] w-12 sm:w-14 bg-invitation-accent/50" />
           </div>
           <p className="text-[#79515C] text-sm sm:text-base md:text-lg leading-relaxed font-light">
             Hai nửa mảnh ghép hoàn hảo, tìm thấy sự đồng điệu trong tâm hồn và cùng nhau vẽ nên câu chuyện hạnh phúc dài lâu.
@@ -697,7 +672,6 @@ export default function App() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 items-stretch">
 
           <Reveal delay={0}
-            whileHover={{ y: -6 }}
             className="glass-luxury-light rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col items-center text-center relative overflow-hidden"
           >
             <div className="absolute top-4 left-5 sm:top-6 sm:left-6 text-[9px] sm:text-[10px] font-bold tracking-[0.25em] text-[#8B0000] uppercase">
@@ -729,7 +703,7 @@ export default function App() {
               {COUPLE_CONFIG.groom.bio}
             </p>
 
-            <div className="mt-auto pt-4 sm:pt-5 border-t border-[#8B0000] w-full flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-[#8B0000] font-medium">
+            <div className="mt-auto pt-4 sm:pt-5 border-t border-invitation-accent w-full flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-[#8B0000] font-medium">
               {COUPLE_CONFIG.groom.traits.map((trait, idx) => (
                 <React.Fragment key={trait}>
                   {idx > 0 && <span>✦</span>}
@@ -741,7 +715,6 @@ export default function App() {
 
 
           <Reveal delay={0.2}
-            whileHover={{ y: -6 }}
             className="glass-luxury-light rounded-3xl p-6 sm:p-10 md:p-12 flex flex-col items-center text-center relative overflow-hidden"
           >
             <div className="absolute top-4 left-5 sm:top-6 sm:left-6 text-[9px] sm:text-[10px] font-bold tracking-[0.25em] text-[#8B0000] uppercase">
@@ -773,7 +746,7 @@ export default function App() {
               {COUPLE_CONFIG.bride.bio}
             </p>
 
-            <div className="mt-auto pt-4 sm:pt-5 border-t border-[#8B0000] w-full flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-[#8B0000] font-medium">
+            <div className="mt-auto pt-4 sm:pt-5 border-t border-invitation-accent w-full flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-[#8B0000] font-medium">
               {COUPLE_CONFIG.bride.traits.map((trait, idx) => (
                 <React.Fragment key={trait}>
                   {idx > 0 && <span>✦</span>}
@@ -787,8 +760,8 @@ export default function App() {
 
 
 
-      {false && <section id="story" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4] relative">
-        <WeddingDecoration kind="letter" side="left" />
+      {false && <section id="story" className="wedding-decorated-section py-28 sm:py-36 bg-invitation-soft relative">
+        <WeddingDecoration kind="bow" side="left" />
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
@@ -798,9 +771,9 @@ export default function App() {
               Chuyện Tình Chúng Mình
             </h2>
             <div className="flex items-center justify-center gap-4 my-5 text-[#8B0000]">
-              <div className="h-[1px] w-14 bg-[#8B0000]/50" />
+              <div className="h-[1px] w-14 bg-invitation-accent/50" />
               <Compass size={16} />
-              <div className="h-[1px] w-14 bg-[#8B0000]/50" />
+              <div className="h-[1px] w-14 bg-invitation-accent/50" />
             </div>
             <p className="text-[#79515C] text-base leading-relaxed font-light">
               Những chương hồi kỷ niệm được dệt nên từ những thấu hiểu, sẻ chia và tình yêu chân thành qua năm tháng.
@@ -810,10 +783,10 @@ export default function App() {
 
           <div className="relative">
 
-            <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-[1.5px] bg-[#8B0000]/20 -translate-x-1/2" />
+            <div className="absolute left-5 md:left-1/2 top-0 bottom-0 w-[1.5px] bg-invitation-accent/20 -translate-x-1/2" />
             <div
               ref={storyProgressRef}
-              className="absolute left-5 md:left-1/2 top-0 w-[2.5px] bg-gradient-to-b from-[#FFFFFF] via-[#8B0000] to-[#8B0000] -translate-x-1/2 shadow-[0_0_12px_rgba(139,0,0,0.75)] origin-top h-0 pointer-events-none rounded-full"
+              className="absolute left-5 md:left-1/2 top-0 w-[2.5px] bg-gradient-to-b from-invitation-paper via-invitation-accent to-invitation-accent -translate-x-1/2 shadow-[0_0_12px_rgba(139,0,0,0.75)] origin-top h-0 pointer-events-none rounded-full"
             />
 
             <div className="space-y-8 sm:space-y-14">
@@ -848,7 +821,7 @@ export default function App() {
 
 
                   <div className="absolute left-5 md:left-1/2 top-6 md:top-1/2 -translate-x-1/2 md:-translate-y-1/2 z-10 flex items-center justify-center">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#8B0000] text-[#8B0000] flex items-center justify-center shadow-md gold-hairline ring-4 ring-[#FFF1F4]">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-invitation-accent text-[#8B0000] flex items-center justify-center shadow-md gold-hairline ring-4 ring-invitation-accent">
                       <Crown size={12} />
                     </div>
                   </div>
@@ -863,7 +836,7 @@ export default function App() {
 
 
       <section id="event" className="wedding-decorated-section py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
-        <WeddingDecoration kind="glasses" side="right" />
+        <WeddingDecoration kind="champagne" side="right" />
         <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
           <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
             WEDDING ITINERARY
@@ -872,9 +845,9 @@ export default function App() {
             Lễ Cưới & Tiệc Mừng
           </h2>
           <div className="flex items-center justify-center gap-4 my-5 text-[#8B0000]">
-            <div className="h-[1px] w-14 bg-[#8B0000]/50" />
+            <div className="h-[1px] w-14 bg-invitation-accent/50" />
             <Calendar size={16} />
-            <div className="h-[1px] w-14 bg-[#8B0000]/50" />
+            <div className="h-[1px] w-14 bg-invitation-accent/50" />
           </div>
           <p className="text-[#79515C] text-base leading-relaxed font-light">
             Trân trọng gửi đến quý khách thời gian và địa điểm tổ chức các nghi thức trọng đại.
@@ -896,31 +869,8 @@ export default function App() {
               <span className="text-xs tracking-[0.2em]">THÁNG {WEDDING_CONFIG.dateCompact.split('.')[1]} · {WEDDING_CONFIG.dateCompact.split('.')[2]}</span>
             </div>
           </div>
-          <div className="reception-details">
-            <div>
-              <h4 className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#8B0000] mb-6"><Clock size={17} /> Chương trình tiệc</h4>
-              <ol className="reception-program">
-                {EVENTS_CONFIG.reception.program.map((item, index) => {
-                  const [time, ...description] = item.split(' — ');
-                  return <li key={item} className="flex gap-4 sm:gap-6">
-                    <span className="font-serif text-2xl text-[#8B0000] shrink-0 w-16">{time}</span>
-                    <div className="pb-6"><span className="text-[9px] font-semibold uppercase tracking-widest text-[#79515C]">{String(index + 1).padStart(2, '0')}</span><p className="text-sm text-[#603E47] leading-6 mt-1">{description.join(' — ') || item}</p></div>
-                  </li>;
-                })}
-              </ol>
-            </div>
-            <div className="reception-venue">
-              <div>
-                <h4 className="flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-[#8B0000] mb-4"><MapPin size={17} /> Địa điểm tổ chức</h4>
-                <p className="font-serif text-2xl sm:text-3xl text-[#8B0000] leading-snug">{EVENTS_CONFIG.reception.locationName}</p>
-                <p className="text-sm text-[#603E47] leading-7 mt-3">{EVENTS_CONFIG.reception.venueDetails}</p>
-              </div>
-              <div className="flex flex-wrap gap-3 mt-6">
-                <a href={EVENTS_CONFIG.reception.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#8B0000] text-white text-xs font-semibold hover:brightness-90"><Navigation size={15} /> Chỉ đường</a>
-                <a href={EVENTS_CONFIG.reception.googleCalendarUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-[#8B0000] text-[#8B0000] text-xs font-semibold hover:bg-white"><Calendar size={15} /> Lưu vào lịch</a>
-              </div>
-            </div>
-          </div>
+          <MainPartyTimeline />
+          <MainWeddingAddress onOpenGift={() => setIsGiftOpen(true)} />
         </Reveal>
 
 
@@ -954,8 +904,8 @@ export default function App() {
       </section>
 
 
-      <section id="gallery" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4]">
-        <WeddingDecoration kind="bouquet" side="left" />
+      <section id="gallery" className="wedding-decorated-section py-28 sm:py-36 bg-invitation-soft">
+        <WeddingDecoration kind="bow" side="left" />
         <div className="max-w-[90rem] mx-auto px-3 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
             <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
@@ -965,9 +915,9 @@ export default function App() {
               Khoảnh Khắc Ngọt Ngào
             </h2>
             <div className="flex items-center justify-center gap-4 my-5 text-[#8B0000]">
-              <div className="h-[1px] w-14 bg-[#8B0000]/50" />
+              <div className="h-[1px] w-14 bg-invitation-accent/50" />
               <Crown size={16} />
-              <div className="h-[1px] w-14 bg-[#8B0000]/50" />
+              <div className="h-[1px] w-14 bg-invitation-accent/50" />
             </div>
             <p className="text-[#79515C] text-base leading-relaxed font-light">
               Những thước phim tình yêu đong đầy cảm xúc, ghi dấu bước ngoặt trọng đại nhất của hai chúng mình.
@@ -976,54 +926,44 @@ export default function App() {
 
 
           <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-            <AnimatePresence initial={false} mode="popLayout">
-              {galleryLayout.map(({ photo }, index) => (
-                <motion.div
-                  key={photo.src}
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ amount: 0.2, once: true }}
-                  transition={{ duration: 0.3 }}
-                  onClick={() => setActiveLightboxIndex(index)}
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`Phóng to ảnh: ${photo.title}`}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault();
-                      setActiveLightboxIndex(index);
-                    }
-                  }}
-                  className="group relative mb-6 sm:mb-8 break-inside-avoid rounded-2xl overflow-hidden shadow-xl bg-white p-2 gold-hairline cursor-zoom-in"
-                >
-                  <img loading="lazy" decoding="async" src={photo.src} alt={photo.title} className="block w-full h-auto rounded-xl object-contain" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4 sm:p-6 text-white">
-                    <h4 className="font-serif text-xl sm:text-2xl font-light mt-1 text-white">{photo.title}</h4>
-                    <p className="text-xs text-white/80 line-clamp-2 mt-1 font-light">{photo.caption}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+            {v2AlbumPhotos.map((photo, index) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() => setActiveLightboxIndex(index)}
+                aria-label={`Phóng to ${photo.title.toLowerCase()}`}
+                className="relative mb-6 sm:mb-8 block w-full break-inside-avoid rounded-2xl overflow-hidden shadow-xl bg-invitation-paper p-2 gold-hairline cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4"
+              >
+                <img
+                  src={photo.src}
+                  width={photo.width}
+                  height={photo.height}
+                  alt={photo.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full h-auto rounded-xl object-contain"
+                />
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
-
       <AnimatePresence>
         {activeLightboxIndex !== null && (
           <LuxuryLightbox
-            photo={filteredPhotos[activeLightboxIndex]}
+            photo={v2AlbumPhotos[activeLightboxIndex]}
             currentIndex={activeLightboxIndex}
-            total={filteredPhotos.length}
+            total={v2AlbumPhotos.length}
             onClose={() => setActiveLightboxIndex(null)}
             onPrev={() =>
               setActiveLightboxIndex((prev) =>
-                prev === 0 ? filteredPhotos.length - 1 : prev - 1
+                prev === 0 ? v2AlbumPhotos.length - 1 : prev - 1
               )
             }
             onNext={() =>
               setActiveLightboxIndex((prev) =>
-                prev === filteredPhotos.length - 1 ? 0 : prev + 1
+                prev === v2AlbumPhotos.length - 1 ? 0 : prev + 1
               )
             }
           />
@@ -1035,121 +975,7 @@ export default function App() {
       <Guestbook />
 
 
-      <section id="gift" className="wedding-decorated-section py-28 sm:py-36 bg-[#FFF1F4]">
-        <WeddingDecoration kind="bouquet" side="right" />
-        <div className="max-w-4xl mx-auto px-5 sm:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
-              WEDDING GIFT
-            </span>
-            <h2 className="font-serif text-4xl sm:text-6xl text-[#8B0000] font-normal">
-              Hộp Mừng Cưới
-            </h2>
-            <div className="flex items-center justify-center gap-4 my-5 text-[#8B0000]">
-              <div className="h-[1px] w-14 bg-[#8B0000]/50" />
-              <Crown size={16} />
-              <div className="h-[1px] w-14 bg-[#8B0000]/50" />
-            </div>
-            <p className="text-[#603E47] text-base leading-relaxed font-normal">
-              Sự hiện diện của quý khách là món quà quý giá nhất. Tuy nhiên, nếu quý khách ở xa hoặc mong muốn gửi gắm lời chúc mừng, xin vui lòng tham khảo thông tin mừng cưới dưới đây:
-            </p>
-          </div>
-
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 max-w-md md:max-w-none mx-auto">
-                <motion.div
-                  key="groom-account"
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="glass-luxury-dark text-white rounded-3xl p-8 sm:p-10 gold-hairline shadow-2xl text-center relative overflow-hidden pt-14 sm:pt-14"
-                >
-                  <div className="absolute top-4 right-6 text-[10px] font-bold tracking-widest text-[#FFDCE3] uppercase">
-                    {GIFT_CONFIG.groom.bankName.toUpperCase()}
-                  </div>
-
-                  <span className="text-[9px] font-bold tracking-[0.3em] text-[#FFDCE3] uppercase block mb-1">
-                    TÀI KHOẢN CHÚ RỂ
-                  </span>
-                  <h3 className="font-serif text-2xl font-light text-[#FFFFFF] mb-4">
-                    {GIFT_CONFIG.groom.accountHolder}
-                  </h3>
-
-
-                  <div className="w-44 h-44 sm:w-52 sm:h-52 mx-auto bg-white p-3 rounded-2xl shadow-xl border-2 border-[#8B0000] mb-6 flex items-center justify-center">
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      src={GIFT_CONFIG.groom.qrUrl}
-                      alt="Mã QR Chú Rể"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5 text-sm text-white/90 mb-6 font-normal">
-                    <p>Ngân hàng: <strong>{GIFT_CONFIG.groom.bankName}</strong></p>
-                    <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-                      Số tài khoản: <strong className="font-mono text-base text-white tracking-wider">{GIFT_CONFIG.groom.accountNumber}</strong>
-                    </p>
-                    <p>Chủ tài khoản: <strong>{GIFT_CONFIG.groom.accountHolder}</strong></p>
-                  </div>
-
-                  <button
-                    onClick={() => handleCopy(GIFT_CONFIG.groom.accountNumber, 'groom')}
-                    className="w-full py-3.5 rounded-full bg-[#8B0000] hover:bg-[#8B0000] hover:brightness-90 text-white text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition-colors"
-                  >
-                    {copiedType === 'groom' ? <Check size={16} /> : <Copy size={16} />}
-                    {copiedType === 'groom' ? 'Đã sao chép số tài khoản!' : 'Sao chép số tài khoản'}
-                  </button>
-                </motion.div>
-                <motion.div
-                  key="bride-account"
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  exit={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="glass-luxury-dark text-white rounded-3xl p-8 sm:p-10 gold-hairline shadow-2xl text-center relative overflow-hidden pt-14 sm:pt-14"
-                >
-                  <div className="absolute top-4 right-6 text-[10px] font-bold tracking-widest text-[#FFDCE3] uppercase">
-                    {GIFT_CONFIG.bride.bankName}
-                  </div>
-
-                  <span className="text-[9px] font-bold tracking-[0.3em] text-[#FFDCE3] uppercase block mb-1">
-                    TÀI KHOẢN CÔ DÂU
-                  </span>
-                  <h3 className="font-serif text-2xl font-light text-[#FFFFFF] mb-4">
-                    {GIFT_CONFIG.bride.accountHolder}
-                  </h3>
-
-
-                  <div className="w-44 h-44 sm:w-52 sm:h-52 mx-auto bg-white p-3 rounded-2xl shadow-xl border-2 border-[#8B0000] mb-6 flex items-center justify-center">
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      src={GIFT_CONFIG.bride.qrUrl}
-                      alt="Mã QR Cô Dâu"
-                      className="w-full h-full object-contain"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5 text-sm text-white/90 mb-6 font-normal">
-                    <p>Ngân hàng: <strong>{GIFT_CONFIG.bride.bankName}</strong></p>
-                    <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
-                      Số tài khoản: <strong className="font-mono text-base text-white tracking-wider">{GIFT_CONFIG.bride.accountNumber}</strong>
-                    </p>
-                    <p>Chủ tài khoản: <strong>{GIFT_CONFIG.bride.accountHolder}</strong></p>
-                  </div>
-
-                  <button
-                    onClick={() => handleCopy(GIFT_CONFIG.bride.accountNumber, 'bride')}
-                    className="w-full py-3.5 rounded-full bg-[#8B0000] hover:bg-[#8B0000] hover:brightness-90 text-white text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition-colors"
-                  >
-                    {copiedType === 'bride' ? <Check size={16} /> : <Copy size={16} />}
-                    {copiedType === 'bride' ? 'Đã sao chép số tài khoản!' : 'Sao chép số tài khoản'}
-                  </button>
-                </motion.div>
-          </div>
-        </div>
-      </section>
+      <MainWeddingGift onOpen={() => setIsGiftOpen(true)} />
 
 
       <section className="wedding-farewell">
@@ -1157,7 +983,7 @@ export default function App() {
         <Reveal className="relative z-10 max-w-3xl mx-auto px-6 sm:px-10">
           <div className="flex items-center justify-center gap-5 mb-8 text-[#FFDCE3]">
             <span className="h-px w-14 bg-current opacity-40" />
-            <WeddingMorphEmblem className="w-12 h-12" autoCycle={true} interval={3200} strokeWidth={3.4} showOuterRing={false} />
+            <WeddingMorphEmblem className="w-12 h-12" autoCycle={true} interval={3200} strokeWidth={3.4} showOuterRing={false} activeColor="#FFFFFF" />
             <span className="h-px w-14 bg-current opacity-40" />
           </div>
           <p className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] uppercase text-[#FFDCE3] mb-6">Một lời hẹn, một ngày chung đôi</p>
@@ -1166,9 +992,9 @@ export default function App() {
             Sự hiện diện của bạn là niềm hạnh phúc của chúng mình.<br className="hidden sm:block" /> Cùng nâng ly và lưu giữ những khoảnh khắc thật đẹp nhé!
           </p>
           <div className="farewell-date">
-            <span className="h-px w-8 sm:w-16 bg-white/30" />
+            <span className="h-px w-8 sm:w-16 bg-invitation-paper/30" />
             <span>{WEDDING_CONFIG.dateCompact}</span>
-            <span className="h-px w-8 sm:w-16 bg-white/30" />
+            <span className="h-px w-8 sm:w-16 bg-invitation-paper/30" />
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
             <button onClick={() => setIsRsvpOpen(true)} className="farewell-primary">Xác nhận tham dự <ArrowRight size={15} strokeWidth={1.8} aria-hidden="true" /></button>
@@ -1181,7 +1007,7 @@ export default function App() {
 
       <footer className="wedding-footer">
         <div className="wedding-footer-ornament" aria-hidden="true">
-          <span /><Heart size={16} strokeWidth={1.5} /><span />
+          <span /><img src="/assets/cl3/74bcd95e02.png" alt="" loading="lazy" width={22} height={22} /><span />
         </div>
         <p className="wedding-footer-eyebrow">TỪ HAI CHÚNG MÌNH</p>
         <h2 className="wedding-footer-title">Cảm ơn vì đã ở đây</h2>
@@ -1197,6 +1023,7 @@ export default function App() {
       />
 
 
+      {isGiftOpen && <GiftSheet className="main-wedding-gift-sheet" onClose={closeGift} />}
       <RoyalRSVPModal isOpen={isRsvpOpen} onClose={() => setIsRsvpOpen(false)} />
     </div>
   );

@@ -1,3 +1,5 @@
+import { getInvitationConfig } from '../src/invitationConfig.js';
+
 export default async function handler(req, res) {
   if (!['POST', 'GET'].includes(req.method)) {
     res.setHeader('Allow', 'GET, POST');
@@ -8,9 +10,22 @@ export default async function handler(req, res) {
   try {
     const data = req.method === 'GET' ? {} : typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     if (!data || typeof data !== 'object' || Array.isArray(data)) return res.status(400).json({ message: 'Dữ liệu không hợp lệ.' });
+    const action = req.method === 'GET' ? 'listWishes' : data.action === 'wish' ? 'wish' : 'rsvp';
+    const invitationSide = action === 'rsvp' ? getInvitationConfig(process.env.VITE_INVITATION_SIDE).side : undefined;
     const response = await fetch(url, {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ action: req.method === 'GET' ? 'listWishes' : data.action === 'wish' ? 'wish' : 'rsvp', relation: data.relation, emoji: data.emoji, name: data.name, phone: data.phone, attending: data.attending, side: data.side, guests: data.guests, message: data.message, token }),
+      body: JSON.stringify({
+        action,
+        relation: data.relation,
+        emoji: data.emoji,
+        name: data.name,
+        attending: data.attending,
+        side: data.side,
+        invitationSide,
+        guests: data.guests,
+        message: data.message,
+        token,
+      }),
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) throw new Error('Upstream failure');
@@ -19,7 +34,7 @@ export default async function handler(req, res) {
     if (req.method === 'GET' && !Array.isArray(result.wishes)) {
       return res.status(502).json({ message: 'Apps Script chưa trả về danh sách lời chúc. Vui lòng kiểm tra phiên bản triển khai.' });
     }
-    if (req.method === 'POST' && data.action === 'wish' &&
+    if (action === 'wish' &&
         (result.sheet !== 'Sổ Lưu Bút' || !Number.isInteger(result.row) || result.row < 2)) {
       return res.status(502).json({ message: 'Chưa xác nhận được dòng lưu lời chúc. Vui lòng liên hệ cô dâu/chú rể trước khi gửi lại.' });
     }

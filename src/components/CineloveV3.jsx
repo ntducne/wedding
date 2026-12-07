@@ -3,7 +3,8 @@ import CineloveWishFooter from './CineloveWishFooter';
 import GiftSheet from './CineloveGiftSheet';
 import RoyalRSVPModal from './RoyalRSVPModal';
 import { useMusic } from './CineloveV2';
-import { COUPLE_CONFIG, EVENTS_CONFIG, RSVP_CONFIG, TIMELINE_CONFIG, WEDDING_CONFIG } from '../config';
+import { COUPLE_CONFIG, EVENTS_CONFIG, RSVP_CONFIG, WEDDING_CONFIG } from '../config';
+import { partyTimeline } from './partyTimeline';
 import rawLayout from './cineloveV3Layout.json';
 import photos from './cineloveV3Photos.json';
 import './CineloveV3Fonts.css';
@@ -45,18 +46,11 @@ const textOverrides = {
   gXzOzY34Qw: escapeHtml(address),
   s62iPICr54: WEDDING_CONFIG.dateCompact,
 };
-const timelineText = {
-  'Lễ đính hôn': 'Hai gia đình sum họp, trao nhau lời hẹn trước sự chứng kiến của người thân.',
-  'Check-in': 'Đón khách, chụp ảnh lưu niệm và nhận những lời chúc đầu tiên.',
-  'Ăn tiệc': 'Cùng nhau nâng ly, thưởng thức bữa tiệc và chung vui trong ngày trọng đại.',
-  'Đón khách': 'Chào đón người thân, bạn bè và chụp ảnh lưu niệm cùng cô dâu chú rể.',
-  'Làm lễ': 'Khoảnh khắc thiêng liêng khi hai chúng mình chính thức về chung một nhà.',
-};
 [['Pc9hSKfc_z', 'tXyoCgZ0HG', 'J8lr5DouoI'], ['tUCs-aYlPV', 'UUGTTcN-cW', 'WSYV_EoGa5'], ['Dx4tN_pUil', 'acR5JiY7uG', 'JW7si-dOmM']].forEach(([time, title, content], index) => {
-  const item = TIMELINE_CONFIG[index];
+  const item = partyTimeline[index];
   textOverrides[time] = item.time;
   textOverrides[title] = escapeHtml(item.title);
-  textOverrides[content] = escapeHtml(timelineText[item.title] || '');
+  textOverrides[content] = escapeHtml(item.description);
 });
 textOverrides['OSM7Y-J93G'] = 'Timeline Tiệc';
 textOverrides['41Ae2Q0Izx'] = 'Hẹn gặp bạn';

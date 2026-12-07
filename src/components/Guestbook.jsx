@@ -104,9 +104,9 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
           <motion.div
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-[#8B0000]/10 border border-[#8B0000] text-left flex items-start gap-3 shadow-sm"
+            className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-invitation-accent/10 border border-invitation-accent text-left flex items-start gap-3 shadow-sm"
           >
-            <div className="p-1.5 rounded-full bg-[#8B0000]/15 text-[#8B0000] shrink-0 mt-0.5">
+            <div className="p-1.5 rounded-full bg-invitation-accent/15 text-[#8B0000] shrink-0 mt-0.5">
               <AlertCircle size={18} />
             </div>
             <div className="flex-1">
@@ -120,7 +120,7 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
             <button
               type="button"
               onClick={() => setWishErrorMessage('')}
-              className="text-[#8B0000]/60 hover:text-[#8B0000] p-1 rounded-full hover:bg-black/5 transition-colors"
+              className="text-[#8B0000]/60 hover:text-[#8B0000] p-1 rounded-full hover:bg-invitation-shade/5 transition-colors"
               title="Đóng thông báo"
             >
               <X size={16} />
@@ -133,9 +133,9 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
           <motion.div
             initial={{ opacity: 0, y: -8, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-[#8B0000]/10 border border-[#8B0000] text-left flex items-start gap-3 shadow-sm"
+            className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-invitation-accent/10 border border-invitation-accent text-left flex items-start gap-3 shadow-sm"
           >
-            <div className="p-1.5 rounded-full bg-[#8B0000]/15 text-[#8B0000] shrink-0 mt-0.5">
+            <div className="p-1.5 rounded-full bg-invitation-accent/15 text-[#8B0000] shrink-0 mt-0.5">
               <Check size={18} />
             </div>
             <div className="flex-1">
@@ -149,7 +149,7 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
             <button
               type="button"
               onClick={() => setWishSuccessMessage('')}
-              className="text-[#8B0000]/60 hover:text-[#8B0000] p-1 rounded-full hover:bg-black/5 transition-colors"
+              className="text-[#8B0000]/60 hover:text-[#8B0000] p-1 rounded-full hover:bg-invitation-shade/5 transition-colors"
               title="Đóng thông báo"
             >
               <X size={16} />
@@ -192,8 +192,8 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
                   type="button"
                   onClick={() => setSelectedEmoji(emoji)}
                   className={`w-9 h-9 rounded-full flex items-center justify-center text-base transition-colors ${selectedEmoji === emoji
-                      ? 'bg-[#8B0000] text-white scale-110 shadow-sm'
-                      : 'bg-white hover:bg-[#FFFFFF] gold-hairline-subtle'
+                      ? 'bg-invitation-accent text-invitation-on-accent scale-110 shadow-sm'
+                      : 'bg-invitation-paper hover:bg-invitation-paper gold-hairline-subtle'
                     }`}
                 >
                   {emoji}
@@ -204,7 +204,7 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
             <button
               type="submit"
               disabled={isWishLoading}
-              className="w-full whitespace-nowrap px-6 py-3.5 rounded-full bg-[#8B0000] hover:bg-[#8B0000] hover:brightness-90 text-white text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-70 cursor-pointer disabled:cursor-not-allowed"
+              className="w-full whitespace-nowrap px-6 py-3.5 rounded-full bg-invitation-accent hover:bg-invitation-accent hover:brightness-90 text-invitation-on-accent border border-invitation-edge text-xs font-bold tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-70 cursor-pointer disabled:cursor-not-allowed"
             >
               {isWishLoading ? (
                 <>
@@ -226,7 +226,7 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
 
   return (
     <section id="wishes" className="wedding-decorated-section py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
-        <WeddingDecoration kind="letter" side="right" />
+        <WeddingDecoration kind="hearts" side="right" />
       <div className="text-center max-w-2xl mx-auto mb-16">
         <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
           GUESTBOOK
@@ -235,9 +235,9 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
           Sổ Lưu Bút
         </h2>
         <div className="flex items-center justify-center gap-4 my-5 text-[#8B0000]">
-          <div className="h-[1px] w-14 bg-[#8B0000]/50" />
+          <div className="h-[1px] w-14 bg-invitation-accent/50" />
           <Heart size={16} fill="currentColor" />
-          <div className="h-[1px] w-14 bg-[#8B0000]/50" />
+          <div className="h-[1px] w-14 bg-invitation-accent/50" />
         </div>
         <p className="text-[#79515C] text-base leading-relaxed font-light">
           Mỗi lời chúc phúc từ quý khách là món quà vô giá, tiếp thêm yêu thương cho hành trình trăm năm của đôi bạn trẻ.

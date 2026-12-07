@@ -6,7 +6,7 @@ import { getInvitationConfig } from './src/invitationConfig.js';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  for (const key of ['GOOGLE_SCRIPT_URL', 'RSVP_TOKEN']) {
+  for (const key of ['GOOGLE_SCRIPT_URL', 'RSVP_TOKEN', 'VITE_INVITATION_SIDE']) {
     if (env[key]) process.env[key] = env[key];
   }
   // Absolute origin for Open Graph links. Vercel exposes the production domain at build time.

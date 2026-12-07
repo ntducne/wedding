@@ -16,7 +16,7 @@ export const COUPLE_CONFIG = {
     badge: 'PORTRAIT I',
     bio: '“Một người bạn đời điềm tĩnh, ấm áp và luôn muốn tạo dựng một mái ấm bình yên cho người mình yêu thương nhất.”',
     traits: ['Song Ngư', 'Software Engineer', 'Yêu Thu Hoài'],
-    avatar: '/assets/groom.jpg',
+    avatar: '/assets/photos/HTH_5351.jpg',
     parents: {
       father: 'Ông Nguyễn Hữu Sinh',
       mother: 'Bà Đoàn Thị Điệp',
@@ -142,7 +142,7 @@ export const WEDDING_CONFIG = {
   footerLocationTag: `${day} · 12 · 2026 — ${isHaTinhInvitation ? 'XÓM ÍCH HẬU, HÀ TĨNH' : 'HOÀNG GIA 2, HÀ NỘI'}`,
 
 
-  heroImage: '/assets/wedding-hero.jpeg',
+  heroImage: '/assets/IMG_9761.JPG',
 };
 
 
