@@ -104,7 +104,7 @@ const EMPTY_RSVP_FORM = {
   name: '',
   phone: '',
   attending: 'yes',
-  side: 'both',
+  side: RSVP_CONFIG.defaultSide,
   guests: '1',
   message: '',
 };

@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useState } from 'react';
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertCircle, Check, Heart, Loader2, Send, X } from 'lucide-react';
 import { Input, Label, ListBox, Select, TextArea, TextField } from '@heroui/react';
@@ -8,26 +8,35 @@ import { RSVP_CONFIG } from '../config';
 const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
   const [sheetWishes, setSheetWishes] = useState([]);
   const [loadWishesError, setLoadWishesError] = useState('');
+  const loadController = useRef(null);
+  const loadWishes = useCallback(async () => {
+    loadController.current?.abort();
+    const controller = new AbortController();
+    loadController.current = controller;
+    try {
+      const response = await fetch(RSVP_CONFIG.apiUrl, { signal: controller.signal });
+      const data = await response.json();
+      if (!response.ok || data.ok !== true || !Array.isArray(data.wishes)) {
+        throw new Error(response.status === 405
+          ? 'API trên website chưa được cập nhật để tải lời chúc.'
+          : data.message || 'Chưa tải được lời chúc. Vui lòng quay lại sau.');
+      }
+      setSheetWishes(data.wishes);
+      setLoadWishesError('');
+    } catch (err) {
+      if (err.name !== 'AbortError') setLoadWishesError(err.message || 'Chưa tải được lời chúc. Vui lòng quay lại sau.');
+    }
+  }, []);
+
   useEffect(() => {
     if (formOnly) return;
-    const controller = new AbortController();
-    const load = async () => {
-      try {
-        const response = await fetch(RSVP_CONFIG.apiUrl, { signal: controller.signal });
-        const data = await response.json();
-        if (!response.ok || data.ok !== true || !Array.isArray(data.wishes)) {
-          throw new Error(response.status === 405
-            ? 'API trên website chưa được cập nhật để tải lời chúc.'
-            : data.message || 'Chưa tải được lời chúc. Vui lòng quay lại sau.');
-        }
-        setSheetWishes(data.wishes); setLoadWishesError('');
-      } catch (err) {
-        if (err.name !== 'AbortError') setLoadWishesError(err.message || 'Chưa tải được lời chúc. Vui lòng quay lại sau.');
-      }
+    loadWishes();
+    const interval = setInterval(loadWishes, 60000);
+    return () => {
+      loadController.current?.abort();
+      clearInterval(interval);
     };
-    load(); const interval = setInterval(load, 60000);
-    return () => { controller.abort(); clearInterval(interval); };
-  }, [formOnly]);
+  }, [formOnly, loadWishes]);
   const [newWishName, setNewWishName] = useState('');
   const [newWishRelation, setNewWishRelation] = useState('Bạn bè thân thiết');
   const [newWishMessage, setNewWishMessage] = useState('');
@@ -73,7 +82,8 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
       const result = await response.json();
       if (result.ok !== true) throw new Error(result.message || 'Chưa xác nhận được lời chúc đã lưu.');
       if (result.sheet !== 'Sổ Lưu Bút' || !Number.isInteger(result.row)) throw new Error('Chưa xác nhận được dòng lưu lời chúc.');
-      setWishSuccessMessage('Đã gửi lời chúc. Lời chúc sẽ hiển thị sau khi được duyệt.');
+      setWishSuccessMessage('Đã gửi lời chúc.');
+      if (!formOnly) loadWishes();
       onWishSaved?.(result);
       setNewWishName('');
       setNewWishMessage('');

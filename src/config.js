@@ -1,20 +1,11 @@
-
-
+import { getInvitationConfig } from './invitationConfig.js';
 
 const invitationPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
-export const IS_V2_INVITATION = ['/v2', '/v2/38'].includes(invitationPath);
-export const IS_V3_INVITATION = ['/v3', '/v3/38'].includes(invitationPath);
-const isHaTinhInvitation = ['/38', '/v2/38', '/v3/38'].includes(invitationPath);
-
-const receptionVenue = isHaTinhInvitation ? {
-  locationName: 'Sân bóng Xóm Ích Hậu',
-  address: 'Xã Đông Kinh, Tỉnh Hà Tĩnh',
-  googleMapsUrl: 'https://maps.app.goo.gl/XxmVhjtVRLp4iQAh9?g_st=ic',
-  mapCoordinates: '18.4386829,105.8358539',
-} : {
-  locationName: 'Trung tâm Tiệc Cưới Hoàng Gia 2',
-  address: 'Số 39, ngõ 74 Nguyễn Thị Định, Hà Nội',
-};
+export const IS_V2_INVITATION = invitationPath === '/v2';
+export const IS_V3_INVITATION = invitationPath === '/v3';
+const { side: invitationSide, dateCompact, venue: receptionVenue } = getInvitationConfig(import.meta.env?.VITE_INVITATION_SIDE);
+const isHaTinhInvitation = invitationSide === 'bride';
+const day = dateCompact.slice(0, 2);
 
 export const COUPLE_CONFIG = {
   groom: {
@@ -136,11 +127,11 @@ export const WEDDING_CONFIG = {
   targetDate: new Date(isHaTinhInvitation ? '2026-12-19T11:00:00+07:00' : '2026-12-27T00:00:00+07:00'),
 
 
-  day: isHaTinhInvitation ? '19' : '27',
+  day,
   monthYear: 'THÁNG MƯỜI HAI · 2026',
   dayOfWeek: isHaTinhInvitation ? 'THỨ BẢY' : 'CHỦ NHẬT',
-  dateCompact: isHaTinhInvitation ? '19.12.2026' : '27.12.2026',
-  timeCompact: isHaTinhInvitation ? '19.12' : '27.12',
+  dateCompact,
+  timeCompact: dateCompact.slice(0, 5),
   lunarDate: '',
 
 
@@ -148,7 +139,7 @@ export const WEDDING_CONFIG = {
   romanticQuote: '“Hạnh phúc lớn nhất của cuộc đời là tìm được một người cùng ta già đi.”',
   invitationMessage: '“Sự hiện diện của Quý khách là niềm vinh hạnh to lớn và lời chúc phúc quý giá nhất cho khởi đầu hôn nhân của chúng mình.”',
   footerQuote: '“Tình yêu chân thật không bao giờ có hồi kết. Nó chỉ ngày một sâu đậm hơn theo năm tháng.”',
-  footerLocationTag: `${isHaTinhInvitation ? '19' : '27'} · 12 · 2026 — ${isHaTinhInvitation ? 'XÓM ÍCH HẬU, HÀ TĨNH' : 'HOÀNG GIA 2, HÀ NỘI'}`,
+  footerLocationTag: `${day} · 12 · 2026 — ${isHaTinhInvitation ? 'XÓM ÍCH HẬU, HÀ TĨNH' : 'HOÀNG GIA 2, HÀ NỘI'}`,
 
 
   heroImage: '/assets/wedding-hero.jpeg',
@@ -342,6 +333,7 @@ export const GIFT_CONFIG = {
 
 export const RSVP_CONFIG = {
   apiUrl: '/api/wedding',
+  defaultSide: invitationSide,
   deadline: '25.11.2026',
   note: 'Cảm ơn bạn đã dành tình cảm và cùng chúng mình chia sẻ niềm vui trong ngày đặc biệt này.',
   relations: [
