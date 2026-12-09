@@ -3,7 +3,7 @@ import { Calendar, QrCode } from 'lucide-react';
 import { EVENTS_CONFIG } from '../config';
 import { partyTimeline } from './partyTimeline';
 
-export function MainPartyTimeline() {
+export function MainPartyTimeline({ showDescriptions = true }) {
   return (
     <section className="main-party-timeline" aria-labelledby="party-timeline-heading">
       <h3 id="party-timeline-heading">Timeline Tiệc</h3>
@@ -16,7 +16,7 @@ export function MainPartyTimeline() {
             <div className="main-party-timeline-copy">
               <time>{time}</time>
               <h4>{title}</h4>
-              <p>{description}</p>
+              {showDescriptions && <p>{description}</p>}
             </div>
             <span className="main-party-timeline-heart" aria-hidden="true">♥</span>
             <img className="main-party-timeline-art" src={illustration} alt="" loading="lazy" />

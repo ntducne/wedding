@@ -192,6 +192,6 @@ export default function CineloveV3() {
       <CineloveWishFooter onOpenGift={() => setGiftOpen(true)} />
       {hearts.map(heart => <span key={heart.id} className="cl3-heart" aria-hidden="true" style={{ left: `${heart.left}%`, fontSize: heart.size, animationDelay: `${heart.delay}s` }} onAnimationEnd={() => setHearts(current => current.filter(item => item.id !== heart.id))}>♥</span>)}
     </div>
-    {giftOpen && <GiftSheet onClose={() => setGiftOpen(false)} />}
+    <GiftSheet isOpen={giftOpen} onClose={() => setGiftOpen(false)} />
   </main>;
 }

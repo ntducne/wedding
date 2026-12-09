@@ -13,8 +13,11 @@ const CANVAS_WIDTH = 393;
 const TIMELINE_TOP = 1722;
 const TIMELINE_ROW = 135;
 const TIMELINE_SHIFT = 90 + TIMELINE_CONFIG.length * TIMELINE_ROW;
+const CEREMONY_TOP = 1719.17;
+const CEREMONY_END = 1987.1;
+const DETAILS_TOP = 2510.36;
 // The template has no venue text, so the layout below the map illustration is pushed down to make room for it.
-const ADDRESS_TOP = 2818 + TIMELINE_SHIFT;
+const ADDRESS_TOP = 2818;
 const ADDRESS_SHIFT = 92;
 // The RSVP card grew taller than the template's, so the album section is pushed down as well.
 const ALBUM_TOP = 3190;
@@ -23,10 +26,25 @@ const RSVP_SHIFT = 64;
 const RSVP_GAP_FROM = 2900;
 const RSVP_GAP = 30;
 const CANVAS_HEIGHT = 4302 + ADDRESS_SHIFT + RSVP_SHIFT + RSVP_GAP + TIMELINE_SHIFT;
-const LAYOUT = layout.map(node => {
-  const shift = (node.top >= 1700 ? TIMELINE_SHIFT : 0) + (node.top >= 2830 ? ADDRESS_SHIFT : 0) + (node.top >= ALBUM_TOP ? RSVP_SHIFT : 0) + (node.top >= RSVP_GAP_FROM ? RSVP_GAP : 0);
-  return shift ? { ...node, top: node.top + shift } : node;
-});
+const layoutTop = top => top
+  + (top >= 1700 ? TIMELINE_SHIFT : 0)
+  + (top >= 2830 ? ADDRESS_SHIFT : 0)
+  + (top >= ALBUM_TOP ? RSVP_SHIFT : 0)
+  + (top >= RSVP_GAP_FROM ? RSVP_GAP : 0);
+const DETAILS_CANVAS_TOP = layoutTop(DETAILS_TOP);
+const RSVP_CANVAS_TOP = layoutTop(RSVP_GAP_FROM) - RSVP_GAP;
+const isCeremonyNode = ({ top }) => top >= CEREMONY_TOP && top < CEREMONY_END;
+const isDetailsNode = ({ top }) => top >= DETAILS_TOP && top < ALBUM_TOP;
+const LAYOUT = layout.filter(node => !isCeremonyNode(node) && !isDetailsNode(node))
+  .map(node => ({ ...node, top: layoutTop(node.top) }));
+const CEREMONY_LAYOUT = layout.filter(isCeremonyNode).map(node => ({ ...node, top: node.top - CEREMONY_TOP }));
+const DETAILS_LAYOUT = layout.filter(({ top }) => top >= DETAILS_TOP && top < RSVP_GAP_FROM)
+  .map(node => ({ ...node, top: layoutTop(node.top) - DETAILS_CANVAS_TOP }));
+const RSVP_LAYOUT = layout.filter(({ top }) => top >= RSVP_GAP_FROM && top < ALBUM_TOP)
+  .map(node => ({ ...node, top: layoutTop(node.top) - RSVP_CANVAS_TOP }));
+const WEDDING_CEREMONY_HEIGHT = CEREMONY_END - CEREMONY_TOP;
+export const WEDDING_DETAILS_HEIGHT = RSVP_CANVAS_TOP - DETAILS_CANVAS_TOP;
+const WEDDING_RSVP_HEIGHT = layoutTop(ALBUM_TOP) - RSVP_CANVAS_TOP;
 const NBSP = ' ';
 const DIRECTION_NODES = new Set(['UyfejciK6J', 'LuYUjaINTD', 'vty6CgcLAi', '4Jcr-VWSLo']);
 const { groom, bride } = COUPLE_CONFIG;
@@ -88,7 +106,7 @@ function RsvpCard() {
   return <div className="cl2-rsvp">
     <h3>Xác nhận tham dự</h3>
     <p>{RSVP_CONFIG.note}</p>
-    <p>Chúng mình rất mong được đón bạn, vì sự hiện diện của bạn là niềm vui lớn nhất của chúng mình.</p>
+    <p>{RSVP_CONFIG.welcomeNote}</p>
     <button type="button" onClick={() => setOpen(true)}>Xác nhận tham dự</button>
     <RoyalRSVPModal isOpen={open} onClose={() => setOpen(false)} />
   </div>;
@@ -130,15 +148,34 @@ function CanvasNode({ node, onGift }) {
   </Tag>;
 }
 
-function AddressBlock() {
+function AddressBlock({ top }) {
   const { locationName, address } = EVENTS_CONFIG.reception;
-  return <div className="cl2-node" data-effect="fade-in" style={{ top: ADDRESS_TOP, left: 24, width: 345, zIndex: 8, '--cl2-duration': '1.6s', '--cl2-delay': '0s' }}>
+  return <div className="cl2-node" data-effect="fade-in" style={{ top, left: 24, width: 345, zIndex: 8, '--cl2-duration': '1.6s', '--cl2-delay': '0s' }}>
     <div className="cl2-address">
       <div className="cl2-address-label">Địa điểm tổ chức tiệc cưới</div>
       <div className="cl2-address-name">{locationName}</div>
       <div className="cl2-address-line">{address}</div>
     </div>
   </div>;
+}
+
+function CineloveWeddingCeremony() {
+  return <section className="cl2-wedding-details" style={{ top: layoutTop(CEREMONY_TOP), height: WEDDING_CEREMONY_HEIGHT }} aria-label="Lễ thành hôn">
+    {CEREMONY_LAYOUT.map(node => <CanvasNode key={node.id} node={node} />)}
+  </section>;
+}
+
+export function CineloveWeddingDetails({ top = DETAILS_CANVAS_TOP }) {
+  return <section className="cl2-wedding-details" style={{ top, height: WEDDING_DETAILS_HEIGHT }} aria-label="Địa điểm tổ chức và đếm ngược">
+    {DETAILS_LAYOUT.map(node => <CanvasNode key={node.id} node={node} />)}
+    <AddressBlock top={layoutTop(ADDRESS_TOP) - DETAILS_CANVAS_TOP} />
+  </section>;
+}
+
+function CineloveWeddingRsvp({ onGift }) {
+  return <section className="cl2-wedding-details" style={{ top: RSVP_CANVAS_TOP, height: WEDDING_RSVP_HEIGHT }} aria-label="Xác nhận tham dự">
+    {RSVP_LAYOUT.map(node => <CanvasNode key={node.id} node={node} onGift={onGift} />)}
+  </section>;
 }
 
 function Timeline() {
@@ -245,7 +282,9 @@ export default function CineloveV2() {
       <div className="cl2-canvas" style={{ height: CANVAS_HEIGHT, transform: `scale(${scale})` }}>
         {LAYOUT.map(node => <CanvasNode key={node.id} node={node} onGift={() => setGiftOpen(true)} />)}
         <Timeline />
-        <AddressBlock />
+        <CineloveWeddingCeremony />
+        <CineloveWeddingDetails />
+        <CineloveWeddingRsvp onGift={() => setGiftOpen(true)} />
       </div>
     </div>
     {stage === 'ready' && <div className="cl2-ui">
@@ -255,6 +294,6 @@ export default function CineloveV2() {
       </button>
       <CineloveWishFooter onOpenGift={() => setGiftOpen(true)} />
     </div>}
-    {giftOpen && <GiftSheet onClose={() => setGiftOpen(false)} />}
+    <GiftSheet isOpen={giftOpen} onClose={() => setGiftOpen(false)} />
   </main>;
 }

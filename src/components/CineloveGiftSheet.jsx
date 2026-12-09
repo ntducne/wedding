@@ -1,35 +1,29 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
+import { Drawer } from '@heroui/react';
 import { GIFT_CONFIG } from '../config';
-
-export function Sheet({ label, onClose, className = '', children }) {
-  const sheet = useRef(null);
-  useEffect(() => {
-    const previous = document.activeElement;
-    const onKey = event => { if (event.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    sheet.current?.focus();
-    return () => { document.removeEventListener('keydown', onKey); previous?.focus?.(); };
-  }, [onClose]);
-  return <div className="cl2-sheet-layer" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-    <div className={`cl2-sheet ${className}`} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} ref={sheet} data-lenis-prevent>
-      <button type="button" className="cl2-sheet-close" onClick={onClose} aria-label="Đóng">×</button>
-      {children}
-    </div>
-  </div>;
-}
 
 function Account({ title, account }) {
   const [copied, setCopied] = useState(false);
-  const copy = async () => {
+  const copy = async (event) => {
+    const button = event.currentTarget;
     try {
       await navigator.clipboard.writeText(account.accountNumber);
     } catch {
+      const drawer = button.closest('[role="dialog"]');
+      if (!drawer?.isConnected) return;
       const field = document.createElement('textarea');
       field.value = account.accountNumber;
-      document.body.appendChild(field);
-      field.select();
-      document.execCommand('copy');
-      field.remove();
+      field.readOnly = true;
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      drawer.appendChild(field);
+      try {
+        field.select();
+        if (!document.execCommand('copy')) return;
+      } finally {
+        field.remove();
+        button.focus({ preventScroll: true });
+      }
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
@@ -48,13 +42,25 @@ function Account({ title, account }) {
   </>;
 }
 
-export default function GiftSheet({ onClose, className }) {
-  return <Sheet label="QR Chuyển Khoản" onClose={onClose} className={className}>
-    <h2>QR Chuyển Khoản</h2>
-    <span className="cl2-sheet-arc" aria-hidden="true" />
-    <h3>Gửi Quà Mừng</h3>
-    <p>Quét QR code để gửi yêu thương trực tiếp tới:</p>
-    <Account title="Chú rể" account={GIFT_CONFIG.groom} />
-    <Account title="Cô dâu" account={GIFT_CONFIG.bride} />
-  </Sheet>;
+export default function GiftSheet({ isOpen, onClose, className = '' }) {
+  return <Drawer isOpen={isOpen} onOpenChange={open => { if (!open) onClose(); }}>
+    <Drawer.Backdrop className="cl2-gift-drawer-backdrop" isDismissable>
+      <Drawer.Content placement="bottom" className="cl2-gift-drawer-content">
+        <Drawer.Dialog className={`cl2-sheet ${className}`} data-lenis-prevent>
+          <Drawer.Handle />
+          <Drawer.CloseTrigger aria-label="Đóng" />
+          <Drawer.Header className="cl2-gift-drawer-header">
+            <Drawer.Heading level={2}>QR Chuyển Khoản</Drawer.Heading>
+            <span className="cl2-sheet-arc" aria-hidden="true" />
+            <h3>Gửi Quà Mừng</h3>
+            <p>Quét QR code để gửi yêu thương trực tiếp tới:</p>
+          </Drawer.Header>
+          <Drawer.Body>
+            <Account title="Chú rể" account={GIFT_CONFIG.groom} />
+            <Account title="Cô dâu" account={GIFT_CONFIG.bride} />
+          </Drawer.Body>
+        </Drawer.Dialog>
+      </Drawer.Content>
+    </Drawer.Backdrop>
+  </Drawer>;
 }

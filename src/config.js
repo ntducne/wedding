@@ -3,7 +3,8 @@ import { getInvitationConfig } from './invitationConfig.js';
 const invitationPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '';
 export const IS_V2_INVITATION = invitationPath === '/v2';
 export const IS_V3_INVITATION = invitationPath === '/v3';
-const { side: invitationSide, dateCompact, venue: receptionVenue } = getInvitationConfig(import.meta.env?.VITE_INVITATION_SIDE);
+export const IS_V4_INVITATION = invitationPath === '/v4';
+const { side: invitationSide, dateCompact, lunarDate: receptionLunarDate, venue: receptionVenue } = getInvitationConfig(import.meta.env?.VITE_INVITATION_SIDE);
 const isHaTinhInvitation = invitationSide === 'bride';
 const day = dateCompact.slice(0, 2);
 
@@ -161,6 +162,7 @@ export const EVENTS_CONFIG = {
     title: 'Lễ Thành Hôn & Tiệc Cưới',
     description: 'Đón tiếp quý quan khách, đối tác & bạn bè thân thiết',
     receptionTime: isHaTinhInvitation ? '11:00' : '17:30',
+    lunarDate: receptionLunarDate,
     program: isHaTinhInvitation ? [
       '09:00 — Lễ đính hôn',
       '10:30 — Check-in',
@@ -336,6 +338,7 @@ export const RSVP_CONFIG = {
   defaultSide: invitationSide,
   deadline: '25.11.2026',
   note: 'Cảm ơn bạn đã dành tình cảm và cùng chúng mình chia sẻ niềm vui trong ngày đặc biệt này.',
+  welcomeNote: 'Chúng mình rất mong được đón bạn, vì sự hiện diện của bạn là niềm vui lớn nhất của chúng mình.',
   relations: [
     'Bạn bè thân thiết',
     'Họ Hàng & Gia Đình',

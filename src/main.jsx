@@ -30,6 +30,7 @@ import Reveal from './Reveal';
 import { v2AlbumPhotos } from './components/cineloveAlbumPhotos';
 import CineloveV2 from './components/CineloveV2';
 import CineloveV3 from './components/CineloveV3';
+import CineloveV4 from './components/CineloveV4';
 import GiftSheet from './components/CineloveGiftSheet';
 import { MainPartyTimeline, MainWeddingAddress, MainWeddingGift } from './components/MainWeddingDetails';
 import RoyalRSVPModal from './components/RoyalRSVPModal';
@@ -49,6 +50,7 @@ import WeddingDecoration from './components/WeddingDecoration';
 import {
   IS_V2_INVITATION,
   IS_V3_INVITATION,
+  IS_V4_INVITATION,
   COUPLE_CONFIG,
   WEDDING_CONFIG,
   EVENTS_CONFIG,
@@ -58,7 +60,7 @@ import {
   NAV_CONFIG,
 } from './config';
 
-document.documentElement.toggleAttribute('data-main-invitation', !IS_V2_INVITATION && !IS_V3_INVITATION);
+document.documentElement.toggleAttribute('data-main-invitation', !IS_V2_INVITATION && !IS_V3_INVITATION && !IS_V4_INVITATION);
 document.title = `${COUPLE_CONFIG.groom.shortName} & ${COUPLE_CONFIG.bride.shortName} — Thiệp Cưới Hạnh Phúc · ${WEDDING_CONFIG.dateCompact}`;
 const metaDesc = document.querySelector('meta[name="description"]');
 if (metaDesc) {
@@ -1023,14 +1025,16 @@ export default function App() {
       />
 
 
-      {isGiftOpen && <GiftSheet className="main-wedding-gift-sheet" onClose={closeGift} />}
+      <GiftSheet isOpen={isGiftOpen} className="main-wedding-gift-sheet" onClose={closeGift} />
       <RoyalRSVPModal isOpen={isRsvpOpen} onClose={() => setIsRsvpOpen(false)} />
     </div>
   );
 }
 
+const Invitation = IS_V4_INVITATION ? CineloveV4 : IS_V3_INVITATION ? CineloveV3 : IS_V2_INVITATION ? CineloveV2 : App;
+
 createRoot(document.getElementById('root')).render(
   <MotionConfig reducedMotion="user" transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
-    {IS_V3_INVITATION ? <CineloveV3 /> : IS_V2_INVITATION ? <CineloveV2 /> : <App />}
+    <Invitation />
   </MotionConfig>
 );

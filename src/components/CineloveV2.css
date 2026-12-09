@@ -25,6 +25,7 @@
 @keyframes animation-wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(3deg); } 75% { transform: rotate(-3deg); } }
 
 /* Venue address */
+.cl2-wedding-details { position: absolute; inset-inline: 0; }
 .cl2-address { text-align: center; color: #000; }
 .cl2-address-label { margin-bottom: 4px; color: var(--cl2-red); font: 500 11px/1.6 Lora, Georgia, serif; letter-spacing: .18em; text-transform: uppercase; }
 .cl2-address-name { color: var(--cl2-red); font: 700 24px/1.25 'Cormorant Garamond', 'Times New Roman', serif; }
@@ -124,11 +125,11 @@
 .cl2-toggle-thumb { position: absolute; left: 50%; top: -4px; z-index: 1; display: block; width: 37px; height: 37px; border: 1px solid #fff; border-radius: 50%; object-fit: cover; transform: translateX(-50%); }
 .cl2-toggle-icon { position: absolute; left: 50%; bottom: 0; width: 36px; height: 36px; padding: 7px; color: #fff; transform: translateX(-50%); }
 
-/* Bottom sheets */
-.cl2-sheet-layer { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: flex-end; justify-content: center; background: #00000080; animation: fadeIn .25s ease; font-family: Arial, sans-serif; }
-.cl2-sheet { position: relative; width: min(100vw, max(393px, 55vh)); max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; padding: 22px 20px 28px; border-radius: 14px 14px 0 0; background: #fff; color: #1d1d1f; text-align: center; animation: cl2-sheet-up .3s ease; }
-@keyframes cl2-sheet-up { 0% { transform: translateY(100%); } }
-.cl2-sheet-close { position: absolute; top: 10px; right: 14px; border: 0; background: none; color: #777; font: 22px/1 Arial, sans-serif; cursor: pointer; }
+/* Gift drawer */
+.cl2-gift-drawer-backdrop { z-index: 2000; background: #00000080; }
+.cl2-gift-drawer-content { justify-content: center; }
+.cl2-sheet[data-placement='bottom'] { max-width: max(393px, 55vh); max-height: 92dvh; padding: 14px 20px max(24px, env(safe-area-inset-bottom)); border-radius: 14px 14px 0 0; background: #fff; color: #1d1d1f; font-family: Arial, sans-serif; text-align: center; }
+.cl2-gift-drawer-header { gap: 0; }
 .cl2-sheet h2 { margin: 0; color: #ef5870; font-size: 20px; font-weight: 700; }
 .cl2-sheet-arc { display: block; width: 24px; height: 8px; margin: 3px auto 16px; border-bottom: 3px solid #f88396; border-radius: 0 0 24px 24px; }
 .cl2-sheet h3 { margin: 0 0 14px; font-size: 16px; font-weight: 700; }

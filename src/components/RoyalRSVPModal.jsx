@@ -108,7 +108,20 @@ const EMPTY_RSVP_FORM = {
   message: '',
 };
 
-export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inline = false }) {
+const DIALOG_FORM_CLASSES = {
+  form: 'space-y-4',
+  field: 'wedding-field min-w-0',
+  select: 'wedding-field w-full min-w-0',
+  label: 'wedding-label',
+  control: 'wedding-control',
+  popover: 'wedding-select-popover',
+  row: 'grid grid-cols-1 sm:grid-cols-2 gap-4',
+  submit: 'w-full mt-3 py-3.5 px-6 rounded-xl bg-invitation-accent hover:bg-invitation-accent hover:brightness-90 text-invitation-on-accent border border-invitation-edge font-semibold text-xs tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-75 cursor-pointer disabled:cursor-not-allowed',
+  error: 'mb-5 p-3.5 sm:p-4 rounded-2xl bg-invitation-accent/10 border border-invitation-accent text-left flex items-start gap-3 shadow-sm',
+  success: 'relative py-5 sm:py-8 text-center',
+};
+
+export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inline = false, formClasses = DIALOG_FORM_CLASSES, showNamePlaceholder = true }) {
   const [formData, setFormData] = useState({ ...EMPTY_RSVP_FORM });
   const [isSuccess, setIsSuccess] = useState(false);
   const [submittedAttendance, setSubmittedAttendance] = useState(null);
@@ -200,7 +213,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
 
   const content = (
     isSuccess ? (
-              <div className="relative py-5 sm:py-8 text-center">
+              <div className={formClasses.success}>
                 <div className="absolute left-2 top-4 text-[#D7AA64]/70" aria-hidden="true"><Sparkles size={22} strokeWidth={1.2} /></div>
                 <div className="absolute right-3 top-14 text-[#D7AA64]/70" aria-hidden="true"><Sparkles size={16} strokeWidth={1.2} /></div>
                 <motion.div
@@ -234,7 +247,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
               </div>
             ) : (
               <div>
-                <div className="text-center mb-7">
+                {!inline && <div className="text-center mb-7">
                   <span className="text-[10px] font-bold tracking-[0.35em] text-[#8B0000] uppercase block mb-1.5">
                     XÁC NHẬN THAM DỰ
                   </span>
@@ -244,14 +257,15 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                   <p className="text-xs text-[#89636D] mt-2 font-light">
                     {RSVP_CONFIG.note}
                   </p>
-                </div>
+                </div>}
 
 
                 {errorMessage && (
                   <motion.div
                     initial={{ opacity: 0, y: -8, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    className="mb-5 p-3.5 sm:p-4 rounded-2xl bg-invitation-accent/10 border border-invitation-accent text-left flex items-start gap-3 shadow-sm"
+                    className={formClasses.error}
+                    role="alert"
                   >
                     <div className="p-1.5 rounded-full bg-invitation-accent/15 text-[#8B0000] shrink-0 mt-0.5">
                       <AlertCircle size={18} />
@@ -275,28 +289,28 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                   </motion.div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <TextField value={formData.name} onChange={(value) => setFormData({ ...formData, name: value })} isRequired className="wedding-field min-w-0">
-                    <Label className="wedding-label">Họ và tên của quý khách *</Label>
+                <form onSubmit={handleSubmit} className={formClasses.form}>
+                  <TextField value={formData.name} onChange={(value) => setFormData({ ...formData, name: value })} isRequired className={formClasses.field}>
+                    <Label className={formClasses.label}>Họ và tên của quý khách</Label>
                     <Input type="text"
-                      placeholder="Ví dụ: Nguyễn Văn An" className="wedding-control" />
+                      placeholder={showNamePlaceholder ? "Ví dụ: Nguyễn Văn An" : undefined} className={formClasses.control} />
                   </TextField>
 
                   <Select value={formData.side}
-                    onChange={(value) => setFormData({ ...formData, side: value })} className="wedding-field w-full min-w-0" aria-label="Quý khách là khách của ai?">
-                    <Label className="wedding-label">Quý khách là khách của ai?</Label>
-                    <Select.Trigger className="wedding-control"><Select.Value /><Select.Indicator /></Select.Trigger>
-                    <Select.Popover className="wedding-select-popover"><ListBox><ListBox.Item id="both" textValue="Bạn chung của cả hai">Bạn chung của cả hai</ListBox.Item>
+                    onChange={(value) => setFormData({ ...formData, side: value })} className={formClasses.select} aria-label="Quý khách là khách của ai?">
+                    <Label className={formClasses.label}>Quý khách là khách của ai?</Label>
+                    <Select.Trigger className={formClasses.control}><Select.Value /><Select.Indicator /></Select.Trigger>
+                    <Select.Popover className={formClasses.popover}><ListBox><ListBox.Item id="both" textValue="Bạn chung của cả hai">Bạn chung của cả hai</ListBox.Item>
                       <ListBox.Item id="groom" textValue={`Nhà trai (Chú rể ${COUPLE_CONFIG.groom.shortName})`}>Nhà trai (Chú rể {COUPLE_CONFIG.groom.shortName})</ListBox.Item>
                       <ListBox.Item id="bride" textValue={`Nhà gái (Cô dâu ${COUPLE_CONFIG.bride.shortName})`}>Nhà gái (Cô dâu {COUPLE_CONFIG.bride.shortName})</ListBox.Item></ListBox></Select.Popover>
                   </Select>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className={formClasses.row}>
                     <Select value={formData.attending}
-                      onChange={(value) => setFormData({ ...formData, attending: value })} className="wedding-field w-full min-w-0" aria-label="Quý khách sẽ tham dự chứ?">
-                      <Label className="wedding-label">Quý khách sẽ tham dự chứ?</Label>
-                      <Select.Trigger className="wedding-control"><Select.Value /><Select.Indicator /></Select.Trigger>
-                      <Select.Popover className="wedding-select-popover"><ListBox><ListBox.Item id="yes" textValue="✨ Chắc chắn tôi sẽ tham dự">✨ Chắc chắn tôi sẽ tham dự</ListBox.Item>
+                      onChange={(value) => setFormData({ ...formData, attending: value })} className={formClasses.select} aria-label="Quý khách sẽ tham dự chứ?">
+                      <Label className={formClasses.label}>Quý khách sẽ tham dự chứ?</Label>
+                      <Select.Trigger className={formClasses.control}><Select.Value /><Select.Indicator /></Select.Trigger>
+                      <Select.Popover className={formClasses.popover}><ListBox><ListBox.Item id="yes" textValue="✨ Chắc chắn tôi sẽ tham dự">✨ Chắc chắn tôi sẽ tham dự</ListBox.Item>
                         <ListBox.Item id="no" textValue="💌 Rất tiếc tôi có lịch bận">💌 Rất tiếc tôi có lịch bận</ListBox.Item></ListBox></Select.Popover>
                     </Select>
 
@@ -305,23 +319,23 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                       onChange={(value) => setFormData({ ...formData, guests: value })}
                       isRequired={formData.attending === 'yes'}
                       isDisabled={formData.attending === 'no'}
-                      className="wedding-field min-w-0"
+                      className={formClasses.field}
                     >
-                      <Label className="wedding-label">Số người tham dự</Label>
-                      <Input type="number" inputMode="numeric" min={1} max={5} step={1} className="wedding-control" />
+                      <Label className={formClasses.label}>Số người tham dự</Label>
+                      <Input type="number" inputMode="numeric" min={1} max={5} step={1} className={formClasses.control} />
                     </TextField>
                   </div>
 
-                  <TextField value={formData.message} onChange={(value) => setFormData({ ...formData, message: value })} className="wedding-field min-w-0">
-                    <Label className="wedding-label">Lời chúc gửi đến Cô Dâu & Chú Rể</Label>
+                  <TextField value={formData.message} onChange={(value) => setFormData({ ...formData, message: value })} className={formClasses.field}>
+                    <Label className={formClasses.label}>Lời chúc gửi đến Cô Dâu & Chú Rể</Label>
                     <TextArea rows={2}
-                      placeholder="Gửi gắm đôi lời nhắn nhủ yêu thương..." className="wedding-control" />
+                      placeholder="Gửi gắm đôi lời nhắn nhủ yêu thương..." className={formClasses.control} />
                   </TextField>
 
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full mt-3 py-3.5 px-6 rounded-xl bg-invitation-accent hover:bg-invitation-accent hover:brightness-90 text-invitation-on-accent border border-invitation-edge font-semibold text-xs tracking-widest uppercase flex items-center justify-center gap-2 shadow-lg transition-colors disabled:opacity-75 cursor-pointer disabled:cursor-not-allowed"
+                    className={formClasses.submit}
                   >
                     {isLoading ? (
                       <>
