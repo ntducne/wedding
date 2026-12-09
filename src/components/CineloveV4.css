@@ -54,6 +54,7 @@
 }
 .cl4-ceremony h2 { position: relative; z-index: 1; margin: 0; font: inherit; }
 .cl4-ceremony h2 span { display: block; }
+.cl4-ceremony h2 .cl4-ceremony-title { margin-bottom: 8px; font: 700 26px/1.1 'Cormorant Garamond', Georgia, serif; letter-spacing: .14em; }
 .cl4-ceremony-date {
   position: relative;
   z-index: 1;
@@ -68,7 +69,7 @@
 .cl4-ceremony-lunar { position: relative; z-index: 1; margin: 3px 7px 0 0; font: italic 400 12.6px/19px Lora, Georgia, serif; text-transform: none; }
 .cl4-ceremony-flowers {
   position: absolute;
-  top: 44px;
+  top: 80px;
   right: 3px;
   width: 110px;
   height: 183px;
@@ -92,7 +93,6 @@
   height: auto;
   mask-image: linear-gradient(black 68%, transparent);
 }
-.cl4-wedding-flowers { position: absolute; top: 0; left: -4px; z-index: 2; width: 70px; height: 211px; object-fit: cover; }
 .cl4-calendar-stamp {
   position: absolute;
   bottom: 42px;
@@ -325,9 +325,9 @@
 .cl4-rsvp-submit:disabled { opacity: .65; cursor: wait; }
 .cl4-rsvp-error { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; padding: 10px; border: 1px solid #e5b7b7; border-radius: 9px; background: #fff2ee; }
 .cl4-rsvp-success { position: relative; padding-block: 18px 8px; text-align: center; }
-@container (min-width: 350px) {
-  .cl4-rsvp-row { grid-template-columns: minmax(0, 1fr) 112px; align-items: end; }
-  .cl4-rsvp-row .cl4-rsvp-label { white-space: nowrap; }
+@container (min-width: 400px) {
+  .cl4-rsvp-row { grid-template-columns: minmax(0, 1fr) minmax(0, 104px); align-items: end; }
+  .cl4-rsvp-row .cl4-rsvp-label { overflow-wrap: anywhere; text-wrap: balance; }
 }
 .cl4-album-photo {
   display: block;
@@ -378,7 +378,7 @@
 
 /* Staged reveals: once a section enters the viewport (.cl2-in), its parts animate in one after another. */
 .cl2-motion :is(.cl4-cover-script, .cl4-cover-names > span, .cl4-ceremony h2, .cl4-ceremony-date > *, .cl4-ceremony-lunar,
-  .cl4-ceremony-flowers, .cl4-wedding-portrait, .cl4-wedding-flowers, .cl4-calendar-stamp, .cl4-calendar,
+  .cl4-ceremony-flowers, .cl4-wedding-portrait, .cl4-calendar-stamp, .cl4-calendar,
   .cl4-timeline .main-party-timeline > h3, .cl4-timeline .main-party-timeline-ornament, .cl4-timeline .main-party-timeline-item,
   .cl4-rsvp-header, .cl4-rsvp-card form) {
   transition: opacity .9s ease-out var(--cl4-stage, 0s), transform 1.1s cubic-bezier(.2, .7, .2, 1) var(--cl4-stage, 0s), filter 1.1s ease-out var(--cl4-stage, 0s);
@@ -418,11 +418,9 @@
 .cl2-motion .cl2-node:not(.cl2-in) .cl4-timeline .main-party-timeline-item { opacity: 0; transform: translateY(26px); }
 
 /* Wedding calendar: portrait settles from a zoom, flowers and stamp follow, then the month grid. */
-.cl4-wedding-flowers { --cl4-stage: .4s; transform-origin: top left; }
 .cl4-calendar-stamp { --cl4-stage: .7s; }
 .cl4-calendar { --cl4-stage: .9s; }
 .cl2-motion .cl2-node:not(.cl2-in) .cl4-wedding-portrait { transform: scale(1.1); }
-.cl2-motion .cl2-node:not(.cl2-in) .cl4-wedding-flowers { opacity: 0; transform: rotate(-10deg) scale(.85); }
 .cl2-motion .cl2-node:not(.cl2-in) .cl4-calendar-stamp { opacity: 0; transform: rotate(-14deg) scale(.7); }
 
 /* RSVP card: card lifts in, then its header and form. */
@@ -431,3 +429,7 @@
 .cl4-rsvp-header { --cl4-stage: .2s; }
 .cl4-rsvp-card form { --cl4-stage: .4s; }
 
+/* Letter-spacing trails the last glyph; matching padding on the left keeps the label optically centred. */
+.cl4-page .cl2-address-label { padding-left: .18em; text-wrap: balance; }
+/* Countdown: wider boxes, tighter gaps, nudged left toward the car (right edge unchanged). */
+.cl4-page .cl2-countdown { gap: 6px; width: calc(100% + 12px); margin-left: -12px; }

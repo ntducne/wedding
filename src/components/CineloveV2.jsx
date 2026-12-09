@@ -148,11 +148,11 @@ function CanvasNode({ node, onGift }) {
   </Tag>;
 }
 
-function AddressBlock({ top }) {
+function AddressBlock({ top, label = 'Địa điểm tổ chức tiệc cưới' }) {
   const { locationName, address } = EVENTS_CONFIG.reception;
   return <div className="cl2-node" data-effect="fade-in" style={{ top, left: 24, width: 345, zIndex: 8, '--cl2-duration': '1.6s', '--cl2-delay': '0s' }}>
     <div className="cl2-address">
-      <div className="cl2-address-label">Địa điểm tổ chức tiệc cưới</div>
+      <div className="cl2-address-label">{label}</div>
       <div className="cl2-address-name">{locationName}</div>
       <div className="cl2-address-line">{address}</div>
     </div>
@@ -165,10 +165,10 @@ function CineloveWeddingCeremony() {
   </section>;
 }
 
-export function CineloveWeddingDetails({ top = DETAILS_CANVAS_TOP }) {
+export function CineloveWeddingDetails({ top = DETAILS_CANVAS_TOP, addressLabel }) {
   return <section className="cl2-wedding-details" style={{ top, height: WEDDING_DETAILS_HEIGHT }} aria-label="Địa điểm tổ chức và đếm ngược">
     {DETAILS_LAYOUT.map(node => <CanvasNode key={node.id} node={node} />)}
-    <AddressBlock top={layoutTop(ADDRESS_TOP) - DETAILS_CANVAS_TOP} />
+    <AddressBlock top={layoutTop(ADDRESS_TOP) - DETAILS_CANVAS_TOP} label={addressLabel} />
   </section>;
 }
 

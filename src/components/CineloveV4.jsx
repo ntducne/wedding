@@ -18,7 +18,7 @@ const CANVAS_WIDTH = 393;
 const COVER_PHOTO_ID = 'lloojEpatD';
 const coverPhoto = rawLayout.find(node => node.id === COVER_PHOTO_ID);
 const CEREMONY_START = coverPhoto.top + coverPhoto.height - 1;
-const CEREMONY_HEIGHT = 180;
+const CEREMONY_HEIGHT = 216;
 const CEREMONY_SPACING = 50;
 const TEMPLATE_TIMELINE_START = 696.99;
 const CEREMONY_SHIFT = CEREMONY_HEIGHT + CEREMONY_SPACING - (TEMPLATE_TIMELINE_START - CEREMONY_START);
@@ -143,7 +143,6 @@ function WeddingCalendar() {
   return <section {...place(canvasTop(TEMPLATE_CALENDAR_START), 0, CANVAS_WIDTH, 20, 'fade-in', 0, CALENDAR_HEIGHT)}
     className="cl2-node cl4-wedding-calendar" aria-label="Lịch cưới">
     <img className="cl4-wedding-portrait" {...CALENDAR_PHOTO} alt={photoDescription} loading="lazy" decoding="async" />
-    <img className="cl4-wedding-flowers" src="/assets/cl3/calendar-flowers.webp" alt="" loading="lazy" decoding="async" />
     <div className="cl4-calendar-stamp" aria-hidden="true">
       <strong>{day}</strong>
       <span>{month}</span>
@@ -157,7 +156,7 @@ function CeremonyDate() {
   const { dayOfWeek } = WEDDING_CONFIG;
   return <section {...place(CEREMONY_START, 0, CANVAS_WIDTH, 19, 'stage', 0, CEREMONY_HEIGHT)}
     className="cl2-node cl4-ceremony" aria-labelledby="cl4-ceremony-heading">
-    <h2 id="cl4-ceremony-heading">Được tổ chức vào lúc<span>{receptionTime}, {dayOfWeek}</span></h2>
+    <h2 id="cl4-ceremony-heading"><span className="cl4-ceremony-title">Lễ Thành Hôn</span>Được tổ chức vào lúc<span>{receptionTime}, {dayOfWeek}</span></h2>
     <time className="cl4-ceremony-date" dateTime={`${year}-${month}-${day}T${receptionTime}:00+07:00`}>
       <span>Tháng {month}</span>
       <strong>{day}</strong>
@@ -292,7 +291,7 @@ export default function CineloveV4() {
         <div className="cl2-canvas" style={{ height: RSVP_TOP, transform: canvasTransform }}>
           {layoutBeforeRsvp.map(renderCanvasNode)}
           <CeremonyDate />
-          <CineloveWeddingDetails top={ADDRESS_TOP} />
+          <CineloveWeddingDetails top={ADDRESS_TOP} addressLabel="Địa điểm tổ chức buổi tiệc thân mật tại" />
           <div {...place(TIMELINE_TOP, 20, CANVAS_WIDTH - 40, 20)} className="cl2-node cl4-timeline">
             <MainPartyTimeline showDescriptions={false} />
           </div>
