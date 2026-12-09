@@ -433,3 +433,6 @@
 .cl4-page .cl2-address-label { padding-left: .18em; text-wrap: balance; }
 /* Countdown: wider boxes, tighter gaps, nudged left toward the car (right edge unchanged). */
 .cl4-page .cl2-countdown { gap: 6px; width: calc(100% + 12px); margin-left: -12px; }
+/* The heart button lives outside the wish toolbar, so follow the toolbar's collapse toggle explicitly. */
+.cl4-shoot { transition: opacity .3s ease, visibility .3s ease, transform .3s ease; }
+.cl2-ui:has(.cl2-toggle.is-collapsed) .cl4-shoot { opacity: 0; visibility: hidden; transform: translateY(20px); }

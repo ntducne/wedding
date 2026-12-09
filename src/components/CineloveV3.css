@@ -30,3 +30,6 @@
 .cl3-heart { position: absolute; bottom: 70px; color: #ef5870; pointer-events: none; animation: cl3-rise 2.6s ease-out both; }
 @keyframes cl3-rise { 0% { opacity: 0; transform: translateY(0) scale(.5); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60vh) scale(1.2) rotate(15deg); } }
 @media (prefers-reduced-motion: reduce) { .cl3-calendar .is-day, .cl3-spin { animation: none; } }
+/* The heart button lives outside the wish toolbar, so follow the toolbar's collapse toggle explicitly. */
+.cl3-shoot { transition: opacity .3s ease, visibility .3s ease, transform .3s ease; }
+.cl2-ui:has(.cl2-toggle.is-collapsed) .cl3-shoot { opacity: 0; visibility: hidden; transform: translateY(20px); }

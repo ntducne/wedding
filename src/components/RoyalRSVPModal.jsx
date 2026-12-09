@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { AlertCircle, Heart, Loader2, Mail, Send, Sparkles, X } from 'lucide-react';
@@ -121,7 +121,31 @@ const DIALOG_FORM_CLASSES = {
   success: 'relative py-5 sm:py-8 text-center',
 };
 
-export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inline = false, formClasses = DIALOG_FORM_CLASSES, showNamePlaceholder = true }) {
+// Keeps a single line of text on one line: starts at maxSize and shrinks until it fits its own width.
+// Measured rather than derived from a ratio, because the serif fallback (and so the text width) differs by device.
+function FitLine({ as: Tag = 'h3', className, maxSize = 36, minSize = 16, children }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return undefined;
+    const fit = () => {
+      element.style.fontSize = `${maxSize}px`;
+      const available = element.clientWidth;
+      const needed = element.scrollWidth;
+      if (needed > available && available > 0) element.style.fontSize = `${Math.max(minSize, Math.floor(maxSize * available / needed * 0.98))}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element.parentElement);
+    document.fonts?.ready.then(fit);
+    return () => observer.disconnect();
+  }, [children, maxSize, minSize]);
+  return <Tag ref={ref} className={className} style={{ whiteSpace: 'nowrap' }}>{children}</Tag>;
+}
+
+export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inline = false, formClasses = DIALOG_FORM_CLASSES, showNamePlaceholder = true, successImage, guestTerm = 'quý khách' }) {
+  const guestSentence = guestTerm.charAt(0).toUpperCase() + guestTerm.slice(1);
+  const guestTitle = guestTerm.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   const [formData, setFormData] = useState({ ...EMPTY_RSVP_FORM });
   const [isSuccess, setIsSuccess] = useState(false);
   const [submittedAttendance, setSubmittedAttendance] = useState(null);
@@ -216,34 +240,45 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
               <div className={formClasses.success}>
                 <div className="absolute left-2 top-4 text-[#D7AA64]/70" aria-hidden="true"><Sparkles size={22} strokeWidth={1.2} /></div>
                 <div className="absolute right-3 top-14 text-[#D7AA64]/70" aria-hidden="true"><Sparkles size={16} strokeWidth={1.2} /></div>
-                <motion.div
+                {successImage ? <motion.img
+                  src={successImage}
+                  alt=""
+                  width={280}
+                  height={420}
+                  initial={{ opacity: 0, y: 16, scale: .92 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ type: 'spring', stiffness: 200, damping: 20 }}
+                  className="relative block w-auto h-40 mx-auto mb-5"
+                /> : <motion.div
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 220, damping: 18 }}
                   className="relative w-28 h-28 bg-invitation-accent text-invitation-on-accent rounded-full flex items-center justify-center mx-auto mb-6 shadow-[0_12px_30px_rgba(139,0,0,0.2)] border-[6px] border-invitation-accent"
                 >
                   {submittedAttendance === 'yes' ? <WeddingDressIcon /> : <Mail size={48} strokeWidth={1.3} />}
-                </motion.div>
+                </motion.div>}
                 <span className="text-[10px] font-bold tracking-[0.3em] text-[#8B0000] uppercase block mb-2">
                   {submittedAttendance === 'yes' ? 'HỒI ÂM HOÀN TẤT' : 'ĐÃ NHẬN LỜI HỒI ÂM'}
                 </span>
-                <h3 className="font-serif text-3xl sm:text-4xl text-[#8B0000] mb-3 font-normal max-w-md mx-auto leading-tight">
-                  {submittedAttendance === 'yes' ? 'Trân Trọng Cảm Ơn Quý Khách!' : 'Cảm Ơn Quý Khách Đã Hồi Âm!'}
-                </h3>
+                {inline ? <FitLine className="font-serif text-[#8B0000] mb-3 font-normal leading-tight" maxSize={34} minSize={16}>
+                  {submittedAttendance === 'yes' ? `Trân Trọng Cảm Ơn ${guestTitle}!` : `Cảm Ơn ${guestTitle} Đã Hồi Âm!`}
+                </FitLine> : <h3 className="font-serif text-3xl sm:text-4xl text-[#8B0000] mb-3 font-normal max-w-md mx-auto leading-tight">
+                  {submittedAttendance === 'yes' ? `Trân Trọng Cảm Ơn ${guestTitle}!` : `Cảm Ơn ${guestTitle} Đã Hồi Âm!`}
+                </h3>}
                 <div className="flex items-center justify-center gap-3 mb-5" aria-hidden="true">
                   <span className="w-12 h-px bg-invitation-accent" /><Heart size={13} className="text-[#8B0000]" fill="currentColor" /><span className="w-12 h-px bg-invitation-accent" />
                 </div>
                 <p className="text-[#79515C] text-sm leading-relaxed max-w-md mx-auto mb-7 font-light">
                   {submittedAttendance === 'yes'
-                    ? 'Phản hồi của quý khách đã được lưu lại trang trọng. Chúng mình rất mong chờ được đón tiếp quý khách tại tiệc mừng!'
-                    : 'Chúng mình rất tiếc vì chưa thể đón tiếp quý khách trong ngày vui. Cảm ơn quý khách đã dành thời gian hồi âm và gửi lời chúc đến hai đứa!'}
+                    ? `Phản hồi của ${guestTerm} đã được lưu lại trang trọng. Chúng mình rất mong chờ được đón tiếp ${guestTerm} tại tiệc mừng!`
+                    : `Chúng mình rất tiếc vì chưa thể đón tiếp ${guestTerm} trong ngày vui. Cảm ơn ${guestTerm} đã dành thời gian hồi âm và gửi lời chúc đến hai đứa!`}
                 </p>
-                <button
+                {!inline && <button
                   onClick={handleReset}
                   className="px-8 py-3.5 bg-invitation-accent hover:bg-invitation-accent text-invitation-on-accent border border-invitation-edge rounded-full text-xs font-semibold tracking-widest uppercase transition-colors shadow-md"
                 >
                   Đóng thông báo
-                </button>
+                </button>}
               </div>
             ) : (
               <div>
@@ -252,7 +287,7 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
                     XÁC NHẬN THAM DỰ
                   </span>
                   <h3 className="font-serif text-3xl sm:text-4xl text-[#8B0000] font-normal">
-                    Hẹn Gặp Quý Khách
+                    Hẹn Gặp {guestTitle}
                   </h3>
                   <p className="text-xs text-[#89636D] mt-2 font-light">
                     {RSVP_CONFIG.note}
@@ -291,14 +326,14 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
 
                 <form onSubmit={handleSubmit} className={formClasses.form}>
                   <TextField value={formData.name} onChange={(value) => setFormData({ ...formData, name: value })} isRequired className={formClasses.field}>
-                    <Label className={formClasses.label}>Họ và tên của quý khách</Label>
+                    <Label className={formClasses.label}>Họ và tên của {guestTerm}</Label>
                     <Input type="text"
                       placeholder={showNamePlaceholder ? "Ví dụ: Nguyễn Văn An" : undefined} className={formClasses.control} />
                   </TextField>
 
                   <Select value={formData.side}
-                    onChange={(value) => setFormData({ ...formData, side: value })} className={formClasses.select} aria-label="Quý khách là khách của ai?">
-                    <Label className={formClasses.label}>Quý khách là khách của ai?</Label>
+                    onChange={(value) => setFormData({ ...formData, side: value })} className={formClasses.select} aria-label={`${guestSentence} là khách của ai?`}>
+                    <Label className={formClasses.label}>{guestSentence} là khách của ai?</Label>
                     <Select.Trigger className={formClasses.control}><Select.Value /><Select.Indicator /></Select.Trigger>
                     <Select.Popover className={formClasses.popover}><ListBox><ListBox.Item id="both" textValue="Bạn chung của cả hai">Bạn chung của cả hai</ListBox.Item>
                       <ListBox.Item id="groom" textValue={`Nhà trai (Chú rể ${COUPLE_CONFIG.groom.shortName})`}>Nhà trai (Chú rể {COUPLE_CONFIG.groom.shortName})</ListBox.Item>
@@ -307,8 +342,8 @@ export default function RoyalRSVPModal({ isOpen = true, onClose = () => {}, inli
 
                   <div className={formClasses.row}>
                     <Select value={formData.attending}
-                      onChange={(value) => setFormData({ ...formData, attending: value })} className={formClasses.select} aria-label="Quý khách sẽ tham dự chứ?">
-                      <Label className={formClasses.label}>Quý khách sẽ tham dự chứ?</Label>
+                      onChange={(value) => setFormData({ ...formData, attending: value })} className={formClasses.select} aria-label={`${guestSentence} sẽ tham dự chứ?`}>
+                      <Label className={formClasses.label}>{guestSentence} sẽ tham dự chứ?</Label>
                       <Select.Trigger className={formClasses.control}><Select.Value /><Select.Indicator /></Select.Trigger>
                       <Select.Popover className={formClasses.popover}><ListBox><ListBox.Item id="yes" textValue="✨ Chắc chắn tôi sẽ tham dự">✨ Chắc chắn tôi sẽ tham dự</ListBox.Item>
                         <ListBox.Item id="no" textValue="💌 Rất tiếc tôi có lịch bận">💌 Rất tiếc tôi có lịch bận</ListBox.Item></ListBox></Select.Popover>

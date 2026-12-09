@@ -250,7 +250,7 @@ function RsvpSection({ onGift }) {
         </div>
       </div>
     </header>
-    <RoyalRSVPModal inline formClasses={RSVP_FORM_CLASSES} showNamePlaceholder={false} />
+    <RoyalRSVPModal inline formClasses={RSVP_FORM_CLASSES} showNamePlaceholder={false} successImage="/assets/cl4/rsvp-couple.webp" guestTerm="bạn" />
   </section>;
 }
 

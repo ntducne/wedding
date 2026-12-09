@@ -150,3 +150,6 @@
   .cl2-blessings { overflow-y: auto; }
   .cl2-blessing-group[aria-hidden=true] { display: none; }
 }
+/* Wish dialog: no backdrop blur (re-blurring the whole page each frame stutters on phones) and a softer, longer close. */
+.cl2-wish-backdrop[data-entering="true"], .cl2-wish-container[data-entering="true"] { animation-duration: 220ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+.cl2-wish-backdrop[data-exiting="true"], .cl2-wish-container[data-exiting="true"] { animation-duration: 200ms; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }

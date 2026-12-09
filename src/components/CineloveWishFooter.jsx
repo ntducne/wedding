@@ -58,8 +58,8 @@ export default function CineloveWishFooter({ onOpenGift }) {
       {!collapsed && <svg className="cl2-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>}
     </button>
     <Modal isOpen={wishOpen} onOpenChange={setWishOpen}>
-      <Modal.Backdrop className="bg-black/25 backdrop-blur-[2px]" isDismissable>
-        <Modal.Container placement="center" scroll="outside" className="!p-3 sm:!p-4">
+      <Modal.Backdrop className="cl2-wish-backdrop bg-black/30" isDismissable>
+        <Modal.Container placement="center" scroll="outside" className="cl2-wish-container !p-3 sm:!p-4">
           <Modal.Dialog aria-label="Gửi lời chúc" data-lenis-prevent className="cl2-wish-dialog w-full max-w-xl bg-white rounded-3xl p-5 sm:p-7 shadow-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain">
             <Modal.CloseTrigger aria-label="Đóng form lời chúc" className="absolute top-3 right-3 p-2 rounded-full hover:bg-black/5 text-[#8B0000]"><X size={20} /></Modal.CloseTrigger>
             <h2 className="font-serif text-3xl text-[#8B0000] font-normal mb-2">Gửi lời chúc</h2>
