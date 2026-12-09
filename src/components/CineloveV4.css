@@ -52,6 +52,13 @@
   text-align: center;
   text-transform: uppercase;
 }
+.cl4-ceremony-invite { position: relative; z-index: 1; margin-bottom: 18px; padding-inline: 28px; }
+.cl4-ceremony-invite p { margin: 0; }
+.cl4-ceremony-invite .cl4-ceremony-guest { margin: 2px 0 6px; font: italic 600 30px/1.15 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; text-transform: none; }
+.cl4-ceremony-invite .cl4-ceremony-note { font: italic 400 13px/20px Lora, Georgia, serif; text-transform: none; text-wrap: balance; }
+.cl4-ceremony-venue { position: relative; z-index: 1; margin: 16px 0 0; padding-inline: 24px; font: 400 13px/20px Lora, Georgia, serif; text-transform: none; text-wrap: balance; }
+.cl4-ceremony-venue strong { display: block; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.cl4-ceremony-venue span { display: block; white-space: nowrap; }
 .cl4-ceremony h2 { position: relative; z-index: 1; margin: 0; font: inherit; }
 .cl4-ceremony h2 span { display: block; }
 .cl4-ceremony h2 .cl4-ceremony-title { margin-bottom: 8px; font: 700 26px/1.1 'Cormorant Garamond', Georgia, serif; letter-spacing: .14em; }
@@ -69,10 +76,10 @@
 .cl4-ceremony-lunar { position: relative; z-index: 1; margin: 3px 7px 0 0; font: italic 400 12.6px/19px Lora, Georgia, serif; text-transform: none; }
 .cl4-ceremony-flowers {
   position: absolute;
-  top: 80px;
-  right: 3px;
-  width: 110px;
-  height: 183px;
+  bottom: 2px;
+  right: 0;
+  width: 128px;
+  height: 213px;
   object-fit: cover;
   pointer-events: none;
 }

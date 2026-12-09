@@ -18,7 +18,7 @@ const CANVAS_WIDTH = 393;
 const COVER_PHOTO_ID = 'lloojEpatD';
 const coverPhoto = rawLayout.find(node => node.id === COVER_PHOTO_ID);
 const CEREMONY_START = coverPhoto.top + coverPhoto.height - 1;
-const CEREMONY_HEIGHT = 216;
+const CEREMONY_HEIGHT = 402;
 const CEREMONY_SPACING = 50;
 const TEMPLATE_TIMELINE_START = 696.99;
 const CEREMONY_SHIFT = CEREMONY_HEIGHT + CEREMONY_SPACING - (TEMPLATE_TIMELINE_START - CEREMONY_START);
@@ -156,13 +156,19 @@ function CeremonyDate() {
   const { dayOfWeek } = WEDDING_CONFIG;
   return <section {...place(CEREMONY_START, 0, CANVAS_WIDTH, 19, 'stage', 0, CEREMONY_HEIGHT)}
     className="cl2-node cl4-ceremony" aria-labelledby="cl4-ceremony-heading">
-    <h2 id="cl4-ceremony-heading"><span className="cl4-ceremony-title">Lễ Thành Hôn</span>Được tổ chức vào lúc<span>{receptionTime}, {dayOfWeek}</span></h2>
+    <div className="cl4-ceremony-invite">
+      <p>Trân trọng kính mời</p>
+      <p className="cl4-ceremony-guest">Quý Khách</p>
+      <p className="cl4-ceremony-note">Đến tham dự buổi tiệc thân mật chung vui cùng gia đình chúng tôi.</p>
+    </div>
+    <h2 id="cl4-ceremony-heading"><span className="cl4-ceremony-title">Lễ Đính Hôn</span>Được tổ chức vào lúc<span>{receptionTime}, {dayOfWeek}</span></h2>
     <time className="cl4-ceremony-date" dateTime={`${year}-${month}-${day}T${receptionTime}:00+07:00`}>
       <span>Tháng {month}</span>
       <strong>{day}</strong>
       <span>Năm {year}</span>
     </time>
     {receptionLunarDate && <p className="cl4-ceremony-lunar">({receptionLunarDate})</p>}
+    <p className="cl4-ceremony-venue"><strong>Tại Tư Gia Nhà Gái</strong><span>Thôn Ích Hậu, Xã Đông Kinh,</span> <span>Tỉnh Hà Tĩnh</span></p>
     <img className="cl4-ceremony-flowers" src="/assets/cl3/ceremony-calla-lilies.webp" alt="" width={110} height={183} loading="lazy" decoding="async" />
   </section>;
 }
