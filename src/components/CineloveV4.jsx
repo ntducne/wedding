@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import CineloveWishFooter from './CineloveWishFooter';
 import GiftSheet from './CineloveGiftSheet';
 import RoyalRSVPModal from './RoyalRSVPModal';
-import { CineloveWeddingDetails, WEDDING_DETAILS_HEIGHT, useMusic } from './CineloveV2';
+import { CineloveWeddingDetails, WEDDING_DETAILS_ADDRESS_HEIGHT, WEDDING_DETAILS_HEIGHT as SHARED_DETAILS_HEIGHT, useMusic } from './CineloveV2';
 import { COUPLE_CONFIG, EVENTS_CONFIG, RSVP_CONFIG, WEDDING_CONFIG } from '../config';
 import { MainPartyTimeline } from './MainWeddingDetails';
 import rawLayout from './cineloveV3Layout.json';
@@ -14,11 +14,14 @@ import './CineloveV3Fonts.css';
 import './CineloveV2.css';
 import './CineloveV4.css';
 
+// v4 shows the venue inside the ceremony block, so the shared details drop their address text.
+const WEDDING_DETAILS_HEIGHT = SHARED_DETAILS_HEIGHT - WEDDING_DETAILS_ADDRESS_HEIGHT;
+
 const CANVAS_WIDTH = 393;
 const COVER_PHOTO_ID = 'lloojEpatD';
 const coverPhoto = rawLayout.find(node => node.id === COVER_PHOTO_ID);
 const CEREMONY_START = coverPhoto.top + coverPhoto.height - 1;
-const CEREMONY_HEIGHT = 402;
+const CEREMONY_HEIGHT = 520;
 const CEREMONY_SPACING = 50;
 const TEMPLATE_TIMELINE_START = 696.99;
 const CEREMONY_SHIFT = CEREMONY_HEIGHT + CEREMONY_SPACING - (TEMPLATE_TIMELINE_START - CEREMONY_START);
@@ -156,6 +159,10 @@ function CeremonyDate() {
   const { dayOfWeek } = WEDDING_CONFIG;
   return <section {...place(CEREMONY_START, 0, CANVAS_WIDTH, 19, 'stage', 0, CEREMONY_HEIGHT)}
     className="cl2-node cl4-ceremony" aria-labelledby="cl4-ceremony-heading">
+    <figure className="cl4-ceremony-quote">
+      <blockquote>Hành trình yêu thương của chúng tôi sắp bước sang một chương mới. Thật hạnh phúc khi có bạn hiện diện và chứng kiến khoảnh khắc ý nghĩa ấy.</blockquote>
+      <span className="cl4-ceremony-divider" aria-hidden="true"><i />♥<i /></span>
+    </figure>
     <div className="cl4-ceremony-invite">
       <p>Trân trọng kính mời</p>
       <p className="cl4-ceremony-guest">Quý Khách</p>
@@ -297,7 +304,7 @@ export default function CineloveV4() {
         <div className="cl2-canvas" style={{ height: RSVP_TOP, transform: canvasTransform }}>
           {layoutBeforeRsvp.map(renderCanvasNode)}
           <CeremonyDate />
-          <CineloveWeddingDetails top={ADDRESS_TOP} addressLabel="Địa điểm tổ chức buổi tiệc thân mật tại" />
+          <CineloveWeddingDetails top={ADDRESS_TOP} showAddress={false} />
           <div {...place(TIMELINE_TOP, 20, CANVAS_WIDTH - 40, 20)} className="cl2-node cl4-timeline">
             <MainPartyTimeline showDescriptions={false} />
           </div>

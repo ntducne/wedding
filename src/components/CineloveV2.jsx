@@ -165,10 +165,17 @@ function CineloveWeddingCeremony() {
   </section>;
 }
 
-export function CineloveWeddingDetails({ top = DETAILS_CANVAS_TOP, addressLabel }) {
-  return <section className="cl2-wedding-details" style={{ top, height: WEDDING_DETAILS_HEIGHT }} aria-label="Địa điểm tổ chức và đếm ngược">
-    {DETAILS_LAYOUT.map(node => <CanvasNode key={node.id} node={node} />)}
-    <AddressBlock top={layoutTop(ADDRESS_TOP) - DETAILS_CANVAS_TOP} label={addressLabel} />
+// Height the venue text adds to the details section; callers that hide it can subtract this.
+export const WEDDING_DETAILS_ADDRESS_HEIGHT = ADDRESS_SHIFT;
+const ADDRESS_LAYOUT_TOP = layoutTop(ADDRESS_TOP) - DETAILS_CANVAS_TOP;
+
+export function CineloveWeddingDetails({ top = DETAILS_CANVAS_TOP, addressLabel, showAddress = true }) {
+  const height = WEDDING_DETAILS_HEIGHT - (showAddress ? 0 : ADDRESS_SHIFT);
+  const nodes = showAddress ? DETAILS_LAYOUT : DETAILS_LAYOUT.map(node => node.top >= ADDRESS_LAYOUT_TOP
+    ? { ...node, top: node.top - ADDRESS_SHIFT } : node);
+  return <section className="cl2-wedding-details" style={{ top, height }} aria-label={showAddress ? 'Địa điểm tổ chức và đếm ngược' : 'Chỉ đường và đếm ngược'}>
+    {nodes.map(node => <CanvasNode key={node.id} node={node} />)}
+    {showAddress && <AddressBlock top={ADDRESS_LAYOUT_TOP} label={addressLabel} />}
   </section>;
 }
 

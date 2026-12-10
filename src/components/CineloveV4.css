@@ -52,6 +52,15 @@
   text-align: center;
   text-transform: uppercase;
 }
+.cl4-ceremony-quote { position: relative; z-index: 1; margin: 4px 0 18px; padding: 0 34px; text-transform: none; }
+.cl4-ceremony-quote blockquote { position: relative; margin: 0; font: italic 500 18px/1.45 'Cormorant Garamond', Georgia, serif; color: #8b2a34; text-wrap: balance; }
+.cl4-ceremony-quote blockquote::before,
+.cl4-ceremony-quote blockquote::after { position: absolute; font: 400 44px/1 'Cormorant Garamond', Georgia, serif; color: #7d1f2a; opacity: .22; }
+.cl4-ceremony-quote blockquote::before { content: '“'; top: -12px; left: -22px; }
+.cl4-ceremony-quote blockquote::after { content: '”'; right: -20px; bottom: -28px; }
+.cl4-ceremony-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 10px; line-height: 1; color: #a8414b; }
+.cl4-ceremony-divider i { width: 54px; height: 1px; background: linear-gradient(to var(--cl4-dir, right), transparent, currentColor); }
+.cl4-ceremony-divider i:last-child { --cl4-dir: left; }
 .cl4-ceremony-invite { position: relative; z-index: 1; margin-bottom: 18px; padding-inline: 28px; }
 .cl4-ceremony-invite p { margin: 0; }
 .cl4-ceremony-invite .cl4-ceremony-guest { margin: 2px 0 6px; font: italic 600 30px/1.15 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; text-transform: none; }
