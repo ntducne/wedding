@@ -1,0 +1,103 @@
+name: Deploy Wedding
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wedding-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEPLOY_PATH: /var/www/wedding
+      RELEASE_PATH: /var/www/wedding/.runtime/production
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        env:
+          ENV_PRODUCTION: ${{ secrets.ENV_PRODUCTION }}
+        run: |
+          if [[ -n "$ENV_PRODUCTION" ]]; then
+            (umask 077 && printf '%s\n' "$ENV_PRODUCTION" > .env)
+          fi
+          unset ENV_PRODUCTION
+          npm run build
+          test -s dist/index.html
+
+      - name: Sync and restart Wedding on VPS
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.VPS_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.VPS_HOST }}
+          SSH_USERNAME: ${{ secrets.VPS_USERNAME }}
+          SSH_PORT: ${{ secrets.VPS_PORT }}
+          SSH_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          : "${SSH_PRIVATE_KEY:?Set VPS_PRIVATE_KEY}" "${SSH_HOST:?Set VPS_HOST}" "${SSH_USERNAME:?Set VPS_USERNAME}"
+          : "${SSH_KNOWN_HOSTS:?Set VPS_KNOWN_HOSTS}"
+          port="${SSH_PORT:-22}"
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$SSH_PRIVATE_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh_command=(ssh -p "$port" -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null)
+          target="$SSH_USERNAME@$SSH_HOST"
+
+          "${ssh_command[@]}" "$target" "mkdir -p '$RELEASE_PATH' && test -w '$RELEASE_PATH'"
+          if [[ ! -s .env ]]; then
+            "${ssh_command[@]}" "$target" "test -s '$DEPLOY_PATH/.env'" || {
+              echo "Set ENV_PRODUCTION or configure $DEPLOY_PATH/.env on the VPS."
+              exit 1
+            }
+          fi
+
+          chmod -R u=rwX,go=rX dist
+          rsync -az --relative --delay-updates --delete-delay \
+            --exclude='.env*' \
+            -e "${ssh_command[*]}" \
+            ./dist/ ./api/ ./src/invitationConfig.js ./server.js \
+            ./package.json ./ecosystem.wedding.config.cjs \
+            "$target:$RELEASE_PATH/"
+
+          if [[ -s .env ]]; then
+            "${ssh_command[@]}" "$target" "cd '$DEPLOY_PATH' && umask 077 &&
+              tmp=\$(mktemp .env.XXXXXXXX) &&
+              (cat > \"\$tmp\" && mv -f -- \"\$tmp\" .env || { rm -f -- \"\$tmp\"; exit 1; })" < .env
+          fi
+
+          "${ssh_command[@]}" "$target" "bash -se -- '$RELEASE_PATH' '$DEPLOY_PATH/.env'" <<'REMOTE'
+          set -o pipefail
+          cd "$1"
+          if [[ -s "$HOME/.nvm/nvm.sh" ]]; then
+            source "$HOME/.nvm/nvm.sh"
+            nvm use 22
+          fi
+          command -v node >/dev/null
+          command -v pm2 >/dev/null
+
+          WEDDING_ENV_FILE="$2" pm2 startOrRestart ecosystem.wedding.config.cjs --update-env
+          pm2 save
+          REMOTE
