@@ -70,11 +70,12 @@
 .cl4-ceremony-rite-title { margin: 0 0 14px; font: 700 22px/1.1 'Cormorant Garamond', Georgia, serif; letter-spacing: .14em; }
 .cl4-ceremony-rite-time { margin: 0; font-size: 13.4px; }
 .cl4-ceremony-rite-time time { font-weight: 700; }
-.cl4-ceremony-couple { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 16px; text-transform: none; }
-.cl4-ceremony-couple p { display: flex; flex-direction: column; margin: 0; }
+/* same two columns as .cl4-ceremony-families, so each name sits right above its family */
+.cl4-ceremony-couple { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; margin-bottom: 16px; padding-inline: 18px; text-transform: none; }
+.cl4-ceremony-couple p { display: flex; flex-direction: column; align-items: center; margin: 0; }
 .cl4-ceremony-couple p span { font-size: 11.5px; line-height: 16px; letter-spacing: .14em; text-transform: uppercase; }
 .cl4-ceremony-couple strong { font: italic 600 27px/1.15 'Cormorant Garamond', Georgia, serif; }
-.cl4-ceremony-amp { margin-top: 14px; font: italic 500 24px/1 'Cormorant Garamond', Georgia, serif; opacity: .6; }
+.cl4-ceremony-amp { position: absolute; top: 22px; left: 50%; transform: translateX(-50%); font: italic 500 24px/1 'Cormorant Garamond', Georgia, serif; opacity: .6; }
 .cl4-ceremony-families { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; margin-bottom: 18px; padding-inline: 18px; font: 400 12.4px/20px Lora, Georgia, serif; text-transform: none; }
 .cl4-ceremony-families p { margin: 0; white-space: nowrap; }
 .cl4-ceremony-families .cl4-ceremony-family-label { margin-bottom: 4px; font-weight: 700; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }
@@ -137,7 +138,9 @@
   inset: 0 0 auto;
   width: 100%;
   height: auto;
-  mask-image: linear-gradient(black 68%, transparent);
+  /* fade out a little before the edge: phones sample the mask half a pixel off on the scaled canvas,
+     which let the photo's dark bottom row show as a black hairline above the RSVP card */
+  mask-image: linear-gradient(black 68%, transparent 97%);
 }
 .cl4-calendar-stamp {
   position: absolute;
