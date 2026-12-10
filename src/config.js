@@ -3,7 +3,8 @@ import { getInvitationConfig } from './invitationConfig.js';
 const { side: invitationSide, dateCompact, lunarDate: receptionLunarDate, venue: receptionVenue } = getInvitationConfig(import.meta.env?.VITE_INVITATION_SIDE);
 export { invitationSide as INVITATION_SIDE };
 const isHaTinhInvitation = invitationSide === 'bride';
-const receptionTime = isHaTinhInvitation ? '10:30' : '17:30';
+const receptionTime = isHaTinhInvitation ? '10:30' : '17:00';
+const riteTime = isHaTinhInvitation ? '09:00' : '17:30';
 
 export const COUPLE_CONFIG = {
   groom: {
@@ -30,9 +31,9 @@ export const WEDDING_CONFIG = {
 
 export const EVENTS_CONFIG = {
   reception: {
-    title: 'Lễ Thành Hôn & Tiệc Cưới',
     receptionTime,
     lunarDate: receptionLunarDate,
+    hallName: receptionVenue.hallName,
     locationName: receptionVenue.locationName,
     address: receptionVenue.address,
     get googleMapsDirectionsUrl() {
@@ -45,15 +46,19 @@ export const EVENTS_CONFIG = {
       return `https://www.google.com/maps/dir/?${params}`;
     },
   },
+  rite: {
+    title: isHaTinhInvitation ? 'Lễ Đính Hôn' : 'Lễ Thành Hôn',
+    time: riteTime,
+  },
 };
 
 export const TIMELINE_CONFIG = isHaTinhInvitation ? [
-  { time: '09:00', title: 'Lễ đính hôn' },
-  { time: '10:30', title: 'Check-in' },
+  { time: riteTime, title: 'Lễ đính hôn' },
+  { time: receptionTime, title: 'Check-in' },
   { time: '11:00', title: 'Ăn tiệc' },
 ] : [
-  { time: '17:00', title: 'Đón khách' },
-  { time: '17:30', title: 'Làm lễ' },
+  { time: receptionTime, title: 'Đón khách' },
+  { time: riteTime, title: 'Làm lễ' },
   { time: '17:30', title: 'Ăn tiệc' },
 ];
 

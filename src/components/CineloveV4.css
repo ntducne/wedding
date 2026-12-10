@@ -92,6 +92,7 @@
 .cl4-ceremony-venue { position: relative; z-index: 1; max-width: 100%; margin: 26px 0 0; padding-inline: 16px; font: 400 13px/22px Lora, Georgia, serif; text-transform: none; text-wrap: balance; }
 .cl4-ceremony-address { display: block; white-space: nowrap; }
 .cl4-ceremony-venue strong { display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.cl4-ceremony-venue .cl4-ceremony-hall { text-transform: none; }
 .cl4-ceremony-pin {
   position: relative;
   z-index: 1;

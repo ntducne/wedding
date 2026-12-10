@@ -3,8 +3,9 @@ const hanoiInvitation = {
   dateCompact: '27.12.2026',
   lunarDate: 'Tức ngày 19 tháng 11 năm Bính Ngọ',
   venue: {
-    locationName: 'Trung tâm Tiệc Cưới Hoàng Gia 2',
-    address: 'Số 39, ngõ 74 Nguyễn Thị Định, Hà Nội',
+    hallName: 'Sảnh Tiệc Paris',
+    locationName: 'Trung Tâm Tiệc Cưới Hoàng Gia 2',
+    address: '181 Nguyễn Huy Tưởng, Thanh Xuân, Hà Nội',
     province: 'Hà Nội',
   },
 };

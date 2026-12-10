@@ -25,7 +25,7 @@ const CEREMONY_HEIGHT = isBrideInvitation ? 640 : 665;
 const COUNTDOWN_TOP = CEREMONY_START + CEREMONY_HEIGHT + 30;
 const WEDDING_COUNTDOWN_HEIGHT = 65.54;
 const CEREMONY_CARD_TOP = COUNTDOWN_TOP + WEDDING_COUNTDOWN_HEIGHT + 19;
-const RITE_HEIGHT = isBrideInvitation ? 250 : 0;
+const RITE_HEIGHT = 250;
 const RITE_TOP = CEREMONY_CARD_TOP + 16;
 const SAVE_DATE_TOP = RITE_TOP + RITE_HEIGHT;
 const SAVE_DATE_HEIGHT = 467.13;
@@ -41,9 +41,8 @@ const REVEAL_TARGETS = '.cl2-node[data-effect], .cl4-reveal';
 const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const { groom, bride } = COUPLE_CONFIG;
 const [day, month, year] = WEDDING_CONFIG.dateCompact.split('.');
-const { reception } = EVENTS_CONFIG;
+const { reception, rite } = EVENTS_CONFIG;
 const { receptionTime, lunarDate: receptionLunarDate } = reception;
-const WEDDING_RITE_TIME = '09:00';
 const families = [{ label: 'Nhà gái', role: 'Cô dâu', person: bride }, { label: 'Nhà trai', role: 'Chú rể', person: groom }];
 const TIMELINE_ART = {
   'Lễ đính hôn': timelineRings,
@@ -109,10 +108,7 @@ function CeremonyDate() {
       <p className="cl4-ceremony-note">Đến tham dự buổi tiệc thân mật chung vui cùng gia đình chúng tôi.</p>
     </div>
     <h2 id="cl4-ceremony-heading" className="cl4-reveal">
-      <span className={`cl4-ceremony-title${isBrideInvitation ? ' cl4-ceremony-title--single-line' : ''}`}>
-        {isBrideInvitation ? 'Được tổ chức vào lúc' : reception.title}
-      </span>
-      {!isBrideInvitation && 'Được tổ chức vào lúc'}
+      <span className="cl4-ceremony-title cl4-ceremony-title--single-line">Được tổ chức vào lúc</span>
       <span>{receptionTime}, {dayOfWeek}</span>
     </h2>
     <time className="cl4-ceremony-date cl4-reveal" data-effect="stage" dateTime={`${year}-${month}-${day}T${receptionTime}:00+07:00`}>
@@ -122,7 +118,10 @@ function CeremonyDate() {
     </time>
     {receptionLunarDate && <p className="cl4-ceremony-lunar cl4-reveal">({receptionLunarDate})</p>}
     <p className="cl4-ceremony-venue cl4-reveal">
-      <strong>{isBrideInvitation ? 'Tại Tư Gia Nhà Gái' : reception.locationName}</strong>
+      <strong className={isBrideInvitation ? undefined : 'cl4-ceremony-hall'}>
+        {isBrideInvitation ? 'Tại Tư Gia Nhà Gái' : reception.hallName}
+      </strong>
+      {!isBrideInvitation && <span className="cl4-ceremony-address">{reception.locationName}</span>}
       <span className="cl4-ceremony-address">{isBrideInvitation ? `${reception.locationName}, ${reception.address}` : reception.address}</span>
     </p>
     <a className="cl4-ceremony-pin cl4-reveal" href={reception.googleMapsDirectionsUrl} target="_blank" rel="noopener noreferrer">
@@ -136,7 +135,7 @@ function CeremonyDate() {
 function WeddingRite() {
   return <section {...place(RITE_TOP, 0, CANVAS_WIDTH, 40, 'none', 0, RITE_HEIGHT)}
     className="cl2-node cl4-ceremony cl4-ceremony-rite cl4-ceremony-rite--in-card" aria-labelledby="cl4-rite-heading">
-      <h3 id="cl4-rite-heading" className="cl4-ceremony-rite-title cl4-reveal">Lễ Đính Hôn</h3>
+      <h3 id="cl4-rite-heading" className="cl4-ceremony-rite-title cl4-reveal">{rite.title}</h3>
       <div className="cl4-ceremony-couple cl4-reveal">
         {families.map(({ role, person }, index) => <React.Fragment key={role}>
           {index > 0 && <span className="cl4-ceremony-amp" aria-hidden="true">&amp;</span>}
@@ -151,7 +150,7 @@ function WeddingRite() {
         </div>)}
       </div>
       <p className="cl4-ceremony-rite-time cl4-reveal">
-        Được tổ chức vào lúc <time dateTime={`${year}-${month}-${day}T${WEDDING_RITE_TIME}:00+07:00`}>{WEDDING_RITE_TIME}, ngày {WEDDING_CONFIG.dateCompact}</time>
+        Được tổ chức vào lúc <time dateTime={`${year}-${month}-${day}T${rite.time}:00+07:00`}>{rite.time}, ngày {WEDDING_CONFIG.dateCompact}</time>
       </p>
   </section>;
 }
@@ -359,8 +358,8 @@ export default function CineloveV4() {
           <Cover />
           <CeremonyDate />
           <WeddingCountdown />
+          <WeddingRite />
           <SaveTheDate />
-          {isBrideInvitation && <WeddingRite />}
           <div {...place(TIMELINE_TOP, 20, CANVAS_WIDTH - 40, 20)} className="cl2-node cl4-timeline">
             <PartyTimeline inlineArtByTitle={TIMELINE_ART} />
           </div>
