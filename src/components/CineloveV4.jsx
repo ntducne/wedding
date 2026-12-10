@@ -43,7 +43,7 @@ const { groom, bride } = COUPLE_CONFIG;
 const [day, month, year] = WEDDING_CONFIG.dateCompact.split('.');
 const { reception, rite } = EVENTS_CONFIG;
 const { receptionTime, lunarDate: receptionLunarDate } = reception;
-const families = [{ label: 'Nhà gái', role: 'Cô dâu', person: bride }, { label: 'Nhà trai', role: 'Chú rể', person: groom }];
+const families = [{ label: 'Nhà trai', role: 'Chú rể', person: groom }, { label: 'Nhà gái', role: 'Cô dâu', person: bride }];
 const TIMELINE_ART = {
   'Lễ đính hôn': timelineRings,
   'Làm lễ': timelineRings,
