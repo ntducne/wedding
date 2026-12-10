@@ -241,10 +241,11 @@
 .cl4-timeline .main-party-timeline-art {
   --art-height: 80px;
   align-self: start;
-  width: auto;
+  width: calc(var(--art-height) * 100 / 106);
   height: var(--art-height);
   margin-top: calc(var(--marker-size) / 2 - var(--art-height) * .566);
 }
+.cl4-timeline .main-party-timeline-art svg { display: block; width: 100%; height: 100%; }
 .cl4-timeline .main-party-timeline-copy time {
   display: block;
   font: 600 15px/var(--marker-size) Lora, Georgia, serif;
@@ -560,3 +561,14 @@
 /* The heart button lives outside the wish toolbar, so follow the toolbar's collapse toggle explicitly. */
 .cl4-shoot { transition: opacity .3s ease, visibility .3s ease, transform .3s ease; }
 .cl2-ui:has(.cl2-toggle.is-collapsed) .cl4-shoot { opacity: 0; visibility: hidden; transform: translateY(20px); }
+
+/* Let the album heading's decorative strokes extend beyond the text box. */
+[data-design-id="onS1mp-oN0"] .cl2-text {
+  color: var(--cl2-red) !important;
+  font-family: 'Activists Regular', 'Cormorant Garamond', Georgia, serif !important;
+  overflow: visible;
+}
+.cl4-timeline .main-party-timeline > h3,
+.cl4-timeline .main-party-timeline-copy time,
+.cl4-timeline .main-party-timeline-copy h4,
+.cl4-timeline .main-party-timeline-copy p { font-family: 'Activists Regular', 'Cormorant Garamond', Georgia, serif; font-style: normal; }

@@ -11,6 +11,9 @@ import { getInvitationConfig } from '../invitationConfig';
 import rawLayout from './cineloveV3Layout.json';
 import photos from './cineloveV3Photos.json';
 import v4Photos from './cineloveV4Photos.json';
+import timelineEnvelope from '/assets/cl4/timeline/envelope.svg?raw';
+import timelineRings from '/assets/cl4/timeline/rings.svg?raw';
+import timelineToast from '/assets/cl4/timeline/toast.svg?raw';
 import './CineloveV3Fonts.css';
 import './CineloveV2.css';
 import './CineloveV4.css';
@@ -150,13 +153,12 @@ const WEDDING_RITE_TIME = '09:00';
 const families = isBrideInvitation
   ? [{ label: 'Nhà gái', role: 'Cô dâu', person: bride }, { label: 'Nhà trai', role: 'Chú rể', person: groom }]
   : [{ label: 'Nhà trai', role: 'Chú rể', person: groom }, { label: 'Nhà gái', role: 'Cô dâu', person: bride }];
-// Line-art icons replace the shared cartoon stickers on the v4 party timeline.
 const TIMELINE_ART = {
-  'Lễ đính hôn': '/assets/cl4/timeline/rings.svg',
-  'Làm lễ': '/assets/cl4/timeline/rings.svg',
-  'Check-in': '/assets/cl4/timeline/envelope.svg',
-  'Đón khách': '/assets/cl4/timeline/envelope.svg',
-  'Ăn tiệc': '/assets/cl4/timeline/toast.svg',
+  'Lễ đính hôn': timelineRings,
+  'Làm lễ': timelineRings,
+  'Check-in': timelineEnvelope,
+  'Đón khách': timelineEnvelope,
+  'Ăn tiệc': timelineToast,
 };
 const SAVE_DATE_LINE = `${WEDDING_CONFIG.dateCompact.replaceAll('.', ' · ')}  |  ${getInvitationConfig(INVITATION_SIDE).venue.province}`;
 const photoDescription = `Ảnh cưới của ${groom.shortName} và ${bride.shortName}`;
@@ -458,7 +460,7 @@ export default function CineloveV4() {
           {ceremonyCardNodes.map(renderCanvasNode)}
           {isBrideInvitation && <WeddingRite />}
           <div {...place(TIMELINE_TOP, 20, CANVAS_WIDTH - 40, 20)} className="cl2-node cl4-timeline">
-            <MainPartyTimeline showDescriptions={false} artByTitle={TIMELINE_ART} />
+            <MainPartyTimeline showDescriptions={false} inlineArtByTitle={TIMELINE_ART} />
           </div>
           <WeddingCalendar />
         </div>
