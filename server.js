@@ -8,7 +8,7 @@ import rsvpHandler from './api/wedding.js';
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), 'dist');
 const host = process.env.HOST || '127.0.0.1';
 const port = Number(process.env.PORT) || 3020;
-const spaRoutes = new Set(['/', '/v2', '/v2/', '/v3', '/v3/', '/v4', '/v4/']);
+const spaRoutes = new Set(['/']);
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',

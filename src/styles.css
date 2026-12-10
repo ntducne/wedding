@@ -1,10 +1,6 @@
 @import "tailwindcss";
 @import "@heroui/styles";
-@import "lenis/dist/lenis.css";
 
-html.lenis, html.lenis body {
-  height: auto;
-}
 html, body {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -20,15 +16,6 @@ body::-webkit-scrollbar {
 .rsvp-modal-container[data-entering="true"],
 .rsvp-modal-container[data-exiting="true"] {
   animation-duration: 220ms;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
 }
 
 .transform-gpu {
@@ -72,15 +59,6 @@ body::-webkit-scrollbar {
   --color-invitation-shade: var(--invitation-shade, #000);
   --color-invitation-on-accent: var(--invitation-on-accent, #fff);
   --color-invitation-edge: var(--invitation-edge, #fff);
-}
-
-:root[data-main-invitation] {
-  --invitation-accent: #842E2E;
-  --invitation-paper: color-mix(in srgb, var(--invitation-accent) 6%, white);
-  --invitation-soft: color-mix(in srgb, var(--invitation-accent) 14%, white);
-  --invitation-shade: color-mix(in srgb, var(--invitation-accent) 28%, black);
-  --invitation-on-accent: #fff;
-  --invitation-edge: color-mix(in srgb, var(--invitation-accent) 30%, white);
 }
 
 :root {

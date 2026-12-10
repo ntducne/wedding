@@ -1,6 +1,4 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import CineloveWishFooter from './CineloveWishFooter';
-import GiftSheet from './CineloveGiftSheet';
 import RoyalRSVPModal from './RoyalRSVPModal';
 import { COUPLE_CONFIG, EVENTS_CONFIG, MUSIC_CONFIG, RSVP_CONFIG, TIMELINE_CONFIG, WEDDING_CONFIG } from '../config';
 import layout from './cineloveLayout.json';
@@ -8,13 +6,9 @@ import photos from './cinelovePhotos.json';
 import './CineloveFonts.css';
 import './CineloveV2.css';
 
-const CANVAS_WIDTH = 393;
 // The party timeline sits between the L.O.V.E photo and "We got married"; everything from there down moves below it.
-const TIMELINE_TOP = 1722;
 const TIMELINE_ROW = 135;
 const TIMELINE_SHIFT = 90 + TIMELINE_CONFIG.length * TIMELINE_ROW;
-const CEREMONY_TOP = 1719.17;
-const CEREMONY_END = 1987.1;
 const DETAILS_TOP = 2510.36;
 // The template has no venue text, so the layout below the map illustration is pushed down to make room for it.
 const ADDRESS_TOP = 2818;
@@ -25,7 +19,6 @@ const RSVP_SHIFT = 64;
 // Gap between the countdown and the RSVP card, matching the space above the countdown.
 const RSVP_GAP_FROM = 2900;
 const RSVP_GAP = 30;
-const CANVAS_HEIGHT = 4302 + ADDRESS_SHIFT + RSVP_SHIFT + RSVP_GAP + TIMELINE_SHIFT;
 const layoutTop = top => top
   + (top >= 1700 ? TIMELINE_SHIFT : 0)
   + (top >= 2830 ? ADDRESS_SHIFT : 0)
@@ -33,18 +26,9 @@ const layoutTop = top => top
   + (top >= RSVP_GAP_FROM ? RSVP_GAP : 0);
 const DETAILS_CANVAS_TOP = layoutTop(DETAILS_TOP);
 const RSVP_CANVAS_TOP = layoutTop(RSVP_GAP_FROM) - RSVP_GAP;
-const isCeremonyNode = ({ top }) => top >= CEREMONY_TOP && top < CEREMONY_END;
-const isDetailsNode = ({ top }) => top >= DETAILS_TOP && top < ALBUM_TOP;
-const LAYOUT = layout.filter(node => !isCeremonyNode(node) && !isDetailsNode(node))
-  .map(node => ({ ...node, top: layoutTop(node.top) }));
-const CEREMONY_LAYOUT = layout.filter(isCeremonyNode).map(node => ({ ...node, top: node.top - CEREMONY_TOP }));
 const DETAILS_LAYOUT = layout.filter(({ top }) => top >= DETAILS_TOP && top < RSVP_GAP_FROM)
   .map(node => ({ ...node, top: layoutTop(node.top) - DETAILS_CANVAS_TOP }));
-const RSVP_LAYOUT = layout.filter(({ top }) => top >= RSVP_GAP_FROM && top < ALBUM_TOP)
-  .map(node => ({ ...node, top: layoutTop(node.top) - RSVP_CANVAS_TOP }));
-const WEDDING_CEREMONY_HEIGHT = CEREMONY_END - CEREMONY_TOP;
-export const WEDDING_DETAILS_HEIGHT = RSVP_CANVAS_TOP - DETAILS_CANVAS_TOP;
-const WEDDING_RSVP_HEIGHT = layoutTop(ALBUM_TOP) - RSVP_CANVAS_TOP;
+const WEDDING_DETAILS_HEIGHT = RSVP_CANVAS_TOP - DETAILS_CANVAS_TOP;
 const NBSP = ' ';
 const DIRECTION_NODES = new Set(['UyfejciK6J', 'LuYUjaINTD', 'vty6CgcLAi', '4Jcr-VWSLo']);
 const { groom, bride } = COUPLE_CONFIG;
@@ -148,75 +132,15 @@ function CanvasNode({ node, onGift }) {
   </Tag>;
 }
 
-function AddressBlock({ top, label = 'Địa điểm tổ chức tiệc cưới' }) {
-  const { locationName, address } = EVENTS_CONFIG.reception;
-  return <div className="cl2-node" data-effect="fade-in" style={{ top, left: 24, width: 345, zIndex: 8, '--cl2-duration': '1.6s', '--cl2-delay': '0s' }}>
-    <div className="cl2-address">
-      <div className="cl2-address-label">{label}</div>
-      <div className="cl2-address-name">{locationName}</div>
-      <div className="cl2-address-line">{address}</div>
-    </div>
-  </div>;
-}
-
-function CineloveWeddingCeremony() {
-  return <section className="cl2-wedding-details" style={{ top: layoutTop(CEREMONY_TOP), height: WEDDING_CEREMONY_HEIGHT }} aria-label="Lễ thành hôn">
-    {CEREMONY_LAYOUT.map(node => <CanvasNode key={node.id} node={node} />)}
-  </section>;
-}
-
-// Height the venue text adds to the details section; callers that hide it can subtract this.
-export const WEDDING_DETAILS_ADDRESS_HEIGHT = ADDRESS_SHIFT;
 const ADDRESS_LAYOUT_TOP = layoutTop(ADDRESS_TOP) - DETAILS_CANVAS_TOP;
 const COUNTDOWN_NODES = DETAILS_LAYOUT.filter(node => node.top >= ADDRESS_LAYOUT_TOP);
 const COUNTDOWN_LAYOUT_TOP = Math.min(...COUNTDOWN_NODES.map(node => node.top));
 export const WEDDING_COUNTDOWN_HEIGHT = WEDDING_DETAILS_HEIGHT - COUNTDOWN_LAYOUT_TOP;
 
-export function CineloveWeddingDetails({ top = DETAILS_CANVAS_TOP, addressLabel, showAddress = true }) {
-  const height = WEDDING_DETAILS_HEIGHT - (showAddress ? 0 : ADDRESS_SHIFT);
-  const nodes = showAddress ? DETAILS_LAYOUT : DETAILS_LAYOUT.map(node => node.top >= ADDRESS_LAYOUT_TOP
-    ? { ...node, top: node.top - ADDRESS_SHIFT } : node);
-  return <section className="cl2-wedding-details" style={{ top, height }} aria-label={showAddress ? 'Địa điểm tổ chức và đếm ngược' : 'Chỉ đường và đếm ngược'}>
-    {nodes.map(node => <CanvasNode key={node.id} node={node} />)}
-    {showAddress && <AddressBlock top={ADDRESS_LAYOUT_TOP} label={addressLabel} />}
-  </section>;
-}
-
 export function CineloveWeddingCountdown({ top }) {
   return <section className="cl2-wedding-details" style={{ top, height: WEDDING_COUNTDOWN_HEIGHT }} aria-label="Đếm ngược">
     {COUNTDOWN_NODES.map(node => <CanvasNode key={node.id} node={{ ...node, top: node.top - COUNTDOWN_LAYOUT_TOP }} />)}
   </section>;
-}
-
-function CineloveWeddingRsvp({ onGift }) {
-  return <section className="cl2-wedding-details" style={{ top: RSVP_CANVAS_TOP, height: WEDDING_RSVP_HEIGHT }} aria-label="Xác nhận tham dự">
-    {RSVP_LAYOUT.map(node => <CanvasNode key={node.id} node={node} onGift={onGift} />)}
-  </section>;
-}
-
-function Timeline() {
-  const place = (top, left, width, z, effect = 'fade-in', delay = 0) => ({ 'data-effect': effect, style: { top, left, width, zIndex: z, '--cl2-duration': '1.5s', '--cl2-delay': `${delay}s` } });
-  return <>
-    <div className="cl2-node" {...place(TIMELINE_TOP, 8, 377, 20)}>
-      <div className="cl2-timeline-heading">Timeline Tiệc</div>
-      <div className="cl2-timeline-ornament" aria-hidden="true"><img src="/assets/cl2/story-heart.png" alt="" /></div>
-    </div>
-    <div className="cl2-node" {...place(TIMELINE_TOP + 74, 195.5, 1, 18)}><div className="cl2-timeline-line" style={{ height: TIMELINE_CONFIG.length * TIMELINE_ROW - 10 }} /></div>
-    {TIMELINE_CONFIG.map((item, index) => {
-      const top = TIMELINE_TOP + 82 + index * TIMELINE_ROW;
-      const textLeft = index % 2 === 0;
-      return <React.Fragment key={item.title}>
-        <div className="cl2-node" {...place(top + 42, 190.5, 11, 21)}><div className="cl2-timeline-marker" aria-hidden="true">♥</div></div>
-        <div className="cl2-node" {...place(top + 20, textLeft ? 8 : 210, 175, 19, textLeft ? 'slide-right' : 'slide-left', 0.2)}>
-          <div className={`cl2-timeline-text${textLeft ? ' is-left' : ''}`}>
-            <div className="cl2-timeline-time">{item.time}</div>
-            <div className="cl2-timeline-title">{item.title}</div>
-          </div>
-        </div>
-        <div className="cl2-node" {...place(top, textLeft ? 235 : 56, 100, 19, textLeft ? 'slide-left' : 'slide-right')}><img className="cl2-timeline-art" src={`/assets/cl2/story-${item.art}.png`} alt="" loading="lazy" /></div>
-      </React.Fragment>;
-    })}
-  </>;
 }
 
 const ZOOM_MS = 1100;
@@ -307,53 +231,4 @@ export function useMusic() {
   }, []);
   const start = useCallback(() => { if (!audio.current || audio.current.paused) toggle(); }, [toggle]);
   return { playing, toggle, start };
-}
-
-export default function CineloveV2() {
-  const column = useRef(null);
-  const [scale, setScale] = useState(1);
-  const [stage, setStage] = useState('closed');
-  const [giftOpen, setGiftOpen] = useState(false);
-  const music = useMusic();
-  const reducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  useEffect(() => {
-    const observer = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / CANVAS_WIDTH));
-    observer.observe(column.current);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    document.documentElement.style.overflow = stage === 'ready' ? '' : 'hidden';
-    return () => { document.documentElement.style.overflow = ''; };
-  }, [stage]);
-  useEffect(() => {
-    if (stage !== 'ready' || reducedMotion || !('IntersectionObserver' in window)) return;
-    const root = column.current;
-    root.classList.add('cl2-motion');
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) { entry.target.classList.add('cl2-in'); observer.unobserve(entry.target); }
-    }), { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
-    root.querySelectorAll('.cl2-node[data-effect]').forEach(node => observer.observe(node));
-    return () => { observer.disconnect(); root.classList.remove('cl2-motion'); };
-  }, [stage, reducedMotion]);
-  return <main className="cl2-page" style={{ '--cl2-scale': scale }}>
-    <h1 className="sr-only">Thiệp cưới {groom.shortName} và {bride.shortName}</h1>
-    {stage !== 'ready' && <Opening reducedMotion={reducedMotion} onOpen={music.start} onDone={() => setStage('ready')} />}
-    <div className="cl2-column" ref={column} style={{ height: CANVAS_HEIGHT * scale }}>
-      <div className="cl2-canvas" style={{ height: CANVAS_HEIGHT, transform: `scale(${scale})` }}>
-        {LAYOUT.map(node => <CanvasNode key={node.id} node={node} onGift={() => setGiftOpen(true)} />)}
-        <Timeline />
-        <CineloveWeddingCeremony />
-        <CineloveWeddingDetails />
-        <CineloveWeddingRsvp onGift={() => setGiftOpen(true)} />
-      </div>
-    </div>
-    {stage === 'ready' && <div className="cl2-ui">
-      <button type="button" className={`cl2-audio${music.playing ? ' is-playing' : ''}`} onClick={music.toggle} aria-label={music.playing ? 'Tắt nhạc' : 'Bật nhạc'} aria-pressed={music.playing}>
-        <span className="cl2-audio-disc"><img src="/assets/cl2/audio-1.png" alt="" /></span>
-        {!music.playing && <span className="cl2-audio-cancel" aria-hidden="true" />}
-      </button>
-      <CineloveWishFooter onOpenGift={() => setGiftOpen(true)} />
-    </div>}
-    <GiftSheet isOpen={giftOpen} onClose={() => setGiftOpen(false)} />
-  </main>;
 }
