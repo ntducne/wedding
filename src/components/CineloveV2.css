@@ -61,7 +61,11 @@
     border-radius var(--cl2-zoom-ms) ease, box-shadow var(--cl2-zoom-ms) ease; }
 /* Once the photo lifts out, the emptied envelope slides down off the screen. */
 .cl2-opening.is-zooming .cl2-envelope-component { transform: translateY(100vh); transition: transform .9s cubic-bezier(.55, 0, .75, .2); }
-.cl2-opening.is-zooming .cl2-letter { visibility: hidden; }
+/* The letter stays under the flying copy for a few frames, so a late paint of the copy shows the letter, never white. */
+.cl2-opening.is-zooming .cl2-open.cl2-lift .cl2-letter { visibility: hidden; transition: transform .8s cubic-bezier(.45, 0, .2, 1), visibility 0s linear .15s; }
+/* Jumps (no transition) from standby onto the letter; only the later move to the cover animates. */
+.cl2-letter-flight.is-placed { transition: none; }
+.cl2-letter-flight.is-standby { top: 0; left: 0; width: 200px; height: 300px; z-index: -1; opacity: .01; transition: none; box-shadow: none; }
 .cl2-envelope-component.is-frozen .cl2-envelope, .cl2-envelope-component.is-frozen .cl2-envelope-shadow::after { animation-play-state: paused; }
 .cl2-opening.is-zooming .cl2-envelope-shadow::after { opacity: 0; transition: opacity .3s; }
 .cl2-opening-inner { display: flex; flex-direction: column; align-items: center; gap: 20px; transform: scale(var(--cl2-scale)); }

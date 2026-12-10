@@ -237,7 +237,7 @@ export function Opening({ onOpen, onDone, reducedMotion, letter = photos.letter,
     if (!letterImage.current || !target) return false;
     // Decode first so the flying copy never paints blank for a frame when it replaces the letter.
     const image = new Image();
-    image.src = letterImage.current.currentSrc || letter.src;
+    image.src = letter.src;
     await image.decode().catch(() => {});
     const rect = r => ({ top: r.top, left: r.left, width: r.width, height: r.height });
     // Freeze the envelope's float where it is (no jump), then measure, so the copy sits exactly on the letter.
@@ -245,11 +245,11 @@ export function Opening({ onOpen, onDone, reducedMotion, letter = photos.letter,
     const from = letterImage.current.getBoundingClientRect();
     const to = target.getBoundingClientRect();
     if (!to.width) return false;
-    setFlight({ src: image.src, style: rect(from), radius: 6 });
+    setFlight({ style: rect(from), radius: 6 });
     // Two frames so the copy paints at the letter's spot before transitioning to the cover's.
     requestAnimationFrame(() => requestAnimationFrame(() => {
       setPhase('zooming');
-      setFlight(current => ({ ...current, style: rect(to), radius: 0 }));
+      setFlight({ style: rect(to), radius: 0, moving: true });
     }));
     later(() => setPhase('leaving'), ZOOM_MS + 32);
     later(onDone, ZOOM_MS + 532);
@@ -272,8 +272,10 @@ export function Opening({ onOpen, onDone, reducedMotion, letter = photos.letter,
   };
   const opened = phase !== 'idle';
   return <div className={`cl2-opening${phase === 'leaving' ? ' is-leaving' : ''}${phase === 'zooming' || (flight && phase === 'leaving') ? ' is-zooming' : ''}`}>
-    {flight && <img className="cl2-letter-flight" src={flight.src} alt="" aria-hidden="true"
-      style={{ ...flight.style, borderRadius: flight.radius, '--cl2-zoom-ms': `${ZOOM_MS}ms` }} />}
+    {/* Mounted (near-invisible) as soon as the envelope opens, so mobile browsers have decoded and painted
+        the large photo long before it takes over from the letter; otherwise it can flash blank for a frame. */}
+    {zoomTo && opened && <img className={`cl2-letter-flight${flight ? (flight.moving ? '' : ' is-placed') : ' is-standby'}`} src={letter.src} alt="" aria-hidden="true"
+      decoding="sync" style={flight ? { ...flight.style, borderRadius: flight.radius, '--cl2-zoom-ms': `${ZOOM_MS}ms` } : undefined} />}
     <div className="cl2-opening-inner">
       <div className={`cl2-opening-title${opened ? ' is-hidden' : ''}`}>- Chạm vào thiệp để mở -</div>
       <button type="button" className="cl2-envelope-component" onClick={open} aria-label="Chạm vào thiệp để mở">
