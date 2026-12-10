@@ -66,7 +66,7 @@ jobs:
           ssh_command=(ssh -p "$port" -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$ssh_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null)
           target="$SSH_USERNAME@$SSH_HOST"
 
-          "${ssh_command[@]}" "$target" "mkdir -p '$RELEASE_PATH' && test -w '$RELEASE_PATH'"
+          "${ssh_command[@]}" "$target" "mkdir -p '$RELEASE_PATH' && ls -ld '$RELEASE_PATH' && test -w '$RELEASE_PATH'"
           if [[ ! -s .env ]]; then
             "${ssh_command[@]}" "$target" "test -s '$DEPLOY_PATH/.env'" || {
               echo "Set ENV_PRODUCTION or configure $DEPLOY_PATH/.env on the VPS."
@@ -75,7 +75,7 @@ jobs:
           fi
 
           chmod -R u=rwX,go=rX dist
-          rsync -az --relative --delay-updates --delete-delay \
+          rsync -az --relative --delay-updates --delete-delay --stats \
             --exclude='.env*' \
             -e "${ssh_command[*]}" \
             ./dist/ ./api/ ./src/invitationConfig.js ./server.js \
@@ -91,12 +91,12 @@ jobs:
           "${ssh_command[@]}" "$target" "bash -se -- '$RELEASE_PATH' '$DEPLOY_PATH/.env'" <<'REMOTE'
           set -o pipefail
           cd "$1"
+          export PATH="$HOME/.bun/bin:$PATH"
           if [[ -s "$HOME/.nvm/nvm.sh" ]]; then
             source "$HOME/.nvm/nvm.sh"
             nvm use 22
           fi
-          command -v node >/dev/null
-          command -v pm2 >/dev/null
+          type node pm2
 
           WEDDING_ENV_FILE="$2" pm2 startOrRestart ecosystem.wedding.config.cjs --update-env
           pm2 save
