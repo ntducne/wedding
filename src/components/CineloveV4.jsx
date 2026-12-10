@@ -7,6 +7,7 @@ import RoyalRSVPModal from './RoyalRSVPModal';
 import { CineloveWeddingCountdown, Opening, WEDDING_COUNTDOWN_HEIGHT, useMusic } from './CineloveV2';
 import { COUPLE_CONFIG, EVENTS_CONFIG, INVITATION_SIDE, RSVP_CONFIG, WEDDING_CONFIG } from '../config';
 import { MainPartyTimeline } from './MainWeddingDetails';
+import { getInvitationConfig } from '../invitationConfig';
 import rawLayout from './cineloveV3Layout.json';
 import photos from './cineloveV3Photos.json';
 import v4Photos from './cineloveV4Photos.json';
@@ -25,7 +26,10 @@ const TEMPLATE_TIMELINE_START = 696.99;
 const CEREMONY_SHIFT = CEREMONY_HEIGHT + CEREMONY_SPACING - (TEMPLATE_TIMELINE_START - CEREMONY_START);
 const TEMPLATE_CALENDAR_START = 1848.56;
 const TEMPLATE_CALENDAR_END = 2510;
-const { cover: coverImage, calendar: CALENDAR_PHOTO, album: albumPhotos } = v4Photos;
+const { cover: coverImage, calendar: CALENDAR_PHOTO, saveDate: SAVE_DATE_PHOTO, album: albumPhotos } = v4Photos;
+const SAVE_DATE_PHOTO_ID = 'Oy_R2zGDMv'; // photo under "Save the Date"
+const saveDatePhotoNode = rawLayout.find(node => node.id === SAVE_DATE_PHOTO_ID);
+const ceremonyCardNode = rawLayout.find(node => node.id === 'JRm-HhEo6i');
 // The envelope's letter is the cover photo, which then zooms up onto the cover itself.
 const COVER_LETTER = { src: coverImage.src };
 const CALENDAR_HEIGHT = Math.ceil(CANVAS_WIDTH * CALENDAR_PHOTO.height / CALENDAR_PHOTO.width);
@@ -55,22 +59,16 @@ if (!showGiftSection) CUTS.push([3470, 3700]);
 // The shared wedding details replace the template's invitation headline and couple profiles.
 const DETAILS_START = 1235;
 const DETAILS_END = 1830;
-// v3's "Wedding Ceremony" card (title + arched "Save The Date" photo) sits between the countdown and the timeline.
-const V3_CEREMONY_START = 1848.56;
-// The card's own date and lunar lines (template 1906–1962) are dropped; the arched photo moves up into their place.
-const V3_DATE_GAP = 58;
-// The calendar overlay and the venue lines are dropped too, so the card ends just under the arched photo.
-const V3_CEREMONY_HEIGHT = 636 - V3_DATE_GAP;
-const V3_CEREMONY_IDS = ['JRm-HhEo6i', 'cLOhnmeugd', 'ZsRHPqgtNP', 'Oy_R2zGDMv'];
-// Bride side only: the 09:00 wedding rite (couple, both families) sits inside the card, under its
-// "Wedding Ceremony" title; everything below the title moves down by RITE_HEIGHT.
+// The bride's 09:00 rite sits above the Save the Date photo inside the card.
 const RITE_HEIGHT = isBrideInvitation ? 250 : 0;
-const RITE_OFFSET = 1903 - V3_CEREMONY_START; // just under the title
+const RITE_OFFSET = 16;
+const SAVE_DATE_OFFSET = RITE_OFFSET + RITE_HEIGHT;
+const CEREMONY_CARD_HEIGHT = SAVE_DATE_OFFSET + saveDatePhotoNode.height + 24;
 // The party timeline ends well above the template's next section; pull everything below it up.
 const TIMELINE_TRIM = 12;
 // Extra space under the countdown so it sits evenly (30px) between the blocks above and below it.
-const V3_CEREMONY_GAP = 19;
-const DETAILS_SHIFT = WEDDING_COUNTDOWN_HEIGHT + V3_CEREMONY_GAP + V3_CEREMONY_HEIGHT + RITE_HEIGHT - (DETAILS_END - DETAILS_START) - TIMELINE_TRIM;
+const CEREMONY_CARD_GAP = 19;
+const DETAILS_SHIFT = WEDDING_COUNTDOWN_HEIGHT + CEREMONY_CARD_GAP + CEREMONY_CARD_HEIGHT - (DETAILS_END - DETAILS_START) - TIMELINE_TRIM;
 const templateRsvp = rawLayout.find(node => node.kind === 'rsvp');
 const RSVP_END = templateRsvp.top + templateRsvp.height;
 const RSVP_FORM_CLASSES = {
@@ -98,9 +96,9 @@ const canvasTop = top => top - CUTS.reduce((sum, [from, to]) => sum + (top >= to
   - (top >= RSVP_END ? templateRsvp.height : 0);
 const CANVAS_HEIGHT = canvasTop(4273);
 const COUNTDOWN_TOP = canvasTop(TEMPLATE_TIMELINE_START);
-const V3_CEREMONY_TOP = COUNTDOWN_TOP + WEDDING_COUNTDOWN_HEIGHT + V3_CEREMONY_GAP;
-const RITE_TOP = V3_CEREMONY_TOP + RITE_OFFSET;
-const TIMELINE_TOP = V3_CEREMONY_TOP + V3_CEREMONY_HEIGHT + RITE_HEIGHT + 12;
+const CEREMONY_CARD_TOP = COUNTDOWN_TOP + WEDDING_COUNTDOWN_HEIGHT + CEREMONY_CARD_GAP;
+const RITE_TOP = CEREMONY_CARD_TOP + RITE_OFFSET;
+const TIMELINE_TOP = CEREMONY_CARD_TOP + CEREMONY_CARD_HEIGHT + 12;
 const RSVP_TOP = canvasTop(templateRsvp.top);
 const layout = rawLayout.filter(({ id, top }) => !REMOVED.has(id)
   && (top < TEMPLATE_TIMELINE_START || top >= DETAILS_END)
@@ -136,22 +134,17 @@ const { groom, bride } = COUPLE_CONFIG;
 const [day, month, year] = WEDDING_CONFIG.dateCompact.split('.');
 const { reception } = EVENTS_CONFIG;
 const { receptionTime, lunarDate: receptionLunarDate } = reception;
-const SAVE_THE_DATE_ARCH = `<svg viewBox="0 0 275 70" width="100%" height="100%" overflow="visible" aria-hidden="true">
-  <!-- concentric with the photo's arch (centre 138,175 in this box), a little outside it -->
-  <path id="cl4-std-arc" d="M -6 88 A 168 168 0 0 1 282 88" fill="none" />
-  <text fill="#926b0f" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="600" font-size="32" letter-spacing="2">
-    <textPath href="#cl4-std-arc" startOffset="50%" text-anchor="middle">Save the Date</textPath>
-  </text>
-</svg>`;
-const v3CeremonyNodes = V3_CEREMONY_IDS.map(id => rawLayout.find(node => node.id === id)).map(node => ({
-  ...node,
-  top: V3_CEREMONY_TOP + node.top - V3_CEREMONY_START + (node.top - V3_CEREMONY_START > RITE_OFFSET ? RITE_HEIGHT - V3_DATE_GAP : 0),
-  ...(node.id === 'JRm-HhEo6i' && { height: V3_CEREMONY_HEIGHT + RITE_HEIGHT }),
-  // Centre the title in the space between the card's top edge and the content below it.
-  ...(node.id === 'cLOhnmeugd' && { top: V3_CEREMONY_TOP + node.top - V3_CEREMONY_START + 18 }),
-  // The template's arched "Welcome to our wedding" PNG is redrawn as live text.
-  ...(node.id === 'ZsRHPqgtNP' && { kind: 'svg', svg: SAVE_THE_DATE_ARCH }),
-}));
+const ceremonyCardNodes = [
+  { ...ceremonyCardNode, top: CEREMONY_CARD_TOP, height: CEREMONY_CARD_HEIGHT },
+  // The print card's backing and photo reveal independently inside the canvas node.
+  {
+    ...saveDatePhotoNode,
+    mask: undefined,
+    transform: undefined,
+    top: CEREMONY_CARD_TOP + SAVE_DATE_OFFSET,
+    motion: { ...saveDatePhotoNode.motion, effect: 'stage' },
+  },
+];
 const WEDDING_RITE_TIME = '09:00';
 // The hosting side is listed first.
 const families = isBrideInvitation
@@ -165,6 +158,7 @@ const TIMELINE_ART = {
   'Đón khách': '/assets/cl4/timeline/envelope.svg',
   'Ăn tiệc': '/assets/cl4/timeline/toast.svg',
 };
+const SAVE_DATE_LINE = `${WEDDING_CONFIG.dateCompact.replaceAll('.', ' · ')}  |  ${getInvitationConfig(INVITATION_SIDE).venue.province}`;
 const photoDescription = `Ảnh cưới của ${groom.shortName} và ${bride.shortName}`;
 
 // Template typefaces are swapped for Cormorant Garamond (display) and Lora (body); size scales offset the font metrics.
@@ -265,7 +259,7 @@ function CeremonyDate() {
 function WeddingRite() {
   return <section {...place(RITE_TOP, 0, CANVAS_WIDTH, 40, 'none', 0, RITE_HEIGHT)}
     className="cl2-node cl4-ceremony cl4-ceremony-rite cl4-ceremony-rite--in-card" aria-labelledby="cl4-rite-heading">
-      <h3 id="cl4-rite-heading" className="cl4-ceremony-rite-title cl4-reveal">Lễ Thành Hôn</h3>
+      <h3 id="cl4-rite-heading" className="cl4-ceremony-rite-title cl4-reveal">Lễ Đính Hôn</h3>
       <div className="cl4-ceremony-couple cl4-reveal">
         {families.map(({ role, person }, index) => <React.Fragment key={role}>
           {index > 0 && <span className="cl4-ceremony-amp" aria-hidden="true">&amp;</span>}
@@ -279,13 +273,16 @@ function WeddingRite() {
           <p>{parents.mother}</p>
         </div>)}
       </div>
-      <p className="cl4-ceremony-rite-time cl4-reveal">Được tổ chức vào lúc <time dateTime={`${year}-${month}-${day}T${WEDDING_RITE_TIME}:00+07:00`}>{WEDDING_RITE_TIME}</time></p>
+      <p className="cl4-ceremony-rite-time cl4-reveal">
+        Được tổ chức vào lúc <time dateTime={`${year}-${month}-${day}T${WEDDING_RITE_TIME}:00+07:00`}>{WEDDING_RITE_TIME}, ngày {WEDDING_CONFIG.dateCompact}</time>
+      </p>
   </section>;
 }
 
 function CanvasNode({ node, onGift, onPreview }) {
   const { id, kind, motion, css = {} } = node;
   const isCover = id === COVER_PHOTO_ID;
+  const isSaveDate = id === SAVE_DATE_PHOTO_ID;
   const albumIndex = albumIndexById.get(id);
   let content = null;
   if (kind === 'text') {
@@ -298,7 +295,8 @@ function CanvasNode({ node, onGift, onPreview }) {
       <img className="cl2-photo" src={albumPhotos[id].src} alt="" loading="lazy" decoding="async" style={{ borderRadius: css.borderRadius }} />
     </button>;
   } else if (kind === 'photo') {
-    content = <img className="cl2-photo" src={isCover ? coverImage.src : photos[id]} alt={photoDescription} decoding="async" loading={isCover ? 'eager' : 'lazy'} style={{ borderRadius: css.borderRadius }} />;
+    content = <img className="cl2-photo" src={isCover ? coverImage.src : isSaveDate ? SAVE_DATE_PHOTO.src : photos[id]}
+      {...(isSaveDate ? { srcSet: SAVE_DATE_PHOTO.srcSet, sizes: SAVE_DATE_PHOTO.sizes } : {})} alt={photoDescription} decoding="async" loading={isCover ? 'eager' : 'lazy'} style={{ borderRadius: css.borderRadius }} />;
   } else if (kind === 'decor') {
     const props = { className: `cl2-decor${node.action ? ' cl2-gift' : ''}`, style: { backgroundImage: `url(${node.src})` } };
     content = node.action ? <button type="button" {...props} aria-label="Gửi quà mừng cưới" onClick={onGift} /> : <div {...props} />;
@@ -308,13 +306,20 @@ function CanvasNode({ node, onGift, onPreview }) {
   const boxStyle = { boxShadow: css.boxShadow, borderRadius: css.borderRadius, backgroundColor: css.backgroundColor, opacity: css.opacity };
   if (node.mask) { boxStyle.WebkitMaskImage = boxStyle.maskImage = `url(${node.mask})`; }
   const base = place(node.top, node.left, node.width, node.z, motion.effect, motion.delay, node.height);
-  return <div {...base} style={{ ...base.style, '--cl2-duration': `${motion.duration}s` }} data-design-id={id}>
+  return <div {...base} className={isSaveDate ? `${base.className} cl4-save-the-date` : base.className}
+    style={{ ...base.style, '--cl2-duration': `${motion.duration}s` }} data-design-id={id}>
+    {isSaveDate && <div className="cl4-std-backing" aria-hidden="true" />}
     {/* The rotation lives on an inner box so the reveal animation keeps the node's own transform. */}
-    <div className={`cl2-box${node.mask ? ' cl2-masked' : ''}${isCover ? ' cl4-cover-image' : ''}`} style={{ ...boxStyle, transform: node.transform }}>
+    <div className={`cl2-box${node.mask ? ' cl2-masked' : ''}${isCover ? ' cl4-cover-image' : ''}${isSaveDate ? ' cl4-std-card' : ''}`} style={{ ...boxStyle, transform: node.transform }}>
       {content}
       {isCover && <div className="cl4-cover-copy" aria-hidden="true">
         <div className="cl4-cover-script">Wedding</div>
         <div className="cl4-cover-names"><span>{groom.shortName}</span><span>{bride.shortName}</span></div>
+      </div>}
+      {isSaveDate && <div className="cl4-std-copy">
+        <p className="cl4-std-script cl4-reveal">Save the date</p>
+        <p className="cl4-std-names cl4-reveal">{bride.shortName} <span aria-hidden="true">+</span> {groom.shortName}</p>
+        <p className="cl4-std-meta cl4-reveal">{SAVE_DATE_LINE}</p>
       </div>}
     </div>
   </div>;
@@ -450,7 +455,7 @@ export default function CineloveV4() {
           <CeremonyDate />
           {/* <CineloveWeddingDetails top={COUNTDOWN_TOP} showAddress={false} /> */}
           <CineloveWeddingCountdown top={COUNTDOWN_TOP} />
-          {v3CeremonyNodes.map(renderCanvasNode)}
+          {ceremonyCardNodes.map(renderCanvasNode)}
           {isBrideInvitation && <WeddingRite />}
           <div {...place(TIMELINE_TOP, 20, CANVAS_WIDTH - 40, 20)} className="cl2-node cl4-timeline">
             <MainPartyTimeline showDescriptions={false} artByTitle={TIMELINE_ART} />
