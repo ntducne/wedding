@@ -1,42 +1,10 @@
-import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { AlertCircle, Check, Heart, Loader2, Send, X } from 'lucide-react';
+import { AlertCircle, Check, Loader2, Send, X } from 'lucide-react';
 import { Input, Label, ListBox, Select, TextArea, TextField } from '@heroui/react';
-import WeddingDecoration from './WeddingDecoration';
 import { RSVP_CONFIG } from '../config';
 
-const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
-  const [sheetWishes, setSheetWishes] = useState([]);
-  const [loadWishesError, setLoadWishesError] = useState('');
-  const loadController = useRef(null);
-  const loadWishes = useCallback(async () => {
-    loadController.current?.abort();
-    const controller = new AbortController();
-    loadController.current = controller;
-    try {
-      const response = await fetch(RSVP_CONFIG.apiUrl, { signal: controller.signal });
-      const data = await response.json();
-      if (!response.ok || data.ok !== true || !Array.isArray(data.wishes)) {
-        throw new Error(response.status === 405
-          ? 'API trên website chưa được cập nhật để tải lời chúc.'
-          : data.message || 'Chưa tải được lời chúc. Vui lòng quay lại sau.');
-      }
-      setSheetWishes(data.wishes);
-      setLoadWishesError('');
-    } catch (err) {
-      if (err.name !== 'AbortError') setLoadWishesError(err.message || 'Chưa tải được lời chúc. Vui lòng quay lại sau.');
-    }
-  }, []);
-
-  useEffect(() => {
-    if (formOnly) return;
-    loadWishes();
-    const interval = setInterval(loadWishes, 60000);
-    return () => {
-      loadController.current?.abort();
-      clearInterval(interval);
-    };
-  }, [formOnly, loadWishes]);
+export default function Guestbook({ onWishSaved }) {
   const [newWishName, setNewWishName] = useState('');
   const [newWishRelation, setNewWishRelation] = useState('Bạn bè thân thiết');
   const [newWishMessage, setNewWishMessage] = useState('');
@@ -83,7 +51,6 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
       if (result.ok !== true) throw new Error(result.message || 'Chưa xác nhận được lời chúc đã lưu.');
       if (result.sheet !== 'Sổ Lưu Bút' || !Number.isInteger(result.row)) throw new Error('Chưa xác nhận được dòng lưu lời chúc.');
       setWishSuccessMessage('Đã gửi lời chúc.');
-      if (!formOnly) loadWishes();
       onWishSaved?.(result);
       setNewWishName('');
       setNewWishMessage('');
@@ -97,8 +64,9 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
     }
   };
 
-  const formContent = (
-<div className="glass-luxury-light rounded-3xl p-6 sm:p-8 gold-hairline shadow-2xl">
+  return (
+    <div className="guestbook-form-only">
+      <div className="glass-luxury-light rounded-3xl p-6 sm:p-8 gold-hairline shadow-2xl">
 
         {wishErrorMessage && (
           <motion.div
@@ -221,66 +189,6 @@ const Guestbook = memo(function Guestbook({ formOnly = false, onWishSaved }) {
           </div>
         </form>
       </div>
+    </div>
   );
-  if (formOnly) return <div className="guestbook-form-only">{formContent}</div>;
-
-  return (
-    <section id="wishes" className="wedding-decorated-section py-28 sm:py-36 px-5 sm:px-8 max-w-6xl mx-auto">
-        <WeddingDecoration kind="hearts" side="right" />
-      <div className="text-center max-w-2xl mx-auto mb-16">
-        <span className="text-[10px] font-bold tracking-[0.35em] uppercase text-[#8B0000] block mb-2">
-          GUESTBOOK
-        </span>
-        <h2 className="font-serif text-4xl sm:text-6xl text-[#8B0000] font-normal">
-          Sổ Lưu Bút
-        </h2>
-        <div className="flex items-center justify-center gap-4 my-5 text-[#8B0000]">
-          <div className="h-[1px] w-14 bg-invitation-accent/50" />
-          <Heart size={16} fill="currentColor" />
-          <div className="h-[1px] w-14 bg-invitation-accent/50" />
-        </div>
-        <p className="text-[#79515C] text-base leading-relaxed font-light">
-          Mỗi lời chúc phúc từ quý khách là món quà vô giá, tiếp thêm yêu thương cho hành trình trăm năm của đôi bạn trẻ.
-        </p>
-      </div>
-
-
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] gap-6 sm:gap-8 items-start">
-      {formContent}
-      <aside className="guestbook-stream" aria-label="Lời chúc từ khách mời">
-        <div className="flex items-center gap-3 mb-5">
-          <Heart size={18} className="text-[#8B0000]" />
-          <h3 className="font-serif text-2xl text-[#8B0000]">Những lời yêu thương</h3>
-        </div>
-        {loadWishesError && <p role="status" className="text-sm text-[#603E47] mb-4">{loadWishesError}</p>}
-        {sheetWishes.length > 0 ? (
-          <div className="guestbook-stream-window">
-            <div className="guestbook-stream-track is-scrolling" style={{ '--wish-duration': `${Math.max(12, sheetWishes.length * 3.5)}s` }}>
-              {[0, 1].map(copy => (
-                <div key={copy} className="guestbook-stream-group" aria-hidden={copy === 1 ? true : undefined}>
-                  {sheetWishes.map(wish => (
-                    <article key={wish.id} className="guestbook-stream-message">
-                      <span aria-hidden="true" className="mr-2">{wish.emoji || '💖'}</span>
-                      <strong>{wish.name}: </strong>
-                      <span className="whitespace-pre-wrap break-words">{wish.message}</span>
-                    </article>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-        ) : (
-          <div className="flex flex-col items-center justify-center text-center min-h-64 px-6 text-[#603E47]">
-            <Heart size={32} className="text-[#8B0000]/40 mb-4" />
-            <p className="font-serif text-xl mb-2">Chờ những lời chúc đầu tiên</p>
-            <p className="text-sm leading-6">Lời chúc được duyệt sẽ xuất hiện tại đây.</p>
-          </div>
-        )}
-      </aside>
-      </div>
-    </section>
-  );
-});
-
-
-export default Guestbook;
+}

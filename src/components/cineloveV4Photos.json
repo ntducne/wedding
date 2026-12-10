@@ -12,70 +12,42 @@
     "srcSet": "/assets/cl4/photos/save-the-date-600.webp 600w, /assets/cl4/photos/save-the-date-900.webp 900w, /assets/cl4/photos/save-the-date-1200.webp 1200w, /assets/cl4/photos/save-the-date.webp 1600w",
     "sizes": "calc(0.7934 * min(100vw, max(393px, 55vh)))"
   },
-  "album": {
-    "Tvw8cHY0AM": {
-      "src": "/assets/cl4/photos/hth-5685.webp",
-      "preview": "/assets/cl4/photos/hth-5685-preview.webp",
-      "grid": "/assets/cl4/photos/hth-5685-grid.webp"
-    },
-    "ZP0aX_4NEL": {
-      "src": "/assets/cl4/photos/hth-6109.webp",
-      "preview": "/assets/cl4/photos/hth-6109-preview.webp",
-      "grid": "/assets/cl4/photos/hth-5869-grid.webp"
-    },
-    "Ksttiy24z0": {
-      "src": "/assets/cl4/photos/hth-5979.webp",
-      "preview": "/assets/cl4/photos/hth-5979-preview.webp",
-      "grid": "/assets/cl4/photos/hth-5979-grid.webp"
-    },
-    "6dBnNAkjBe": {
-      "src": "/assets/cl4/photos/img-3713.webp",
-      "preview": "/assets/cl4/photos/img-3713-preview.webp",
-      "grid": "/assets/cl4/photos/img-3713-grid.webp"
-    },
-    "DPTfZNV244": {
-      "src": "/assets/cl4/photos/img-3134.webp",
-      "preview": "/assets/cl4/photos/img-3134-preview.webp",
-      "grid": "/assets/cl4/photos/img-3134-grid.webp"
-    },
-    "8WTc_I9xvg": {
-      "src": "/assets/cl4/photos/hth-6018.webp",
-      "preview": "/assets/cl4/photos/hth-6018-preview.webp",
-      "grid": "/assets/cl4/photos/hth-6018-grid.webp"
-    },
-    "e3HmvyrrPx": {
-      "src": "/assets/cl4/photos/hth-5274.webp",
-      "preview": "/assets/cl4/photos/hth-5274-preview.webp",
-      "grid": "/assets/cl4/photos/hth-5274-grid.webp"
-    },
-    "p08wum1Fi8": {
-      "src": "/assets/cl4/photos/hth-5656.webp",
-      "preview": "/assets/cl4/photos/hth-5656-preview.webp",
-      "grid": "/assets/cl4/photos/hth-5656-grid.webp"
-    },
-    "P0uH-oeQDR": {
-      "src": "/assets/cl4/photos/md-03458-1.webp",
-      "preview": "/assets/cl4/photos/md-03458-1-preview.webp",
-      "grid": "/assets/cl4/photos/md-03458-1-grid.webp"
-    },
-    "fzfQxGbKGV": {
-      "src": "/assets/cl4/photos/hth-5869.webp",
-      "preview": "/assets/cl4/photos/hth-5869-preview.webp",
-      "grid": "/assets/cl4/photos/hth-5869-grid.webp"
-    },
-    "wide-hth-5884": {
-      "src": "/assets/cl4/photos/hth-5884-grid.webp",
+  "album": [
+    {
       "preview": "/assets/cl4/photos/hth-5884-preview.webp",
       "grid": "/assets/cl4/photos/hth-5884-grid.webp",
       "width": 960,
       "height": 640
     },
-    "wide-md-03253": {
-      "src": "/assets/cl4/photos/md-03253-1-grid.webp",
+    {
+      "preview": "/assets/cl4/photos/hth-5274-preview.webp",
+      "grid": "/assets/cl4/photos/hth-5274-grid.webp"
+    },
+    {
+      "preview": "/assets/cl4/photos/img-3134-preview.webp",
+      "grid": "/assets/cl4/photos/img-3134-grid.webp"
+    },
+    {
+      "preview": "/assets/cl4/photos/hth-5979-preview.webp",
+      "grid": "/assets/cl4/photos/hth-5979-grid.webp"
+    },
+    {
+      "preview": "/assets/cl4/photos/hth-6018-preview.webp",
+      "grid": "/assets/cl4/photos/hth-6018-grid.webp"
+    },
+    {
+      "preview": "/assets/cl4/photos/hth-6109-preview.webp",
+      "grid": "/assets/cl4/photos/hth-5869-grid.webp"
+    },
+    {
+      "preview": "/assets/cl4/photos/img-3713-preview.webp",
+      "grid": "/assets/cl4/photos/img-3713-grid.webp"
+    },
+    {
       "preview": "/assets/cl4/photos/md-03253-1-preview.webp",
       "grid": "/assets/cl4/photos/md-03253-1-grid.webp",
       "width": 960,
       "height": 677
     }
-  }
+  ]
 }

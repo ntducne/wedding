@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { Modal } from '@heroui/react';
 import Guestbook from './Guestbook';
-import photos from './cinelovePhotos.json';
 import { RSVP_CONFIG } from '../config';
 
 const LIKE_KEY = 'cl2-liked';
@@ -54,17 +53,17 @@ export default function CineloveWishFooter({ onOpenGift }) {
       </div>
     </div>
     <button type="button" className={`cl2-toggle${collapsed ? ' is-collapsed' : ''}`} onClick={() => setCollapsed(value => !value)} aria-label={collapsed ? 'Mở thanh công cụ' : 'Đóng thanh công cụ'} aria-expanded={!collapsed}>
-      <span className="cl2-toggle-pill"><img className="cl2-toggle-thumb" src={photos.C9Z1NCcZHb.src} alt="" /></span>
+      <span className="cl2-toggle-pill"><img className="cl2-toggle-thumb" src="/assets/cl2/photos/C9Z1NCcZHb-1x.webp?v=b16a9ffa" alt="" /></span>
       {!collapsed && <svg className="cl2-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>}
     </button>
     <Modal isOpen={wishOpen} onOpenChange={setWishOpen}>
       <Modal.Backdrop className="cl2-wish-backdrop bg-black/30" isDismissable>
         <Modal.Container placement="center" scroll="outside" className="cl2-wish-container !p-3 sm:!p-4">
-          <Modal.Dialog aria-label="Gửi lời chúc" data-lenis-prevent className="cl2-wish-dialog w-full max-w-xl bg-white rounded-3xl p-5 sm:p-7 shadow-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain">
+          <Modal.Dialog aria-label="Gửi lời chúc" className="cl2-wish-dialog w-full max-w-xl bg-white rounded-3xl p-5 sm:p-7 shadow-2xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain">
             <Modal.CloseTrigger aria-label="Đóng form lời chúc" className="absolute top-3 right-3 p-2 rounded-full hover:bg-black/5 text-[#8B0000]"><X size={20} /></Modal.CloseTrigger>
             <h2 className="font-serif text-3xl text-[#8B0000] font-normal mb-2">Gửi lời chúc</h2>
             <p className="text-sm text-[#79515C] leading-6 mb-5">Gửi đôi lời yêu thương đến cô dâu và chú rể.</p>
-            <Guestbook formOnly onWishSaved={loadWishes} />
+            <Guestbook onWishSaved={loadWishes} />
           </Modal.Dialog>
         </Modal.Container>
       </Modal.Backdrop>

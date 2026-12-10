@@ -42,11 +42,11 @@ function Account({ title, account }) {
   </>;
 }
 
-export default function GiftSheet({ isOpen, onClose, className = '' }) {
+export default function GiftSheet({ isOpen, onClose }) {
   return <Drawer isOpen={isOpen} onOpenChange={open => { if (!open) onClose(); }}>
     <Drawer.Backdrop className="cl2-gift-drawer-backdrop" isDismissable>
       <Drawer.Content placement="bottom" className="cl2-gift-drawer-content">
-        <Drawer.Dialog className={`cl2-sheet ${className}`} data-lenis-prevent>
+        <Drawer.Dialog className="cl2-sheet">
           <Drawer.Handle />
           <Drawer.CloseTrigger aria-label="Đóng" />
           <Drawer.Header className="cl2-gift-drawer-header">

@@ -17,7 +17,6 @@ const haTinhInvitation = {
     locationName: 'Thôn Ích Hậu',
     address: 'Xã Đông Kinh, Tỉnh Hà Tĩnh',
     province: 'Hà Tĩnh',
-    googleMapsUrl: 'https://maps.app.goo.gl/HLWGj7akUDKSx2nY6?g_st=ic',
     mapCoordinates: '18.4386829,105.8358539',
   },
 };

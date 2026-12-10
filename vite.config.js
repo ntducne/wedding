@@ -9,9 +9,7 @@ export default defineConfig(({ mode }) => {
   for (const key of ['GOOGLE_SCRIPT_URL', 'RSVP_TOKEN', 'VITE_INVITATION_SIDE']) {
     if (env[key]) process.env[key] = env[key];
   }
-  // Absolute origin for Open Graph links. Vercel exposes the production domain at build time.
-  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-  const siteUrl = (env.SITE_URL || (vercelHost ? `https://${vercelHost}` : '')).replace(/\/$/, '');
+  const siteUrl = (env.SITE_URL || '').replace(/\/$/, '');
   if (mode === 'production' && !siteUrl) {
     console.warn('[invitation-metadata] SITE_URL is empty: share previews (Facebook, Zalo, Messenger) need an absolute og:image URL.');
   }
