@@ -168,6 +168,9 @@ function CineloveWeddingCeremony() {
 // Height the venue text adds to the details section; callers that hide it can subtract this.
 export const WEDDING_DETAILS_ADDRESS_HEIGHT = ADDRESS_SHIFT;
 const ADDRESS_LAYOUT_TOP = layoutTop(ADDRESS_TOP) - DETAILS_CANVAS_TOP;
+const COUNTDOWN_NODES = DETAILS_LAYOUT.filter(node => node.top >= ADDRESS_LAYOUT_TOP);
+const COUNTDOWN_LAYOUT_TOP = Math.min(...COUNTDOWN_NODES.map(node => node.top));
+export const WEDDING_COUNTDOWN_HEIGHT = WEDDING_DETAILS_HEIGHT - COUNTDOWN_LAYOUT_TOP;
 
 export function CineloveWeddingDetails({ top = DETAILS_CANVAS_TOP, addressLabel, showAddress = true }) {
   const height = WEDDING_DETAILS_HEIGHT - (showAddress ? 0 : ADDRESS_SHIFT);
@@ -176,6 +179,12 @@ export function CineloveWeddingDetails({ top = DETAILS_CANVAS_TOP, addressLabel,
   return <section className="cl2-wedding-details" style={{ top, height }} aria-label={showAddress ? 'Địa điểm tổ chức và đếm ngược' : 'Chỉ đường và đếm ngược'}>
     {nodes.map(node => <CanvasNode key={node.id} node={node} />)}
     {showAddress && <AddressBlock top={ADDRESS_LAYOUT_TOP} label={addressLabel} />}
+  </section>;
+}
+
+export function CineloveWeddingCountdown({ top }) {
+  return <section className="cl2-wedding-details" style={{ top, height: WEDDING_COUNTDOWN_HEIGHT }} aria-label="Đếm ngược">
+    {COUNTDOWN_NODES.map(node => <CanvasNode key={node.id} node={{ ...node, top: node.top - COUNTDOWN_LAYOUT_TOP }} />)}
   </section>;
 }
 
@@ -210,28 +219,70 @@ function Timeline() {
   </>;
 }
 
-function Opening({ onOpen, onDone, reducedMotion }) {
+const ZOOM_MS = 1100;
+// How long the letter takes to slide fully up out of the pocket before it zooms.
+const LIFT_MS = 800;
+
+// `zoomTo` (optional) returns the page element the letter photo should grow into once the envelope has opened;
+// the photo flies from the letter onto it, then the white overlay fades to reveal the page underneath.
+export function Opening({ onOpen, onDone, reducedMotion, letter = photos.letter, zoomTo }) {
   const [phase, setPhase] = useState('idle');
+  const [flight, setFlight] = useState(null);
   const timers = useRef([]);
+  const letterImage = useRef(null);
   useEffect(() => () => timers.current.forEach(window.clearTimeout), []);
+  const later = (fn, ms) => timers.current.push(window.setTimeout(fn, ms));
+  const zoom = async () => {
+    const target = zoomTo?.();
+    if (!letterImage.current || !target) return false;
+    // Decode first so the flying copy never paints blank for a frame when it replaces the letter.
+    const image = new Image();
+    image.src = letterImage.current.currentSrc || letter.src;
+    await image.decode().catch(() => {});
+    const rect = r => ({ top: r.top, left: r.left, width: r.width, height: r.height });
+    // Freeze the envelope's float where it is (no jump), then measure, so the copy sits exactly on the letter.
+    letterImage.current.closest('.cl2-envelope-component')?.classList.add('is-frozen');
+    const from = letterImage.current.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    if (!to.width) return false;
+    setFlight({ src: image.src, style: rect(from), radius: 6 });
+    // Two frames so the copy paints at the letter's spot before transitioning to the cover's.
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      setPhase('zooming');
+      setFlight(current => ({ ...current, style: rect(to), radius: 0 }));
+    }));
+    later(() => setPhase('leaving'), ZOOM_MS + 32);
+    later(onDone, ZOOM_MS + 532);
+    return true;
+  };
   const open = () => {
     if (phase !== 'idle') return;
     setPhase('opening');
     onOpen();
-    timers.current.push(window.setTimeout(() => setPhase('leaving'), reducedMotion ? 300 : 3000));
-    timers.current.push(window.setTimeout(onDone, reducedMotion ? 600 : 3500));
+    if (reducedMotion) {
+      later(() => setPhase('leaving'), 300);
+      later(onDone, 600);
+      return;
+    }
+    const leave = () => { setPhase('leaving'); later(onDone, 500); };
+    if (!zoomTo) { later(leave, 3000); return; }
+    // Slide the letter clear of the pocket first, so the zoom starts from a photo that is already out.
+    later(() => setPhase('lifting'), 2600);
+    later(async () => { if (!(await zoom())) leave(); }, 2600 + LIFT_MS);
   };
   const opened = phase !== 'idle';
-  return <div className={`cl2-opening${phase === 'leaving' ? ' is-leaving' : ''}`}>
+  return <div className={`cl2-opening${phase === 'leaving' ? ' is-leaving' : ''}${phase === 'zooming' || (flight && phase === 'leaving') ? ' is-zooming' : ''}`}>
+    {flight && <img className="cl2-letter-flight" src={flight.src} alt="" aria-hidden="true"
+      style={{ ...flight.style, borderRadius: flight.radius, '--cl2-zoom-ms': `${ZOOM_MS}ms` }} />}
     <div className="cl2-opening-inner">
       <div className={`cl2-opening-title${opened ? ' is-hidden' : ''}`}>- Chạm vào thiệp để mở -</div>
       <button type="button" className="cl2-envelope-component" onClick={open} aria-label="Chạm vào thiệp để mở">
         <div className="cl2-envelope-shadow" />
-        <div className={`cl2-envelope ${opened ? 'cl2-open' : 'cl2-close'}`}>
+        <div className={`cl2-envelope ${opened ? 'cl2-open' : 'cl2-close'}${phase === 'lifting' || flight ? ' cl2-lift' : ''}`}>
           <div className="cl2-front cl2-flap" />
           <div className="cl2-front cl2-pocket" />
           <div className="cl2-wax-seal" />
-          <div className="cl2-letter"><img {...photos.letter} alt="" /></div>
+          <div className="cl2-letter"><img ref={letterImage} {...letter} alt="" /></div>
           <div className="cl2-hearts"><div className="cl2-heart a1" /><div className="cl2-heart a2" /><div className="cl2-heart a3" /></div>
         </div>
       </button>

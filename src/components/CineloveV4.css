@@ -52,7 +52,7 @@
   text-align: center;
   text-transform: uppercase;
 }
-.cl4-ceremony-quote { position: relative; z-index: 1; margin: 4px 0 18px; padding: 0 34px; text-transform: none; }
+.cl4-ceremony-quote { position: relative; z-index: 1; margin: 4px 0 28px; padding: 0 34px; text-transform: none; }
 .cl4-ceremony-quote blockquote { position: relative; margin: 0; font: italic 500 18px/1.45 'Cormorant Garamond', Georgia, serif; color: #8b2a34; text-wrap: balance; }
 .cl4-ceremony-quote blockquote::before,
 .cl4-ceremony-quote blockquote::after { position: absolute; font: 400 44px/1 'Cormorant Garamond', Georgia, serif; color: #7d1f2a; opacity: .22; }
@@ -61,35 +61,65 @@
 .cl4-ceremony-divider { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 14px; font-size: 10px; line-height: 1; color: #a8414b; }
 .cl4-ceremony-divider i { width: 54px; height: 1px; background: linear-gradient(to var(--cl4-dir, right), transparent, currentColor); }
 .cl4-ceremony-divider i:last-child { --cl4-dir: left; }
-.cl4-ceremony-invite { position: relative; z-index: 1; margin-bottom: 18px; padding-inline: 28px; }
+.cl4-ceremony-invite { position: relative; z-index: 1; margin-bottom: 30px; padding-inline: 28px; }
 .cl4-ceremony-invite p { margin: 0; }
-.cl4-ceremony-invite .cl4-ceremony-guest { margin: 2px 0 6px; font: italic 600 30px/1.15 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; text-transform: none; }
+.cl4-ceremony-invite .cl4-ceremony-guest { margin: 6px 0 10px; font: italic 600 30px/1.15 'Cormorant Garamond', Georgia, serif; letter-spacing: .02em; text-transform: none; }
 .cl4-ceremony-invite .cl4-ceremony-note { font: italic 400 13px/20px Lora, Georgia, serif; text-transform: none; text-wrap: balance; }
-.cl4-ceremony-venue { position: relative; z-index: 1; margin: 16px 0 0; padding-inline: 24px; font: 400 13px/20px Lora, Georgia, serif; text-transform: none; text-wrap: balance; }
-.cl4-ceremony-venue strong { display: block; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
-.cl4-ceremony-venue span { display: block; white-space: nowrap; }
-.cl4-ceremony h2 { position: relative; z-index: 1; margin: 0; font: inherit; }
+.cl4-ceremony.cl4-ceremony-rite { justify-content: center; padding-top: 0; }
+.cl4-ceremony-rite--in-card { background: transparent; }
+.cl4-ceremony-rite-title { margin: 0 0 14px; font: 700 22px/1.1 'Cormorant Garamond', Georgia, serif; letter-spacing: .14em; }
+.cl4-ceremony-rite-time { margin: 0; font-size: 13.4px; }
+.cl4-ceremony-rite-time time { font-weight: 700; }
+.cl4-ceremony-couple { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 16px; text-transform: none; }
+.cl4-ceremony-couple p { display: flex; flex-direction: column; margin: 0; }
+.cl4-ceremony-couple p span { font-size: 11.5px; line-height: 16px; letter-spacing: .14em; text-transform: uppercase; }
+.cl4-ceremony-couple strong { font: italic 600 27px/1.15 'Cormorant Garamond', Georgia, serif; }
+.cl4-ceremony-amp { margin-top: 14px; font: italic 500 24px/1 'Cormorant Garamond', Georgia, serif; opacity: .6; }
+.cl4-ceremony-families { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; margin-bottom: 18px; padding-inline: 18px; font: 400 12.4px/20px Lora, Georgia, serif; text-transform: none; }
+.cl4-ceremony-families p { margin: 0; white-space: nowrap; }
+.cl4-ceremony-families .cl4-ceremony-family-label { margin-bottom: 4px; font-weight: 700; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }
+.cl4-ceremony-venue { position: relative; z-index: 1; max-width: 100%; margin: 26px 0 0; padding-inline: 16px; font: 400 13px/22px Lora, Georgia, serif; text-transform: none; text-wrap: balance; }
+.cl4-ceremony-address { display: block; white-space: nowrap; }
+.cl4-ceremony-venue strong { display: block; margin-bottom: 4px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.cl4-ceremony-pin {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 10px;
+  padding-inline: 8px;
+  font: italic 600 14px/1.2 'Cormorant Garamond', Georgia, serif;
+  text-transform: none;
+}
+.cl4-ceremony-pin span { text-decoration: underline; text-underline-offset: 3px; }
+.cl4-ceremony-pin:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 6px; }
+.cl4-ceremony h2 { position: relative; z-index: 1; margin: 0; padding-inline: 20px; font: inherit; }
 .cl4-ceremony h2 span { display: block; }
-.cl4-ceremony h2 .cl4-ceremony-title { margin-bottom: 8px; font: 700 26px/1.1 'Cormorant Garamond', Georgia, serif; letter-spacing: .14em; }
+.cl4-ceremony h2 .cl4-ceremony-title { margin-bottom: 12px; font: 700 26px/1.1 'Cormorant Garamond', Georgia, serif; letter-spacing: .14em; }
+.cl4-ceremony h2 .cl4-ceremony-title--single-line { font-size: 24px; letter-spacing: .08em; white-space: nowrap; }
 .cl4-ceremony-date {
   position: relative;
   z-index: 1;
   display: grid;
   grid-template-columns: 98px 52px 90px;
   align-items: center;
-  margin: 8px 17px 0 0;
+  margin: 16px 17px 0 0;
   font-variant-numeric: lining-nums;
 }
 .cl4-ceremony-date span { margin-top: 4px; border-block: 1px solid currentColor; font-size: 14.1px; line-height: 21.2px; }
 .cl4-ceremony-date strong { justify-self: center; font: 700 56.6px/1 Alisheia, Georgia, serif; }
-.cl4-ceremony-lunar { position: relative; z-index: 1; margin: 3px 7px 0 0; font: italic 400 12.6px/19px Lora, Georgia, serif; text-transform: none; }
+.cl4-ceremony-lunar { position: relative; z-index: 1; margin: 10px 7px 0 0; font: italic 400 12.6px/19px Lora, Georgia, serif; text-transform: none; }
 .cl4-ceremony-flowers {
   position: absolute;
   bottom: 2px;
   right: 0;
-  width: 128px;
-  height: 213px;
+  width: 168px;
+  height: 280px;
   object-fit: cover;
+  opacity: .45; /* the venue text runs over the lilies, so they stay soft behind it */
   pointer-events: none;
 }
 .cl4-wedding-calendar { overflow: hidden; background: var(--cl4-ceremony-paper); color: #7d1f2a; }
@@ -155,9 +185,9 @@
 @keyframes cl4-spin { to { transform: rotate(360deg); } }
 .cl4-map { width: 100%; height: 100%; border: 0; }
 .cl4-timeline { --invitation-accent: var(--cl2-red); --invitation-edge: #cfaaa7; --invitation-paper: #fff7f4; }
-.cl4-timeline .main-party-timeline { padding: 0; }
+.cl4-timeline .main-party-timeline { padding: 18px 0 0; }
 .cl4-timeline .main-party-timeline > h3 { font-size: 32px; }
-.cl4-timeline .main-party-timeline-ornament { gap: 7px; margin: 6px auto 12px; }
+.cl4-timeline .main-party-timeline-ornament { gap: 7px; margin: 6px auto 40px; }
 .cl4-timeline .main-party-timeline-ornament img { width: 28px; height: auto; }
 .cl4-timeline .main-party-timeline-list { gap: 0; }
 .cl4-timeline .main-party-timeline-list::before { content: none; }
@@ -194,7 +224,14 @@
   border-radius: 50%;
   font: 12px/1 Arial, sans-serif;
 }
-.cl4-timeline .main-party-timeline-art { width: 83px; height: 88px; }
+/* The art's round backdrop sits at 57% of its height; centre that on the heart marker. */
+.cl4-timeline .main-party-timeline-art {
+  --art-height: 80px;
+  align-self: start;
+  width: auto;
+  height: var(--art-height);
+  margin-top: calc(var(--marker-size) / 2 - var(--art-height) * .566);
+}
 .cl4-timeline .main-party-timeline-copy time {
   display: block;
   font: 600 15px/var(--marker-size) Lora, Georgia, serif;
@@ -355,6 +392,29 @@
   cursor: zoom-in;
 }
 .cl4-album-photo:focus-visible { outline: 2px solid var(--cl2-red); outline-offset: 2px; }
+/* 1:6:1 album: landscape, 3×2 portraits, landscape. */
+.cl4-album {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 10px);
+  margin-inline: clamp(8px, 2.5vw, 14px);
+}
+.cl4-album-tile {
+  display: block;
+  aspect-ratio: 2 / 3;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: #efe4dc;
+  box-shadow: 0 4px 14px #5122281f;
+  cursor: zoom-in;
+}
+.cl4-album-tile { position: relative; }
+.cl4-album-tile.is-wide { grid-column: 1 / -1; border-radius: 14px; }
+.cl4-album-tile img { position: relative; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.cl4-album-tile:is(:hover, :focus-visible) img { transform: scale(1.04); }
+.cl4-album-tile:focus-visible { outline: 2px solid var(--cl2-red); outline-offset: 2px; }
 .cl4-preview-backdrop { background: #201310db; }
 .cl4-preview-dialog {
   position: relative;
@@ -392,37 +452,49 @@
 /* 'stage' nodes keep their frame and background in place; only their parts animate. */
 .cl2-motion .cl2-node[data-effect="stage"]:not(.cl2-in) { opacity: 1; transform: none; }
 
+.cl2-motion .cl4-reveal:not([data-effect="stage"]) {
+  transition: opacity .75s ease-out var(--cl4-stage, 0s), transform .9s cubic-bezier(.2, .7, .2, 1) var(--cl4-stage, 0s);
+}
+.cl2-motion .cl4-reveal:not([data-effect="stage"], .cl2-in) { opacity: 0; transform: var(--cl4-reveal-from, translateY(18px)); }
+.cl4-ceremony-invite, .cl4-ceremony-couple { --cl4-stage: .12s; }
+.cl4-ceremony-lunar, .cl4-ceremony-families { --cl4-stage: .24s; }
+.cl4-ceremony-pin, .cl4-ceremony-rite-time { --cl4-stage: .36s; }
+.cl4-ceremony-flowers { --cl4-stage: .18s; --cl4-reveal-from: translateX(30px) rotate(8deg); transform-origin: bottom right; }
+.cl4-album-tile { --cl4-reveal-from: translateY(24px); }
+.cl4-album-tile:nth-child(3n):not(.is-wide) { --cl4-stage: .1s; }
+.cl4-album-tile:nth-child(3n + 1):not(.is-wide) { --cl4-stage: .2s; }
+
 /* Staged reveals: once a section enters the viewport (.cl2-in), its parts animate in one after another. */
-.cl2-motion :is(.cl4-cover-script, .cl4-cover-names > span, .cl4-ceremony h2, .cl4-ceremony-date > *, .cl4-ceremony-lunar,
-  .cl4-ceremony-flowers, .cl4-wedding-portrait, .cl4-calendar-stamp, .cl4-calendar,
+.cl2-motion :is(.cl4-cover-script, .cl4-cover-names > span, .cl4-ceremony-date > *,
+  .cl4-wedding-portrait, .cl4-calendar-stamp, .cl4-calendar,
   .cl4-timeline .main-party-timeline > h3, .cl4-timeline .main-party-timeline-ornament, .cl4-timeline .main-party-timeline-item,
-  .cl4-rsvp-header, .cl4-rsvp-card form) {
+  .cl4-rsvp-header, .cl4-rsvp-card form, .cl2-countdown > div) {
   transition: opacity .9s ease-out var(--cl4-stage, 0s), transform 1.1s cubic-bezier(.2, .7, .2, 1) var(--cl4-stage, 0s), filter 1.1s ease-out var(--cl4-stage, 0s);
 }
-.cl2-motion .cl2-node:not(.cl2-in) :is(.cl4-cover-script, .cl4-cover-names > span, .cl4-ceremony h2, .cl4-ceremony-lunar,
-  .cl4-timeline .main-party-timeline > h3, .cl4-timeline .main-party-timeline-ornament, .cl4-calendar),
-.cl2-motion .cl4-reveal:not(.cl2-in) :is(.cl4-rsvp-header, form) { opacity: 0; transform: translateY(18px); }
+.cl2-motion .cl2-node:not(.cl2-in) :is(.cl4-cover-script, .cl4-cover-names > span, .cl4-timeline .main-party-timeline > h3,
+  .cl4-timeline .main-party-timeline-ornament, .cl4-calendar, .cl2-countdown > div),
+.cl2-motion .cl4-rsvp-card:not(.cl2-in) :is(.cl4-rsvp-header, form) { opacity: 0; transform: translateY(18px); }
 
 /* Cover: slow zoom-out on the photo, then the script title and names rise in. */
 /* The photo settles from a zoom anchored at its bottom edge, so it never spills past the fade and needs no clipping
    (clipping the frame leaks a 1px line of photo through the fade at fractional scales). */
-.cl2-motion .cl4-cover-image .cl2-photo { transform-origin: center bottom; transition: transform 4s cubic-bezier(.15, .6, .25, 1), opacity 1.4s ease-out; }
-.cl2-motion .cl2-node:not(.cl2-in) .cl4-cover-image .cl2-photo { opacity: 0; transform: scale(1.12); }
+/* No fade-in for the cover photo: the envelope's letter has already zoomed up onto it. */
 .cl2-motion .cl2-node:not(.cl2-in) .cl4-cover-script { filter: blur(6px); transform: translateY(18px) scale(.94); }
 .cl4-cover-script { --cl4-stage: .5s; }
 .cl4-cover-names > span:first-child { --cl4-stage: 1s; }
 .cl4-cover-names > span:last-child { --cl4-stage: 1.25s; }
 
-/* Ceremony date: month and year slide in from the sides, the day pops in the middle, flowers drift in. */
+/* Ceremony date: month and year slide in from the sides, then the day pops in. */
 .cl4-ceremony-date > span:first-child { --cl4-stage: .25s; }
 .cl4-ceremony-date > strong { --cl4-stage: .45s; }
 .cl4-ceremony-date > span:last-child { --cl4-stage: .25s; }
-.cl4-ceremony-lunar { --cl4-stage: .7s; }
-.cl4-ceremony-flowers { --cl4-stage: .35s; transform-origin: bottom right; }
-.cl2-motion .cl2-node:not(.cl2-in) .cl4-ceremony-date > span:first-child { opacity: 0; transform: translateX(-24px); }
-.cl2-motion .cl2-node:not(.cl2-in) .cl4-ceremony-date > span:last-child { opacity: 0; transform: translateX(24px); }
-.cl2-motion .cl2-node:not(.cl2-in) .cl4-ceremony-date > strong { opacity: 0; transform: scale(.4); }
-.cl2-motion .cl2-node:not(.cl2-in) .cl4-ceremony-flowers { opacity: 0; transform: translateX(30px) rotate(8deg); }
+.cl2-motion .cl4-ceremony-date:not(.cl2-in) > span:first-child { opacity: 0; transform: translateX(-24px); }
+.cl2-motion .cl4-ceremony-date:not(.cl2-in) > span:last-child { opacity: 0; transform: translateX(24px); }
+.cl2-motion .cl4-ceremony-date:not(.cl2-in) > strong { opacity: 0; transform: scale(.4); }
+
+.cl4-page .cl2-countdown > div:nth-child(2) { --cl4-stage: .1s; }
+.cl4-page .cl2-countdown > div:nth-child(3) { --cl4-stage: .2s; }
+.cl4-page .cl2-countdown > div:nth-child(4) { --cl4-stage: .3s; }
 
 /* Party timeline: rows fade up one after another. */
 .cl4-timeline .main-party-timeline-ornament { --cl4-stage: .2s; }
@@ -440,10 +512,20 @@
 .cl2-motion .cl2-node:not(.cl2-in) .cl4-calendar-stamp { opacity: 0; transform: rotate(-14deg) scale(.7); }
 
 /* RSVP card: card lifts in, then its header and form. */
-.cl2-motion .cl4-rsvp-card.cl4-reveal { transition: opacity .9s ease-out, transform 1s cubic-bezier(.2, .7, .2, 1); }
-.cl2-motion .cl4-rsvp-card.cl4-reveal:not(.cl2-in) { opacity: 0; transform: translateY(30px); }
+.cl4-rsvp-card { --cl4-reveal-from: translateY(30px); }
 .cl4-rsvp-header { --cl4-stage: .2s; }
 .cl4-rsvp-card form { --cl4-stage: .4s; }
+.cl2-motion :is(.cl4-reveal, .cl2-node[data-effect]):focus-within,
+.cl2-motion .cl4-rsvp-card:focus-within :is(.cl4-rsvp-header, form) { transition-duration: 0s; transition-delay: 0s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cl4-page .cl2-ui { animation: cl4-controls-in .55s ease-out; }
+  .cl4-page .cl2-ui:focus-within { animation-duration: 0s; }
+}
+@keyframes cl4-controls-in {
+  from { opacity: 0; translate: 0 10px; }
+  to { opacity: 1; translate: 0; }
+}
 
 /* Letter-spacing trails the last glyph; matching padding on the left keeps the label optically centred. */
 .cl4-page .cl2-address-label { padding-left: .18em; text-wrap: balance; }

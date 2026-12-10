@@ -12,12 +12,18 @@ export default defineConfig(({ mode }) => {
   // Absolute origin for Open Graph links. Vercel exposes the production domain at build time.
   const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
   const siteUrl = (env.SITE_URL || (vercelHost ? `https://${vercelHost}` : '')).replace(/\/$/, '');
+  if (mode === 'production' && !siteUrl) {
+    console.warn('[invitation-metadata] SITE_URL is empty: share previews (Facebook, Zalo, Messenger) need an absolute og:image URL.');
+  }
+  // Bump when og-image.jpg changes so Zalo/Facebook/Messenger fetch the new image instead of a cached one.
+  const ogVersion = env.OG_VERSION || '20261210';
   const { dateCompact, venue } = getInvitationConfig(env.VITE_INVITATION_SIDE);
   return {
     plugins: [react(), tailwindcss(), {
       name: 'invitation-metadata',
       transformIndexHtml: html => html
         .replaceAll('%SITE_URL%', siteUrl)
+        .replaceAll('%OG_VERSION%', ogVersion)
         .replaceAll('%INVITATION_DATE%', dateCompact)
         .replaceAll('%INVITATION_LOCATION%', `${venue.locationName}, ${venue.province}`),
     }, {

@@ -5,8 +5,10 @@ export const IS_V2_INVITATION = invitationPath === '/v2';
 export const IS_V3_INVITATION = invitationPath === '/v3';
 export const IS_V4_INVITATION = invitationPath === '/v4';
 const { side: invitationSide, dateCompact, lunarDate: receptionLunarDate, venue: receptionVenue } = getInvitationConfig(import.meta.env?.VITE_INVITATION_SIDE);
+export { invitationSide as INVITATION_SIDE };
 const isHaTinhInvitation = invitationSide === 'bride';
 const day = dateCompact.slice(0, 2);
+const receptionTime = isHaTinhInvitation ? '10:30' : '17:30';
 
 export const COUPLE_CONFIG = {
   groom: {
@@ -125,7 +127,7 @@ export const ST1558_SAMPLE_CONFIG = {
 
 export const WEDDING_CONFIG = {
 
-  targetDate: new Date(isHaTinhInvitation ? '2026-12-19T11:00:00+07:00' : '2026-12-27T00:00:00+07:00'),
+  targetDate: new Date(isHaTinhInvitation ? `2026-12-19T${receptionTime}:00+07:00` : '2026-12-27T00:00:00+07:00'),
 
 
   day,
@@ -161,7 +163,7 @@ export const EVENTS_CONFIG = {
     subtitle: 'TIỆC MỪNG CHÍNH THỨC',
     title: 'Lễ Thành Hôn & Tiệc Cưới',
     description: 'Đón tiếp quý quan khách, đối tác & bạn bè thân thiết',
-    receptionTime: isHaTinhInvitation ? '11:00' : '17:30',
+    receptionTime,
     lunarDate: receptionLunarDate,
     program: isHaTinhInvitation ? [
       '09:00 — Lễ đính hôn',
@@ -177,6 +179,15 @@ export const EVENTS_CONFIG = {
     address: receptionVenue.address,
     get googleMapsUrl() {
       return receptionVenue.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${this.locationName}, ${this.address}`)}`;
+    },
+    get googleMapsDirectionsUrl() {
+      // Without an origin, Google Maps uses the guest's device location when available.
+      const params = new URLSearchParams({
+        api: '1',
+        destination: receptionVenue.mapCoordinates || `${this.locationName}, ${this.address}`,
+        dir_action: 'navigate',
+      });
+      return `https://www.google.com/maps/dir/?${params}`;
     },
     get googleMapsEmbedUrl() {
       const query = receptionVenue.mapCoordinates || `${this.locationName}, ${this.address}`;

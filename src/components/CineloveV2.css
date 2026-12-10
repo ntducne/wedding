@@ -55,6 +55,15 @@
 /* Opening envelope */
 .cl2-opening { position: fixed; inset: 0; z-index: 2147483647; display: flex; align-items: center; justify-content: center; background: #fff; backdrop-filter: blur(7px); opacity: 1; transition: opacity .5s ease-in-out; }
 .cl2-opening.is-leaving { opacity: 0; pointer-events: none; }
+.cl2-letter-flight { position: fixed; z-index: 2; display: block; object-fit: cover; pointer-events: none; box-shadow: 0 4px 30px #0003;
+  transition: top var(--cl2-zoom-ms) cubic-bezier(.65, 0, .25, 1), left var(--cl2-zoom-ms) cubic-bezier(.65, 0, .25, 1),
+    width var(--cl2-zoom-ms) cubic-bezier(.65, 0, .25, 1), height var(--cl2-zoom-ms) cubic-bezier(.65, 0, .25, 1),
+    border-radius var(--cl2-zoom-ms) ease, box-shadow var(--cl2-zoom-ms) ease; }
+/* Once the photo lifts out, the emptied envelope slides down off the screen. */
+.cl2-opening.is-zooming .cl2-envelope-component { transform: translateY(100vh); transition: transform .9s cubic-bezier(.55, 0, .75, .2); }
+.cl2-opening.is-zooming .cl2-letter { visibility: hidden; }
+.cl2-envelope-component.is-frozen .cl2-envelope, .cl2-envelope-component.is-frozen .cl2-envelope-shadow::after { animation-play-state: paused; }
+.cl2-opening.is-zooming .cl2-envelope-shadow::after { opacity: 0; transition: opacity .3s; }
 .cl2-opening-inner { display: flex; flex-direction: column; align-items: center; gap: 20px; transform: scale(var(--cl2-scale)); }
 .cl2-opening-title { margin-bottom: 20px; color: var(--cl2-red); font: italic 600 32px 'Cormorant Garamond', 'Times New Roman', serif; text-align: center; animation: fadeIn .5s ease-in-out; transition: opacity .5s ease-in-out; }
 .cl2-opening-title.is-hidden { opacity: 0; }
@@ -71,6 +80,8 @@
 .cl2-letter { position: absolute; bottom: 8px; left: 5%; width: 90%; aspect-ratio: 2 / 3; transform-origin: center bottom; overflow: hidden; border-radius: 6px; background: #fff; box-shadow: 0 2px 26px #0000001f; transition: box-shadow .3s; }
 .cl2-letter::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(#fff0 25%, #ffe3ef33 75%, #d7e3ef4d 100%); pointer-events: none; }
 .cl2-open .cl2-letter { box-shadow: 0 4px 30px #0003; transform: translateY(-64px) scale(1); transition: transform 1s cubic-bezier(.25, .46, .45, .94) .5s, z-index .5s; z-index: 2; }
+/* Lift the letter's bottom edge above the envelope top (157.2px tall, letter sits 8px up). */
+.cl2-open.cl2-lift .cl2-letter { transform: translateY(-168px) scale(1); transition: transform .8s cubic-bezier(.45, 0, .2, 1); }
 .cl2-close .cl2-letter { transform: translateY(0) scale(.46); transition: transform .6s cubic-bezier(.25, .46, .45, .94) .2s, z-index .2s; z-index: 1; }
 .cl2-letter img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
 .cl2-hearts { position: absolute; top: 86.46px; left: 0; right: 0; z-index: 2; }
