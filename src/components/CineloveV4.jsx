@@ -444,7 +444,7 @@ export default function CineloveV4() {
     {stage !== 'ready' && <Opening reducedMotion={reducedMotion} onOpen={music.start} onDone={() => setStage('ready')}
       letter={COVER_LETTER} zoomTo={() => column.current?.querySelector('.cl4-cover-image .cl2-photo')} />}
     <div className={`cl2-column${canReveal ? ' cl2-motion' : ''}`} ref={column} inert={stage !== 'ready'}>
-      <div className="cl4-canvas-section" style={{ height: RSVP_TOP * scale }}>
+      <div className="cl4-canvas-section" style={{ height: Math.floor(RSVP_TOP * scale) }}>
         <div className="cl2-canvas" style={{ height: RSVP_TOP, transform: canvasTransform }}>
           {layoutBeforeRsvp.map(renderCanvasNode)}
           <CeremonyDate />
@@ -459,13 +459,13 @@ export default function CineloveV4() {
         </div>
       </div>
       <RsvpSection onGift={openGift} />
-      <div className="cl4-canvas-section" style={{ height: TAIL_SPLIT * scale }}>
+      <div className="cl4-canvas-section" style={{ height: Math.floor(TAIL_SPLIT * scale) }}>
         <div className="cl2-canvas" style={{ height: TAIL_SPLIT, transform: canvasTransform }}>
           {layoutBeforeAlbum.map(renderCanvasNode)}
         </div>
       </div>
       {!SHOW_OLD_ALBUM && <AlbumGrid onPreview={setActiveAlbumIndex} />}
-      <div className="cl4-canvas-section" style={{ height: (CANVAS_HEIGHT - ALBUM_TOP) * scale }}>
+      <div className="cl4-canvas-section" style={{ height: Math.floor((CANVAS_HEIGHT - ALBUM_TOP) * scale) }}>
         <div className="cl2-canvas" style={{ height: CANVAS_HEIGHT - ALBUM_TOP, transform: canvasTransform }}>
           {layoutAfterAlbum.map(renderCanvasNode)}
         </div>

@@ -242,7 +242,9 @@
 }
 .cl4-timeline .main-party-timeline-copy h4 { margin: 3px 0; font-size: 20px; }
 .cl4-timeline .main-party-timeline-copy p { font: 400 11px/1.45 Lora, Georgia, serif; }
-.cl4-canvas-section { position: relative; }
+/* Whole-pixel height + clip: iOS Safari drew the scaled canvas's fractional bottom edge
+   as a dark hairline above the RSVP card. */
+.cl4-canvas-section { position: relative; overflow: hidden; }
 .cl4-rsvp-card {
   --cl4-rsvp-wine: #7d1f2a;
   container-type: inline-size;
