@@ -4,29 +4,12 @@ import { Modal } from '@heroui/react';
 import Guestbook from './Guestbook';
 import DesktopPanels from './CineloveDesktopPanels';
 import { RSVP_CONFIG } from '../config';
+import { addReaction, getReactionLikeCount, loadReactionTotals, onReactionTotals } from '../reactionQueue';
 
 const desktopQuery = window.matchMedia('(min-width: 1280px)');
 
 const LIKE_KEY = 'cl2-liked';
-const reactionError = 'Không thể xử lý yêu cầu.';
 const readLiked = () => { try { return window.localStorage.getItem(LIKE_KEY) === '1'; } catch { return false; } };
-
-function localReaction(liked) {
-  return { liked, count: Number(liked) };
-}
-
-async function requestReaction(method, signal) {
-  const request = { method, signal };
-  if (method === 'POST') {
-    request.headers = { 'Content-Type': 'application/json' };
-    request.body = '{}';
-  }
-  const response = await fetch(`${RSVP_CONFIG.apiUrl}?reaction=1`, request);
-  if (!response.ok) return null;
-
-  const data = await response.json();
-  return data.ok === true ? data : null;
-}
 
 export default function CineloveWishFooter({ onOpenGift, music, children }) {
   const [desktop, setDesktop] = useState(desktopQuery.matches);
@@ -38,10 +21,8 @@ export default function CineloveWishFooter({ onOpenGift, music, children }) {
   const [wishes, setWishes] = useState([]);
   const [wishOpen, setWishOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
-  const [reaction, setReaction] = useState(() => __WEDDING_REACTIONS_BY_IP__ ? undefined : localReaction(readLiked()));
-  const [savingLike, setSavingLike] = useState(false);
-  const [likeFailed, setLikeFailed] = useState(false);
-  const liked = savingLike || reaction?.liked === true;
+  const [liked, setLiked] = useState(readLiked);
+  const [likeCount, setLikeCount] = useState(getReactionLikeCount);
   const controller = useRef(null);
   const loadWishes = useCallback(async () => {
     controller.current?.abort();
@@ -60,28 +41,24 @@ export default function CineloveWishFooter({ onOpenGift, music, children }) {
     return () => { controller.current?.abort(); window.clearInterval(interval); };
   }, [loadWishes]);
   useEffect(() => {
-    if (!__WEDDING_REACTIONS_BY_IP__) return;
     const request = new AbortController();
-    const loadReaction = async () => {
-      const data = await requestReaction('GET', request.signal).catch(() => null);
-      if (!request.signal.aborted) setReaction(data);
+    const updateLikeCount = () => setLikeCount(getReactionLikeCount());
+    const unsubscribe = onReactionTotals(updateLikeCount);
+    updateLikeCount();
+    loadReactionTotals(request.signal).then(() => {
+      if (!request.signal.aborted) updateLikeCount();
+    });
+    return () => {
+      request.abort();
+      unsubscribe();
     };
-    loadReaction();
-    return () => request.abort();
   }, []);
-  const like = async () => {
-    if (!__WEDDING_REACTIONS_BY_IP__) {
-      setReaction(localReaction(true));
-      try { window.localStorage.setItem(LIKE_KEY, '1'); } catch {}
-      return;
-    }
-
-    setLikeFailed(false);
-    setSavingLike(true);
-    const data = await requestReaction('POST').catch(() => null);
-    if (data?.liked === true) setReaction(data);
-    else setLikeFailed(true);
-    setSavingLike(false);
+  const like = () => {
+    setLikeCount(count => count + 1);
+    addReaction('likes');
+    if (liked) return;
+    setLiked(true);
+    try { window.localStorage.setItem(LIKE_KEY, '1'); } catch {}
   };
   const marquee = wishes.slice(0, 50);
   return <>
@@ -100,13 +77,12 @@ export default function CineloveWishFooter({ onOpenGift, music, children }) {
         </div>
       </div>}
       <div className={`cl2-toolbar${collapsed ? ' is-hidden' : ''}`}>
-        {likeFailed && <span className="cl2-reaction-error" role="alert">{reactionError}</span>}
         <button type="button" className="cl2-compose" onClick={() => setWishOpen(true)}><span>Gửi lời chúc...</span><img src="/assets/cl2/message.39d946df.png" alt="" /></button>
         <div className="cl2-toolbar-actions">
           <button type="button" className="cl2-round" onClick={onOpenGift} aria-label="Gửi quà mừng cưới"><img src="/assets/cl2/gift-box.7c16c184.png" alt="" /></button>
-          <button type="button" className={`cl2-round${liked ? ' is-liked' : ''}`} onClick={like} aria-label="Thích thiệp" aria-pressed={liked} disabled={reaction === undefined || liked}>
+          <button type="button" className={`cl2-round${liked ? ' is-liked' : ''}`} onClick={like} aria-label="Thích thiệp" aria-pressed={liked} style={{ cursor: 'pointer' }}>
             <img src="/assets/cl2/like.b9cae076.png" alt="" />
-            {reaction?.count > 0 && <span className="cl2-count">{reaction.count}</span>}
+            {likeCount > 0 && <span className="cl2-count">{likeCount}</span>}
           </button>
         </div>
       </div>

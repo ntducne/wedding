@@ -8,6 +8,7 @@ import { Opening, useMusic } from './InvitationOpening';
 import { COUPLE_CONFIG, EVENTS_CONFIG, INVITATION_SIDE, RSVP_CONFIG, WEDDING_CONFIG } from '../config';
 import PartyTimeline from './PartyTimeline';
 import { getInvitationConfig } from '../invitationConfig';
+import { addReaction } from '../reactionQueue';
 import v4Photos from './cineloveV4Photos.json';
 import timelineEnvelope from '/assets/cl4/timeline/envelope.svg?raw';
 import timelineRings from '/assets/cl4/timeline/rings.svg?raw';
@@ -346,6 +347,7 @@ export default function CineloveV4() {
   const shootHearts = () => {
     const batch = Array.from({ length: 8 }, (_, index) => ({ id: `${Date.now()}-${index}`, left: 15 + Math.random() * 70, delay: index * .12, size: 18 + Math.random() * 20 }));
     setHearts(current => [...current.slice(-32), ...batch]);
+    addReaction('hearts');
   };
   const stepAlbum = step => setActiveAlbumIndex(index => index === null ? null : (index + step + album.length) % album.length);
   const openGift = () => setGiftOpen(true);

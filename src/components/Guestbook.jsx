@@ -49,7 +49,7 @@ export default function Guestbook({ onWishSaved }) {
 
       const result = await response.json();
       if (result.ok !== true) throw new Error(result.message || 'Chưa xác nhận được lời chúc đã lưu.');
-      if (result.sheet !== 'Sổ Lưu Bút' || !Number.isInteger(result.row)) throw new Error('Chưa xác nhận được dòng lưu lời chúc.');
+      if (typeof result.id !== 'string') throw new Error('Chưa xác nhận được dòng lưu lời chúc.');
       setWishSuccessMessage('Đã gửi lời chúc.');
       onWishSaved?.(result);
       setNewWishName('');
