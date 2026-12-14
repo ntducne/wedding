@@ -381,15 +381,10 @@ export default function CineloveV4() {
         </div>
       </div>
     </div>
-    {stage === 'ready' && <div className="cl2-ui">
-      <button type="button" className={`cl2-audio${music.playing ? ' is-playing' : ''}`} onClick={music.toggle} aria-label={music.playing ? 'Tắt nhạc' : 'Bật nhạc'} aria-pressed={music.playing}>
-        <span className="cl2-audio-disc"><img src="/assets/cl2/audio-1.png" alt="" /></span>
-        {!music.playing && <span className="cl2-audio-cancel" aria-hidden="true" />}
-      </button>
+    {stage === 'ready' && <CineloveWishFooter onOpenGift={openGift} music={music}>
       <button type="button" className="cl4-shoot" onClick={shootHearts}>💕 Bắn tim</button>
-      <CineloveWishFooter onOpenGift={openGift} />
       {hearts.map(heart => <span key={heart.id} className="cl4-heart" aria-hidden="true" style={{ left: `${heart.left}%`, fontSize: heart.size, animationDelay: `${heart.delay}s` }} onAnimationEnd={() => setHearts(current => current.filter(item => item.id !== heart.id))}>♥</span>)}
-    </div>}
+    </CineloveWishFooter>}
     <GiftSheet isOpen={giftOpen} onClose={() => setGiftOpen(false)} />
     {activeAlbumIndex !== null && <AlbumPreview index={activeAlbumIndex} onClose={() => setActiveAlbumIndex(null)} onStep={stepAlbum} />}
   </main>;

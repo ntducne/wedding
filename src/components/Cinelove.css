@@ -88,6 +88,16 @@
 .cl2-blessing-group { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; min-height: 180px; gap: 7px; padding-bottom: 7px; }
 .cl2-blessing { width: fit-content; max-width: 100%; padding: 6px 10px; border-radius: 9px; background: #e0868db3; color: #fff; font-size: 12px; line-height: 18px; overflow-wrap: anywhere; }
 .cl2-blessing strong { font-weight: 700; }
+@media (min-width: 1280px) {
+  .cl2-blessings { height: 96px; }
+  .cl2-blessing-group { min-height: 96px; }
+  .cl2-blessing {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
 @keyframes cl2-blessing-scroll { to { transform: translateY(-50%); } }
 .cl2-toolbar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 10px; height: 64px; padding: 0 8px; transition: transform .3s, opacity .3s; }
 .cl2-toolbar.is-hidden { opacity: 0; visibility: hidden; transform: translateY(20px); }
