@@ -96,8 +96,9 @@
 .cl2-toolbar-actions { display: flex; align-items: center; gap: 8px; }
 .cl2-round { position: relative; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: #6b6b6b99; cursor: pointer; backdrop-filter: blur(4px); }
 .cl2-round img { width: 24px; height: 24px; }
-.cl2-round.is-liked { background: #ff4969b3; }
+.cl2-round.is-liked { background: #ff4969b3; cursor: default; }
 .cl2-count { position: absolute; top: -3px; right: -3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #ff3b5c; color: #fff; font: 700 10px/16px Arial, sans-serif; text-align: center; }
+.cl2-reaction-error { position: absolute; right: 8px; bottom: 64px; padding: 6px 10px; border-radius: 9px; background: #fff; color: #8b0000; font-size: 12px; }
 .cl2-toggle { position: absolute; right: 8px; bottom: 68px; z-index: 999; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%; background: #ffffffe6; box-shadow: 0 2px 10px #0003; cursor: pointer; transition: bottom .3s, transform .3s; }
 .cl2-toggle:hover { transform: scale(1.05); }
 .cl2-toggle.is-collapsed { bottom: 20px; }

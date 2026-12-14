@@ -5,13 +5,34 @@ import Guestbook from './Guestbook';
 import { RSVP_CONFIG } from '../config';
 
 const LIKE_KEY = 'cl2-liked';
+const reactionError = 'Không thể xử lý yêu cầu.';
 const readLiked = () => { try { return window.localStorage.getItem(LIKE_KEY) === '1'; } catch { return false; } };
+
+function localReaction(liked) {
+  return { liked, count: Number(liked) };
+}
+
+async function requestReaction(method, signal) {
+  const request = { method, signal };
+  if (method === 'POST') {
+    request.headers = { 'Content-Type': 'application/json' };
+    request.body = '{}';
+  }
+  const response = await fetch(`${RSVP_CONFIG.apiUrl}?reaction=1`, request);
+  if (!response.ok) return null;
+
+  const data = await response.json();
+  return data.ok === true ? data : null;
+}
 
 export default function CineloveWishFooter({ onOpenGift }) {
   const [wishes, setWishes] = useState([]);
   const [wishOpen, setWishOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
-  const [liked, setLiked] = useState(readLiked);
+  const [reaction, setReaction] = useState(() => __WEDDING_REACTIONS_BY_IP__ ? undefined : localReaction(readLiked()));
+  const [savingLike, setSavingLike] = useState(false);
+  const [likeFailed, setLikeFailed] = useState(false);
+  const liked = savingLike || reaction?.liked === true;
   const controller = useRef(null);
   const loadWishes = useCallback(async () => {
     controller.current?.abort();
@@ -29,10 +50,29 @@ export default function CineloveWishFooter({ onOpenGift }) {
     const interval = window.setInterval(loadWishes, 60000);
     return () => { controller.current?.abort(); window.clearInterval(interval); };
   }, [loadWishes]);
-  const like = () => {
-    const next = !liked;
-    setLiked(next);
-    try { window.localStorage.setItem(LIKE_KEY, next ? '1' : '0'); } catch { /* per-visitor convenience only */ }
+  useEffect(() => {
+    if (!__WEDDING_REACTIONS_BY_IP__) return;
+    const request = new AbortController();
+    const loadReaction = async () => {
+      const data = await requestReaction('GET', request.signal).catch(() => null);
+      if (!request.signal.aborted) setReaction(data);
+    };
+    loadReaction();
+    return () => request.abort();
+  }, []);
+  const like = async () => {
+    if (!__WEDDING_REACTIONS_BY_IP__) {
+      setReaction(localReaction(true));
+      try { window.localStorage.setItem(LIKE_KEY, '1'); } catch {}
+      return;
+    }
+
+    setLikeFailed(false);
+    setSavingLike(true);
+    const data = await requestReaction('POST').catch(() => null);
+    if (data?.liked === true) setReaction(data);
+    else setLikeFailed(true);
+    setSavingLike(false);
   };
   return <>
     {wishes.length > 0 && <div className={`cl2-blessings${collapsed ? ' is-hidden' : ''}`} aria-label="Lời chúc từ khách mời">
@@ -43,12 +83,13 @@ export default function CineloveWishFooter({ onOpenGift }) {
       </div>
     </div>}
     <div className={`cl2-toolbar${collapsed ? ' is-hidden' : ''}`}>
+      {likeFailed && <span className="cl2-reaction-error" role="alert">{reactionError}</span>}
       <button type="button" className="cl2-compose" onClick={() => setWishOpen(true)}><span>Gửi lời chúc...</span><img src="/assets/cl2/message.39d946df.png" alt="" /></button>
       <div className="cl2-toolbar-actions">
         <button type="button" className="cl2-round" onClick={onOpenGift} aria-label="Gửi quà mừng cưới"><img src="/assets/cl2/gift-box.7c16c184.png" alt="" /></button>
-        <button type="button" className={`cl2-round${liked ? ' is-liked' : ''}`} onClick={like} aria-label={liked ? 'Bỏ thích thiệp' : 'Thích thiệp'} aria-pressed={liked}>
+        <button type="button" className={`cl2-round${liked ? ' is-liked' : ''}`} onClick={like} aria-label="Thích thiệp" aria-pressed={liked} disabled={reaction === undefined || liked}>
           <img src="/assets/cl2/like.b9cae076.png" alt="" />
-          {liked && <span className="cl2-count">1</span>}
+          {reaction?.count > 0 && <span className="cl2-count">{reaction.count}</span>}
         </button>
       </div>
     </div>

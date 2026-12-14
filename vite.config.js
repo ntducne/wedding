@@ -6,7 +6,7 @@ import { getInvitationConfig } from './src/invitationConfig.js';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  for (const key of ['GOOGLE_SCRIPT_URL', 'RSVP_TOKEN', 'VITE_INVITATION_SIDE']) {
+  for (const key of ['GOOGLE_SCRIPT_URL', 'RSVP_TOKEN', 'VITE_INVITATION_SIDE', 'WEDDING_REACTION_KEY']) {
     if (env[key]) process.env[key] = env[key];
   }
   const siteUrl = (env.SITE_URL || '').replace(/\/$/, '');
@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => {
   const ogVersion = env.OG_VERSION || '20261210';
   const { dateCompact, venue } = getInvitationConfig(env.VITE_INVITATION_SIDE);
   return {
+    define: { __WEDDING_REACTIONS_BY_IP__: Boolean(process.env.WEDDING_REACTION_KEY) },
     plugins: [react(), tailwindcss(), {
       name: 'invitation-metadata',
       transformIndexHtml: html => html
