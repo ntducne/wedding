@@ -92,7 +92,7 @@ Index được tạo một lần khi kết nối, bằng `createIndex`, có th�
   - Nếu thành công thì xoá vùng dữ liệu cũ rồi ghi lại bằng một lần `setValues`.
   - Ngày giờ được ghi theo múi giờ `Asia/Ho_Chi_Minh`.
 - `onOpen()` thêm menu có mục làm mới, gọi `syncAll()`.
-- `installTrigger()` tạo trigger chạy `syncAll` 5 phút một lần, và không tạo trùng nếu đã có.
+- `installTrigger()` tạo trigger chạy `syncAll` 15 phút một lần, và không tạo trùng nếu đã có.
 - Có dùng `LockService` để hai lần đồng bộ không chạy chồng lên nhau.
 - `apps-script/Reactions.gs` không còn dùng. Xoá khỏi repo, và bạn tự gỡ khỏi bản deploy Apps Script cũ.
 

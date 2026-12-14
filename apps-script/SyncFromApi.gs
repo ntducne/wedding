@@ -102,5 +102,5 @@ function installTrigger() {
       ScriptApp.deleteTrigger(trigger);
     }
   }
-  ScriptApp.newTrigger('syncAll').timeBased().everyMinutes(5).create();
+  ScriptApp.newTrigger('syncAll').timeBased().everyMinutes(15).create();
 }

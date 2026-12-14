@@ -287,7 +287,7 @@ Bảng route, tất cả đều đặt `Cache-Control: no-store`:
     - Tên menu và tên mục dùng chính tên hàm `syncAll`, không tự đặt chữ mới.
   - `installTrigger()`:
     - Xoá các trigger cũ đang trỏ tới `syncAll`.
-    - Tạo trigger mới bằng `ScriptApp.newTrigger('syncAll').timeBased().everyMinutes(5).create()`.
+    - Tạo trigger mới bằng `ScriptApp.newTrigger('syncAll').timeBased().everyMinutes(15).create()`.
 
 - [ ] **Step 3: Thử trên một Sheet thử**
   - Tạo một Google Sheet mới và dán script vào.
